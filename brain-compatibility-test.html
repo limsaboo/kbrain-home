@@ -2150,6 +2150,12 @@ async function submitAdminLogin() {
   };
   showToast("✅ 소장님 입장! 쿠폰 무제한 사용");
   go("s1");
+  if(!document.getElementById("btnOpenIssue")){
+    var b=document.createElement("button");
+    b.type="button"; b.id="btnOpenIssue"; b.textContent="🎫 쿠폰 발행하기 (소장님)"; b.onclick=openAdminTool;
+    b.style.cssText="width:100%;padding:18px;margin-top:10px;background:#d6006e;color:#fff;border:0;border-radius:14px;font-size:18px;font-weight:900;cursor:pointer";
+    document.getElementById("btnStart").insertAdjacentElement("afterend",b);
+  }
 }
 
 function openAdminTool() {
@@ -2971,12 +2977,12 @@ function doPrint(){
 </script>
 
 <!-- 관리자 쿠폰 발행 도구 (숨김) -->
-<div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;align-items:center;justify-content:center;">
-  <div style="width:90%;max-width:420px;background:var(--bg2);border:1.5px solid var(--gold);border-radius:16px;padding:20px;">
+<div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px 0;">
+  <div style="width:90%;max-width:420px;margin:auto 0;background:var(--bg2);border:1.5px solid var(--gold);border-radius:16px;padding:20px;">
     <div style="font-size:16px;font-weight:800;color:var(--gold2);margin-bottom:14px;">🔐 쿠폰 발행 (소장님 전용)</div>
 
     <div style="display:flex;flex-direction:column;gap:8px;">
-      <div><label class="fl">수령자 이름</label><input type="text" class="fi" id="adminBuyerName" placeholder="홍길동"></div>
+      <div><label class="fl">수령자 이름</label><input type="text" class="fi" id="adminBuyerName" placeholder="홍길동" value="임찬우"></div>
       <div><label class="fl">구분</label>
         <select class="fi" id="adminBuyerType">
           <option value="free_gift">무료 증정</option>
