@@ -3,7 +3,7 @@
    - 쿠폰 1회 차감 = 이 브라우저 탭에서 해당 체험 1회 이용 (새로고침은 추가 차감 없음)
    - 공용(all) 쿠폰과 해당 시스템 쿠폰 모두 사용 가능 */
 (function(){
-  var me=document.currentScript, SYS=me.getAttribute('data-sys'), NAME=me.getAttribute('data-name');
+  var me=document.currentScript, SYS=me.getAttribute('data-sys'), NAME=me.getAttribute('data-name'), ICON=me.getAttribute('data-icon');
   var URL_BASE='https://grxqfaeznqqohnlltged.supabase.co', KEY='sb_publishable_Sgv6BVPo1dOnVICcX1tfzA_gf7T5Z4I';
   var FLAG='kbpi_gate_'+SYS, CHAT='https://open.kakao.com/o/sq64NuAi';
   try{ if(sessionStorage.getItem(FLAG)) return; }catch(e){}
@@ -25,6 +25,7 @@
   +'#kg .get{background:#ffe45c;border-radius:18px;padding:16px 12px;font-size:15px;font-weight:800;color:#111;line-height:1.9}'
   +'#kg .get a{display:block;margin-top:9px;background:#0057b8;color:#fff;text-decoration:none;border-radius:12px;padding:13px 8px;font-size:16px;font-weight:900}#kg .get a.g{background:#00753a}'
   +'#kg .f{font-size:12px;font-weight:700;color:#333;line-height:1.8;margin-top:auto}#kg .f a{color:#0057b8;font-weight:900}';
+  css+='#kg .h{position:relative}#kg .ic{position:absolute;left:10px;top:12px;width:68px;height:68px;border-radius:50%;background:#fff;border:3px solid #ffe45c;padding:5px;object-fit:contain}@media (max-width:374px){#kg .ic{width:52px;height:52px;left:7px;top:8px}#kg .h.hi b{font-size:20px}}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   var g=document.createElement('div'); g.id='kg';
   g.innerHTML='<div class="w"><div class="h"><small>한국뇌심리연구소</small><b></b><small>쿠폰 번호를 넣으면 시작합니다</small></div>'
@@ -34,6 +35,7 @@
   +'<div class="get">쿠폰이 없으신가요?<a href="'+CHAT+'" target="_blank" rel="noopener">💬 카카오톡으로 신청</a><a class="g" href="sms:01041190031">📱 문자 010-4119-0031</a></div>'
   +'<div class="f">© 한국뇌심리연구소·한국뇌궁합연구소<br>소장 임찬우<br><a href="/">홈으로 가기</a></div></div>';
   g.querySelector('.h b').textContent=NAME;
+  if(ICON){ var im=document.createElement('img'); im.className='ic'; im.src=ICON; im.alt=''; var h=g.querySelector('.h'); h.className+=' hi'; h.appendChild(im); }
   function mount(){
     document.body.appendChild(g); document.documentElement.style.overflow='hidden';
     var i=g.querySelector('#kgc'), a=g.querySelector('#kga'), b=g.querySelector('#kgb'), m=g.querySelector('#kgm');
