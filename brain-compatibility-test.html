@@ -2158,6 +2158,24 @@ async function submitAdminLogin() {
   }
 }
 
+function copyIssued(){
+  var code=document.getElementById("issuedCode").textContent.trim();
+  function old(){
+    var a=document.createElement("textarea"); a.value=code; a.style.position="fixed"; a.style.opacity="0";
+    document.body.appendChild(a); a.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} a.remove();
+    showToast(ok ? "✅ 복사했습니다: "+code : "복사 실패. 문자로 보내기를 눌러 주세요");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(function(){ showToast("✅ 복사했습니다: "+code); }, old);
+  } else old();
+}
+
+function smsIssued(){
+  var code=document.getElementById("issuedCode").textContent.trim();
+  var msg="[한국뇌심리연구소] 체험 쿠폰 번호: "+code+"\nhttps://k-brain.co.kr";
+  location.href="sms:?body="+encodeURIComponent(msg);
+}
+
 function openAdminTool() {
   if(!_adminUnlocked) {
     _adminLoginPurpose = "tool";
@@ -3023,6 +3041,8 @@ function doPrint(){
       <div style="font-size:12px;color:var(--tx2);margin-bottom:4px;">발행된 쿠폰 번호</div>
       <div id="issuedCode" style="font-size:22px;font-weight:900;color:var(--gold2);letter-spacing:3px;"></div>
       <div style="font-size:11px;color:var(--tx2);margin-top:4px;">위 번호를 수령자에게 전달하세요</div>
+      <button type="button" id="btnCopyCode" onclick="copyIssued()" style="width:100%;padding:16px;margin-top:10px;border:0;border-radius:12px;color:#fff;font-size:17px;font-weight:900;cursor:pointer;background:#d6006e;">📋 번호 복사하기</button>
+      <button type="button" id="btnSmsCode" onclick="smsIssued()" style="width:100%;padding:16px;margin-top:10px;border:0;border-radius:12px;color:#fff;font-size:17px;font-weight:900;cursor:pointer;background:#00753a;">📱 문자로 보내기</button>
     </div>
     <button onclick="document.getElementById('adminModal').style.display='none'" style="width:100%;padding:10px;background:transparent;border:1px solid var(--border);border-radius:10px;color:var(--tx2);margin-top:8px;cursor:pointer;">닫기</button>
   </div>
