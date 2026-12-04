@@ -347,9 +347,10 @@ function showResults(){
   html+="<div class='btn-row'><button type='button' class='btn-primary' onclick='window.print()'>📄 결과 인쇄 / PDF 저장</button>"+
     "<button type='button' class='btn-secondary' onclick='restartTest()'>🔄 다시 검사하기</button></div>";
 
-  html+="<div class='footer-note'>한국뇌심리연구소 · Korea Brain Psychology Research Institute<br>본 검사는 의료적 진단이 아닌 자기이해·교육 목적의 참고 자료입니다.</div>";
+  html+="<div class='footer-note'>한국뇌심리연구소 · Korea Brain Psychology Institute (KBPI)<br>본 검사는 의료적 진단이 아닌 자기이해·교육 목적의 참고 자료입니다.</div>";
 
   document.getElementById("resultsBody").innerHTML=html;
+  if(window.buildBfsPrint) buildBfsPrint({name:state.name,bracket:state.bracket,date:todayStr(),type:type,funcs:FUNCS,groups:GROUPS,funcScores:funcScores,groupScores:groupScores,tierLabel:tierLabel,esc:esc});
   drawRadar(document.getElementById("radarCanvas"), FUNCS.map(f=>f.name), FUNCS.map(f=>funcScores[f.id]));
 }
 
@@ -405,6 +406,7 @@ function todayStr(){
   return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
 }
 </script>
+<script src="/assets/js/bfs-print.js?v=1"></script>
 <script src="/assets/js/kbpi-track.js" defer></script>
 </body>
 </html>
