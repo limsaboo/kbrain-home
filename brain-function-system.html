@@ -62,6 +62,21 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,Blink
 .optcard-label{font-size:12.5px;font-weight:600;line-height:1.45;}
 .optcard.selected{border-color:var(--gold);background:rgba(201,168,76,.14);box-shadow:0 0 0 2px var(--gold-dim);}
 .optcard:active{transform:scale(.96);}
+.q-pic{display:flex;justify-content:center;gap:14px;font-size:30px;margin-bottom:6px;}
+.q-pic span:nth-child(2){color:var(--gold-bright);}
+.qscreen .q-text{text-align:center;font-size:21px;font-weight:900;color:#fff;margin-bottom:18px;white-space:nowrap;}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
+.pic{position:relative;width:calc(50% - 7px);aspect-ratio:3/4;padding:0;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;}
+.pic i{position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#C8102E;border:2px solid #fff;color:#fff;font-style:normal;font-weight:900;font-size:15px;line-height:26px;}
+.pic.selected{border-color:#FFD000;box-shadow:0 0 0 4px #E8006F;}
+.pic:active{transform:scale(.97);}
+.hero-cards{display:flex;justify-content:center;align-items:center;margin:4px 0 26px;}
+.hero-cards img{width:30%;aspect-ratio:3/4;border-radius:14px;border:3px solid #fff;object-fit:cover;margin:0 -2%;}
+.hero-cards img:nth-child(1){transform:rotate(-8deg);} .hero-cards img:nth-child(2){width:36%;position:relative;z-index:1;} .hero-cards img:nth-child(3){transform:rotate(8deg);}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:26px;}
+.steps div{border-radius:16px;padding:14px 4px;font-size:14px;font-weight:900;line-height:1.6;color:#fff;}
+.steps b{display:block;font-size:30px;line-height:1.4;}
 .qnav{display:flex;gap:10px;margin-top:24px;}
 .qnav button{flex:1;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--text-dim);font-size:14px;font-weight:700;cursor:pointer;}
 .qnav button.next{background:var(--gold);color:#161a3d;border:none;}
@@ -90,6 +105,15 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,Blink
 .btn-row{display:flex;flex-direction:column;gap:10px;margin-top:24px;}
 .btn-secondary{padding:15px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--text);font-size:14px;font-weight:700;cursor:pointer;}
 .footer-note{text-align:center;font-size:10.5px;color:var(--text-dim);margin-top:28px;line-height:1.7;}
+body{word-break:keep-all;overflow-wrap:break-word;}
+.footer-note span{display:block;text-wrap:balance;}
+.btn-secondary.armed{background:#C8102E;border-color:#C8102E;color:#fff;font-weight:800;}
+.help-box{background:#FFF3C4;border:3px solid #E25C00;border-radius:14px;padding:14px 12px;text-align:center;color:#7A1500;font-size:15px;font-weight:800;line-height:1.9;}
+.help-box b{display:block;color:#C8102E;font-size:17px;}
+.help-box span{display:block;}
+.help-box[hidden]{display:none;}
+#notice{position:fixed;left:16px;right:16px;bottom:24px;background:#C8102E;color:#fff;font-weight:800;text-align:center;padding:14px;border-radius:14px;z-index:99999;display:none;}
+#notice.show{display:block;}
 </style>
 </head>
 <body>
@@ -99,23 +123,20 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,Blink
   <div id="screen-landing">
     <div class="topbar"><div class="brand">한국뇌심리연구소 · <b>KBPI</b></div></div>
     <div class="landing">
-      <div class="icon">🧩</div>
-      <h1><span class="en">BRAIN FUNCTION SYSTEM</span>BFS<br>뇌기능시스템</h1>
-      <p class="sub">좌뇌·우뇌·전뇌·조절력, 21개 세부기능으로<br>당신의 고유한 뇌 지도를 확인하고<br>여덟 가지 뇌유형 중 나의 유형을 찾습니다.</p>
-
-      <div class="info-cards">
-        <div class="info-card"><div class="ic">⏱️</div><div class="tx"><b>소요시간 약 3분</b><span>21개 상황 카드, 직관적으로 선택</span></div></div>
-        <div class="info-card"><div class="ic">🗺️</div><div class="tx"><b>21개 세부기능 레이더 지도</b><span>좌뇌6·우뇌6·전뇌4·조절력5 완전 분석</span></div></div>
-        <div class="info-card"><div class="ic">🐦</div><div class="tx"><b>8뇌유형 결과 공개</b><span>『독뇌술』에 등장하는 여덟 유형 중 나의 유형은?</span></div></div>
+      <h1><span class="en">BRAIN FUNCTION SYSTEM</span>뇌기능 그림검사</h1>
+      <div class="hero-cards"><img src="assets/img/bfs-cards/learn-1.jpg" alt=""><img src="assets/img/bfs-cards/orient-1.jpg" alt=""><img src="assets/img/bfs-cards/creative-1.jpg" alt=""></div>
+      <div class="steps">
+        <div style="background:#0A5BD8"><b>👀</b>그림<br>보기</div>
+        <div style="background:#C8102E"><b>👆</b>하나<br>누르기</div>
+        <div style="background:#00875A"><b>🗺️</b>뇌 지도<br>받기</div>
       </div>
-
       <div class="type-preview">
         <span class="chip">🦢 학형</span><span class="chip">🐯 호형</span><span class="chip">🐱 묘형</span><span class="chip">🦊 여우형</span>
         <span class="chip">🐻 곰형</span><span class="chip">🦁 사자형</span><span class="chip">🦌 사슴형</span><span class="chip">🦋 나비형</span>
       </div>
 
       <button type="button" class="btn-primary" onclick="goToInfo()">검사 시작하기 →</button>
-      <div class="disclaimer">※ 본 검사는 의료법상 질병의 진단이나 치료를 목적으로 하는 의료행위가 아니며, 자기이해와 성장을 돕기 위한 교육·상담용 참고 자료입니다.</div>
+      <p style="font-size:9px!important;line-height:1.6;opacity:.7;text-align:center;margin:6px 0">교육용 참고 자료 · 의료 진단 아님</p>
     </div>
   </div>
 
@@ -124,14 +145,14 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,Blink
     <div class="formscreen">
       <h2>시작하기 전에</h2>
       <p class="d">결과 리포트에 표시될 기본 정보만 간단히 알려주세요.</p>
-      <div class="field"><label>이름 (또는 별명)</label><input type="text" id="inputName" placeholder="예: 홍길동" maxlength="12"></div>
+      <div class="field"><label>이름 (또는 별명)</label><input type="text" id="inputName" placeholder="예: 햇살" maxlength="12"></div>
       <div class="field"><label>연령대</label>
         <div class="pillgroup" id="bracketPills">
           <div class="pill" data-v="10s">10대</div><div class="pill" data-v="20s">20대</div><div class="pill" data-v="30s">30대</div>
           <div class="pill" data-v="40s">40대</div><div class="pill" data-v="50s">50대</div><div class="pill" data-v="60+">60대 이상</div>
         </div>
       </div>
-      <button type="button" class="btn-primary" onclick="startQuestions()" style="margin-top:24px;">문항 시작하기 →</button>
+      <button type="button" class="btn-primary" onclick="startQuestions()" style="margin-top:24px;">그림 보러 가기 →</button>
     </div>
   </div>
 
@@ -142,9 +163,9 @@ html,body{background:var(--bg);color:var(--text);font-family:-apple-system,Blink
       <div class="progress-label" id="progLabel">0 / 21</div>
     </div>
     <div class="qscreen">
-      <div class="q-domain" id="qDomain"></div>
-      <div class="q-text" id="qText"></div>
-      <div class="likert" id="likertOptions"></div>
+      <div class="q-pic"><span>👀</span><span>➜</span><span>👆</span></div>
+      <div class="q-text">마음이 먼저 가는 그림</div>
+      <div class="picks" id="cardPick"></div>
       <div class="qnav">
         <button type="button" id="btnPrev" onclick="prevQuestion()">이전</button>
         <button type="button" id="btnNext" class="next" onclick="nextQuestion()" disabled>다음</button>
@@ -168,49 +189,33 @@ const GROUPS=[
   {id:"control",name:"조절력",icon:"🟠"},
 ];
 const FUNCS=[
-  {id:"lang",name:"언어력",group:"left",scenario:"친구에게 오늘 있었던 일을 설명한다면?",
-    opts:[{icon:"🗣️",label:"핵심만 딱 짚어서 설명한다",score:100},{icon:"💬",label:"이것저것 얘기하다 보면 잘 전달된다",score:75},{icon:"🤔",label:"어디서부터 말해야 할지 헷갈린다",score:50},{icon:"😶",label:"말보다 표정이나 몸짓이 먼저 나간다",score:25}]},
-  {id:"comp",name:"이해력",group:"left",scenario:"누군가 길게 설명할 때 나는?",
-    opts:[{icon:"⚡",label:"몇 마디만 들어도 핵심을 알아챈다",score:100},{icon:"👂",label:"끝까지 들으면 이해가 된다",score:75},{icon:"🔁",label:"다시 물어봐야 이해되는 경우가 많다",score:50},{icon:"📄",label:"글로 다시 읽어야 이해가 된다",score:25}]},
-  {id:"logic",name:"논리력",group:"left",scenario:"내 의견을 말할 때 나는?",
-    opts:[{icon:"🧩",label:"순서대로 이유를 조목조목 댄다",score:100},{icon:"🗂️",label:"대략적인 이유는 댈 수 있다",score:75},{icon:"🌀",label:"이유보다 느낌으로 먼저 말한다",score:50},{icon:"❓",label:"왜 그런지 설명하기 어려울 때가 많다",score:25}]},
-  {id:"infer",name:"추리력",group:"left",scenario:"적은 단서로 상황을 파악해야 할 때 나는?",
-    opts:[{icon:"🔍",label:"몇 가지만 보고도 전체 그림이 그려진다",score:100},{icon:"🧭",label:"어느 정도는 짐작이 간다",score:75},{icon:"📋",label:"정보가 더 있어야 판단이 선다",score:50},{icon:"🙅",label:"확실한 것 아니면 판단을 미룬다",score:25}]},
-  {id:"judge",name:"판별력",group:"left",scenario:"여러 선택지 앞에 놓이면 나는?",
-    opts:[{icon:"🎯",label:"뭐가 중요한지 바로 가려낸다",score:100},{icon:"⚖️",label:"비교해보면 우선순위가 보인다",score:75},{icon:"🤷",label:"다 비슷해 보여서 고민이 길어진다",score:50},{icon:"🎲",label:"아무거나 골라도 상관없다고 느낀다",score:25}]},
-  {id:"plan",name:"계획력",group:"left",scenario:"새로운 일을 시작할 때 나는?",
-    opts:[{icon:"🗓️",label:"순서와 일정을 먼저 짜둔다",score:100},{icon:"📝",label:"대략적인 그림은 그려둔다",score:75},{icon:"🏃",label:"일단 시작하고 본다",score:50},{icon:"🌪️",label:"계획 자체가 잘 안 잡힌다",score:25}]},
-  {id:"construct",name:"구성력",group:"right",scenario:"조각난 정보들을 볼 때 나는?",
-    opts:[{icon:"🧱",label:"전체 그림이 금방 그려진다",score:100},{icon:"🖼️",label:"시간을 들이면 그림이 보인다",score:75},{icon:"🧩",label:"조각들이 따로따로 느껴진다",score:50},{icon:"😵",label:"뭐가 뭔지 잘 안 맞춰진다",score:25}]},
-  {id:"focus",name:"집중력",group:"right",scenario:"뭔가에 몰입할 때 나는?",
-    opts:[{icon:"🎧",label:"주변 소리도 안 들릴 정도로 빠져든다",score:100},{icon:"📖",label:"어느 정도는 집중이 유지된다",score:75},{icon:"👀",label:"자꾸 딴생각이 끼어든다",score:50},{icon:"📱",label:"5분도 집중이 오래간다고 느낀 적이 드물다",score:25}]},
-  {id:"attn",name:"주의력",group:"right",scenario:"작은 변화가 있을 때 나는?",
-    opts:[{icon:"🔎",label:"바로 알아챈다",score:100},{icon:"👁️",label:"시간이 지나면 알아챈다",score:75},{icon:"🙈",label:"누가 말해줘야 안다",score:50},{icon:"🤔",label:"나중에도 잘 모를 때가 많다",score:25}]},
-  {id:"orient",name:"지남력",group:"right",scenario:"대화가 흘러갈 때 나는?",
-    opts:[{icon:"🧭",label:"흐름을 잘 따라간다",score:100},{icon:"🗺️",label:"대체로 놓치지 않는다",score:75},{icon:"🌫️",label:"가끔 흐름을 놓친다",score:50},{icon:"❔",label:"지금 무슨 얘기인지 자주 헷갈린다",score:25}]},
-  {id:"creative",name:"창의력",group:"right",scenario:"아이디어가 필요할 때 나는?",
-    opts:[{icon:"💡",label:"남들과 다른 생각이 잘 떠오른다",score:100},{icon:"✨",label:"가끔 새로운 생각이 떠오른다",score:75},{icon:"📚",label:"기존 방식을 참고하는 편이다",score:50},{icon:"🔁",label:"정해진 틀을 벗어나기 어렵다",score:25}]},
-  {id:"context",name:"상황력",group:"right",scenario:"분위기가 애매할 때 나는?",
-    opts:[{icon:"🎭",label:"분위기를 읽고 바로 맞춘다",score:100},{icon:"🙂",label:"어느 정도는 눈치껏 행동한다",score:75},{icon:"😅",label:"나중에서야 분위기를 깨달을 때가 있다",score:50},{icon:"🙄",label:"분위기 파악이 잘 안 된다는 말을 듣는다",score:25}]},
-  {id:"learn",name:"학습력",group:"whole",scenario:"새로운 것을 배울 때 나는?",
-    opts:[{icon:"🚀",label:"빠르게 습득하는 편이다",score:100},{icon:"📗",label:"조금 시간이 걸려도 익힌다",score:75},{icon:"🐢",label:"반복해야 겨우 익혀진다",score:50},{icon:"😓",label:"여러 번 해도 헷갈릴 때가 많다",score:25}]},
-  {id:"exec",name:"실행력",group:"whole",scenario:"결정을 내리면 나는?",
-    opts:[{icon:"⚡",label:"바로 행동으로 옮긴다",score:100},{icon:"🚶",label:"곧 움직이기 시작한다",score:75},{icon:"⏳",label:"시작까지 시간이 좀 걸린다",score:50},{icon:"🛋️",label:"머리로만 알고 몸이 안 움직인다",score:25}]},
-  {id:"persist",name:"지속력",group:"whole",scenario:"시작한 일에 대해 나는?",
-    opts:[{icon:"🏁",label:"끝까지 밀고 나간다",score:100},{icon:"🔄",label:"대부분 끝을 본다",score:75},{icon:"🍂",label:"중간에 흥미를 잃을 때가 많다",score:50},{icon:"🎈",label:"작심삼일로 끝나는 경우가 잦다",score:25}]},
-  {id:"recover",name:"회복력",group:"whole",scenario:"안 좋은 일이 있으면 나는?",
-    opts:[{icon:"🌱",label:"금방 털고 일어난다",score:100},{icon:"☀️",label:"며칠이면 괜찮아진다",score:75},{icon:"🌧️",label:"꽤 오래 마음에 남는다",score:50},{icon:"⛈️",label:"한번 힘들면 오래 못 벗어난다",score:25}]},
-  {id:"anger",name:"분노조절력",group:"control",scenario:"화가 날 때 나는?",
-    opts:[{icon:"🧊",label:"겉으로는 침착함을 유지한다",score:100},{icon:"🌤️",label:"감정이 살짝 드러나긴 한다",score:75},{icon:"🔥",label:"순간적으로 욱할 때가 있다",score:50},{icon:"💥",label:"감정이 바로 튀어나오는 편이다",score:25}]},
-  {id:"decision",name:"결정승인력",group:"control",scenario:"결정을 내려야 할 때 나는?",
-    opts:[{icon:"✅",label:"망설이지 않고 확실히 정한다",score:100},{icon:"👍",label:"대체로 빨리 정하는 편이다",score:75},{icon:"🤔",label:"고민이 좀 길어진다",score:50},{icon:"🔁",label:"정했다가도 자꾸 바꾼다",score:25}]},
-  {id:"speech",name:"언어표현력",group:"control",scenario:"하고 싶은 말이 있을 때 나는?",
-    opts:[{icon:"🎯",label:"적절한 타이밍에 조절해서 말한다",score:100},{icon:"💬",label:"대체로 잘 조절해서 말하는 편이다",score:75},{icon:"🤐",label:"속으로 삭이거나 참는 경우가 많다",score:50},{icon:"💣",label:"생각 없이 바로 뱉을 때가 많다",score:25}]},
-  {id:"speed",name:"실행완급력",group:"control",scenario:"급할 때와 여유로울 때 나는?",
-    opts:[{icon:"🎚️",label:"속도를 상황에 맞게 조절한다",score:100},{icon:"🚦",label:"어느 정도는 조절이 된다",score:75},{icon:"🐇",label:"늘 비슷한 속도로 움직인다",score:50},{icon:"🌪️",label:"급할 때 여유부리거나 여유로울 때 조급해진다",score:25}]},
-  {id:"pleasure",name:"쾌락절제력",group:"control",scenario:"눈앞에 유혹(간식·쇼핑 등)이 있을 때 나는?",
-    opts:[{icon:"🛡️",label:"나중을 생각해서 참는 편이다",score:100},{icon:"⏸️",label:"어느 정도는 자제가 된다",score:75},{icon:"🍬",label:"알면서도 손이 먼저 나간다",score:50},{icon:"🎢",label:"그 순간엔 못 참는 경우가 많다",score:25}]},
+  {id:"lang",name:"언어력",group:"left"},
+  {id:"comp",name:"이해력",group:"left"},
+  {id:"logic",name:"논리력",group:"left"},
+  {id:"infer",name:"추리력",group:"left"},
+  {id:"judge",name:"판별력",group:"left"},
+  {id:"plan",name:"계획력",group:"left"},
+  {id:"construct",name:"구성력",group:"right"},
+  {id:"focus",name:"집중력",group:"right"},
+  {id:"attn",name:"주의력",group:"right"},
+  {id:"orient",name:"지남력",group:"right"},
+  {id:"creative",name:"창의력",group:"right"},
+  {id:"context",name:"상황력",group:"right"},
+  {id:"learn",name:"학습력",group:"whole"},
+  {id:"exec",name:"실행력",group:"whole"},
+  {id:"persist",name:"지속력",group:"whole"},
+  {id:"recover",name:"회복력",group:"whole"},
+  {id:"anger",name:"분노조절력",group:"control"},
+  {id:"decision",name:"결정승인력",group:"control"},
+  {id:"speech",name:"언어표현력",group:"control"},
+  {id:"speed",name:"실행완급력",group:"control"},
+  {id:"pleasure",name:"쾌락절제력",group:"control"},
 ];
+/* 그림 카드: 1=가득한 그림, 2=정돈된 그림, 3=여린 그림 */
+const SCORE={1:100,2:60,3:25};
+function cardSrc(id,l){ return "assets/img/bfs-cards/"+id+"-"+l+".jpg"; }
+const ORDER={};
+function orderOf(i){ if(!ORDER[i]){ const a=[1,2,3]; for(let k=2;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]];} ORDER[i]=a; } return ORDER[i]; }
 
 const TYPES={
   LEC:{icon:"🦢",name:"학형",academic:"정진형(精進型)",desc:"흐트러짐 없이 목표를 향해 나아가는 사람입니다. 정확함과 꾸준함이 강점이지만, 완벽주의로 스스로를 몰아붙이지 않도록 주의가 필요합니다."},
@@ -239,8 +244,8 @@ document.querySelectorAll("#bracketPills .pill").forEach(p=>{
 });
 function startQuestions(){
   const nameVal=document.getElementById("inputName").value.trim();
-  if(!nameVal){ alert("이름(또는 별명)을 입력해주세요."); return; }
-  if(!state.bracket){ alert("연령대를 선택해주세요."); return; }
+  if(!nameVal){ notice("이름(또는 별명)을 입력해 주세요."); return; }
+  if(!state.bracket){ notice("연령대를 선택해 주세요."); return; }
   state.name=nameVal;
   document.getElementById("screen-info").classList.add("hide");
   document.getElementById("screen-quiz").classList.remove("hide");
@@ -248,30 +253,33 @@ function startQuestions(){
   renderQuestion();
 }
 function renderQuestion(){
-  const fn=FUNCS[state.curQ];
-  const grp=GROUPS.find(g=>g.id===fn.group);
-  document.getElementById("qDomain").textContent=grp.icon+" "+grp.name+" · "+fn.name;
-  document.getElementById("qText").textContent=fn.scenario;
-  document.getElementById("progFill").style.width=Math.round((state.curQ/FUNCS.length)*100)+"%";
-  document.getElementById("progLabel").textContent=(state.curQ+1)+" / "+FUNCS.length;
-  const box=document.getElementById("likertOptions");
+  const i=state.curQ, fn=FUNCS[i];
+  document.getElementById("progFill").style.width=Math.round(((i+1)/FUNCS.length)*100)+"%";
+  document.getElementById("progLabel").textContent=(i+1)+" / "+FUNCS.length;
+  const box=document.getElementById("cardPick");
   box.innerHTML="";
-  box.className="cardgrid";
-  const savedScore=state.answers[state.curQ];
-  fn.opts.forEach(opt=>{
-    const card=document.createElement("button");
-    card.type="button";
-    card.className="optcard";
-    if(savedScore===opt.score) card.classList.add("selected");
-    card.innerHTML="<div class='optcard-icon'>"+opt.icon+"</div><div class='optcard-label'>"+opt.label+"</div>";
-    card.onclick=(e)=>{ e.preventDefault(); e.stopPropagation(); selectAnswer(opt.score); };
-    box.appendChild(card);
+  orderOf(i).forEach((l,k)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="pic"+(state.answers[i]===SCORE[l]?" selected":"");
+    b.setAttribute("aria-label",(k+1)+"번 그림");
+    b.innerHTML="<img src='"+cardSrc(fn.id,l)+"' alt=''><i>"+(k+1)+"</i>";
+    b.onclick=()=>selectAnswer(i,SCORE[l],b);
+    box.appendChild(b);
   });
-  document.getElementById("btnPrev").disabled=(state.curQ===0);
-  document.getElementById("btnNext").disabled=(savedScore===undefined);
-  document.getElementById("btnNext").textContent=(state.curQ===FUNCS.length-1)?"결과 보기 →":"다음";
+  document.getElementById("btnPrev").disabled=(i===0);
+  document.getElementById("btnNext").disabled=(state.answers[i]===undefined);
+  document.getElementById("btnNext").textContent=(i===FUNCS.length-1)?"결과 보기 →":"다음";
+  if(i+1<FUNCS.length) [1,2,3].forEach(l=>{ new Image().src=cardSrc(FUNCS[i+1].id,l); });
 }
-function selectAnswer(score){ state.answers[state.curQ]=score; renderQuestion(); }
+let busy=false;
+function selectAnswer(i,score,el){
+  if(busy) return; busy=true;
+  state.answers[i]=score;
+  document.querySelectorAll("#cardPick .pic").forEach(x=>x.classList.remove("selected"));
+  el.classList.add("selected");
+  document.getElementById("btnNext").disabled=false;
+  setTimeout(()=>{ busy=false; if(i<FUNCS.length-1) nextQuestion(); },420);
+}
 function nextQuestion(){
   if(state.answers[state.curQ]===undefined) return;
   if(state.curQ<FUNCS.length-1){ state.curQ++; renderQuestion(); window.scrollTo(0,0); }
@@ -315,7 +323,7 @@ function showResults(){
   const type=TYPES[typeCode];
 
   let html="";
-  html+="<div class='res-header'><h2>"+esc(state.name)+"님의 BFS 결과</h2><div class='sub'>"+state.bracket+" · 21문항 자가진단 · "+todayStr()+"</div></div>";
+  html+="<div class='res-header'><h2>"+esc(state.name)+"님의 BFS 결과</h2><div class='sub'>"+state.bracket+" · 그림 21장 선택 · "+todayStr()+"</div></div>";
 
   html+="<div class='type-hero'><div class='animal-icon'>"+type.icon+"</div>"+
     "<div class='type-name'>"+type.name+"</div><div class='type-academic'>"+type.academic+"</div>"+
@@ -344,10 +352,10 @@ function showResults(){
 
   html+="<div class='final-note'>💡 <b>결과를 보는 방법</b><br>이 결과는 '위험도'가 아니라 <b>나를 이해하는 지도</b>입니다. "+type.name+"의 특징을 참고해서, 나만의 강점을 살리고 약한 영역은 훈련으로 보완해보세요. 『독뇌술』 PART 3에서 "+type.name+"에 대해 더 자세히 확인하실 수 있습니다.</div>";
 
-  html+="<div class='btn-row'><button type='button' class='btn-primary' onclick='window.print()'>📄 결과 인쇄 / PDF 저장</button>"+
-    "<button type='button' class='btn-secondary' onclick='restartTest()'>🔄 다시 검사하기</button></div>";
+  html+="<div class='btn-row'><button type='button' class='btn-primary' onclick='printReport()'>📄 결과 인쇄 / PDF 저장</button><div id='printHelp' class='help-box' hidden><b>인쇄 화면이 안 뜨면</b><span>미리보기 창에서는 인쇄가 막힙니다.</span><span>홈페이지를 크롬에서 열고</span><span>다시 눌러 주세요.</span></div>"+
+    "<button type='button' class='btn-secondary' onclick='restartTest(this)'>🔄 다시 검사하기</button></div>";
 
-  html+="<div class='footer-note'>한국뇌심리연구소 · Korea Brain Psychology Institute (KBPI)<br>본 검사는 의료적 진단이 아닌 자기이해·교육 목적의 참고 자료입니다.</div>";
+  html+="<div class='footer-note'><span>한국뇌심리연구소</span><span>Korea Brain Psychology Institute (KBPI)</span><span style='font-size:9px!important;opacity:.7'>교육용 참고 자료 · 의료 진단 아님</span></div>";
 
   document.getElementById("resultsBody").innerHTML=html;
   if(window.buildBfsPrint) buildBfsPrint({name:state.name,bracket:state.bracket,date:todayStr(),type:type,funcs:FUNCS,groups:GROUPS,funcScores:funcScores,groupScores:groupScores,tierLabel:tierLabel,esc:esc});
@@ -391,9 +399,34 @@ function drawRadar(canvas,labels,values){
   ctx.strokeStyle="#3a6fb0"; ctx.lineWidth=2.5; ctx.lineJoin="round"; ctx.stroke();
 }
 
-function restartTest(){
-  if(!confirm("처음부터 다시 검사하시겠습니까?")) return;
-  state={name:"",bracket:"",answers:{},curQ:0};
+/* 앱 미리보기·일부 인앱 브라우저는 alert/confirm/print 를 막으므로 화면 안에서 처리 */
+function notice(msg){
+  let n=document.getElementById("notice");
+  if(!n){ n=document.createElement("div"); n.id="notice"; n.setAttribute("role","alert"); document.body.appendChild(n); }
+  n.textContent=msg; n.className="show";
+  clearTimeout(n._t); n._t=setTimeout(()=>{n.className="";},2600);
+}
+function printReport(){
+  let opened=false;
+  const mark=()=>{opened=true;};
+  window.addEventListener("beforeprint",mark,{once:true});
+  try{ window.print(); }catch(e){}
+  setTimeout(()=>{
+    window.removeEventListener("beforeprint",mark);
+    const h=document.getElementById("printHelp");
+    if(h){ h.hidden=opened; if(!opened) h.scrollIntoView({block:"center",behavior:"smooth"}); }
+  },900);
+}
+let restartArmed=null;
+function restartTest(btn){
+  if(!restartArmed){
+    btn.textContent="🔄 한 번 더 누르면 처음으로";
+    btn.classList.add("armed");
+    restartArmed=setTimeout(()=>{ restartArmed=null; btn.textContent="🔄 다시 검사하기"; btn.classList.remove("armed"); },5000);
+    return;
+  }
+  clearTimeout(restartArmed); restartArmed=null;
+  state={name:"",bracket:"",answers:{},curQ:0}; Object.keys(ORDER).forEach(k=>delete ORDER[k]);
   document.getElementById("inputName").value="";
   document.querySelectorAll("#bracketPills .pill").forEach(x=>x.classList.remove("active"));
   document.getElementById("screen-results").classList.add("hide");
@@ -406,7 +439,7 @@ function todayStr(){
   return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
 }
 </script>
-<script src="/assets/js/bfs-print.js?v=1"></script>
+<script src="/assets/js/bfs-print.js?v=3"></script>
 <script src="/assets/js/kbpi-track.js" defer></script>
 </body>
 </html>

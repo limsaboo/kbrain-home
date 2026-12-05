@@ -791,7 +791,7 @@ const PRODUCTS=[
  {id:"money",ico:"💰",t:"재물운 심층",d:"월별 돈 흐름 · 새는 구멍 · 돈 커지는 시기",p:3900},
  {id:"love",ico:"❤️",t:"연애운 심층",d:"연애 지뢰 · 인연 달 · 만나는 장소",p:3900},
  {id:"social",ico:"🤝",t:"인맥운 심층",d:"귀인·동료·고객 인맥 지도와 올해 흐름",p:2900},
- {id:"health",ico:"🌿",t:"건강운 심층",d:"약한 기운 · 올해 컨디션 · 생활 처방",p:2900},
+ {id:"health",ico:"🌿",t:"건강운 심층",d:"약한 기운 · 올해 컨디션 · 생활 팁",p:2900},
  {id:"child",ico:"👶",t:"자식운 심층",d:"자녀 인연 · 부모 스타일 · 인연 시기",p:2900},
  {id:"wind",ico:"🎁",t:"횡재운 심층",d:"횡재 지수 · 기회가 오는 달 · 새는 위험",p:3900},
  {id:"tong",ico:"📜",t:"명리 통변 정밀 풀이",d:"격국 · 네 기둥 · 합충 · 신살 · 공망까지",p:6900},
@@ -1043,7 +1043,7 @@ const REPORTS={
    B((c.ty+1)+"년 재물 미리 보기",YEAR_TG[c.tN].m),
    W(c.ty+"년 월별 재물 흐름","<p>돈 되는 달 <b style='color:var(--gold)'>"+mj(hi)+"</b> · 조심할 달 <b style='color:var(--man)'>"+mj(lo)+"</b></p>"+monthBars(c.ms,hi,lo)),
    B("돈이 커지는 시기",perTxt(dwm,f=>"대운으로 보면 "+f+"에 재물 기운이 커져요. 이 시기에 사업·투자·이직의 큰 결정을 맞춰 보세요.",q=>"재물 기운이 컸던 시기는 "+q+"로 이미 지나갔어요. 앞으로는 크게 한 번보다 꾸준히 쌓아 가는 흐름이에요.","특정 한 시기보다 꾸준히 쌓아 가는 흐름이에요. 시간이 내 편이 되는 타입이에요.")),
-   B("재물 처방 3가지","1) "+rx[0]+"<br>2) "+rx[1]+"<br>3) "+rx[2]),
+   B("재물 비법 3가지","1) "+rx[0]+"<br>2) "+rx[1]+"<br>3) "+rx[2]),
    B("개운 아이템",LK(c,c.fav))]));
  },
  love(c){
@@ -1069,21 +1069,21 @@ const REPORTS={
    B((c.ty+1)+"년 인맥 미리 보기",SOC_YEAR[c.gN]),
    B("조심할 사람·상황",CAREFUL[a.top]),
    B("인맥이 넓어지는 자리",SOC_WAY[c.fav]),
-   B("인맥 처방","내가 약한 쪽은 ‘"+SOC_NAME[g.indexOf(Math.min(...g))]+"’이에요. 이쪽 사람을 한 달에 한 명씩 먼저 연락해 보세요.")]));
+   B("인맥 비법","내가 약한 쪽은 ‘"+SOC_NAME[g.indexOf(Math.min(...g))]+"’이에요. 이쪽 사람을 한 달에 한 명씩 먼저 연락해 보세요.")]));
  },
  health(c){
   const a=c.a,cnt=a.cnt,lack=[],over=[];cnt.forEach((n,i)=>{if(n===0)lack.push(i);else if(n>=3)over.push(i);});
   const ye=[STEM_EL[c.ysk.s],BR_EL[c.ysk.b]];
   const yt=ye.some(e=>cnt[e]>=3)?"올해는 이미 많은 기운이 더 쌓이는 해라 그쪽 컨디션이 쉽게 과열돼요. 무리한 일정과 과식을 줄이세요.":(ye.some(e=>cnt[e]===0)?"올해는 부족한 기운이 채워지는 해라 컨디션이 오르기 쉬워요. 미뤄 둔 건강 습관을 시작하기 좋아요.":"올해는 큰 쏠림 없이 평소 습관대로 가도 무난한 해예요.");
-  return topicCard("full","🌿","건강운 심층 · 컨디션 관리","약한 기운 · 올해 컨디션 · 생활 처방",R([
+  return topicCard("full","🌿","건강운 심층 · 컨디션 관리","약한 기운 · 올해 컨디션 · 생활 팁",R([
    B("강한 기운의 부담",over.length?over.map(i=>HEALTH_EX[i]).join("<br>"):"기운이 고르게 퍼져 있어 큰 쏠림은 없어요."),
    B("비어 있는 기운",lack.length?lack.map(i=>"‘"+EL[i]+"’이 비어 있어요. "+ORGAN[i]+" 쪽이 약해지기 쉬우니 "+HEALTH_LK[i]).join("<br>"):"비어 있는 기운이 없어요. 오행이 모두 있어요."),
    B("조심할 계절",lack.length?lack.map(i=>"‘"+EL[i]+"’ 기운의 계절인 "+SEAS[i]).join(", ")+"에 컨디션이 떨어지기 쉬워 미리 관리하세요.":over.length?over.map(i=>"‘"+EL[i]+"’ 기운의 계절인 "+SEAS[i]).join(", ")+"에 과열되기 쉬워요.":"계절을 크게 타지 않는 편이에요."),
    B(c.ty+"년 컨디션",yt),
    B("나에게 맞는 운동",EX_MOVE[c.fav]),
    B("힘이 되는 음식",LUCKY[c.fav].food),
-   B("생활 처방",HABIT[c.fav]),
-   B("마무리","생활 습관 참고용 풀이예요. 몸이 아프면 병원이 먼저예요.")]));
+   B("생활 팁",HABIT[c.fav]),
+   B("마무리","생활 습관 참고용 풀이예요.")]));
  },
  child(c,p){
   const a=c.a,d=c.d,cg=c.sex==="m"?3:1,P=c.P,el=STEM_EL[d],ages=ageRange(c.dw,cg,d,c.age);

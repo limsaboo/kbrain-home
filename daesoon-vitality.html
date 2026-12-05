@@ -524,7 +524,7 @@ footer{text-align:center;font-size:15px;font-weight:600;color:#6d6246;margin-top
     </div>
 
     <div class="org-card">
-      <h2>🏥 복지센터 · 요양병원 담당자님께</h2>
+      <h2>🏥 복지센터 · 요양시설 담당자님께</h2>
       <ul>
         <li>한 분당 약 4분, 큰 글씨·큰 버튼으로 진행해요</li>
         <li>이름과 기관명이 들어간 결과지를 바로 출력해요</li>
@@ -605,7 +605,7 @@ footer{text-align:center;font-size:15px;font-weight:600;color:#6d6246;margin-top
     <div id="result-content"></div>
   </div>
 
-  <footer>ⓒ 한국뇌심리연구소 · 오늘 컨디션에 따라 달라지는 참고용 결과이며 의학적 진단이 아닙니다.</footer>
+  <footer>ⓒ 한국뇌심리연구소 · <span style="font-size:9px!important;opacity:.7">교육용 참고 자료 · 의료 진단 아님</span></footer>
 </div>
 
 <script>
@@ -991,7 +991,7 @@ function tierInfo(o){
   if(o>=75) return {stars:4,label:'활력 좋아요',color:'#00568A',msg:'전체적으로 좋은 활력이에요. 약한 영역만 조금 챙기면 더 빛날 수 있어요.'};
   if(o>=60) return {stars:3,label:'활력 안정',color:'#8F5F00',msg:'무난하게 안정적이에요. 가볍게 훈련하면 약한 영역도 금방 올라갈 수 있어요.'};
   if(o>=40) return {stars:2,label:'활력 키우는 중',color:'#B04800',msg:'키울 여지가 많은 단계예요. 아래 맞춤 훈련을 하루 10분씩 시작해 보세요.'};
-  return {stars:1,label:'활력 충전 시작',color:'#7B3FA0',msg:'오늘은 컨디션의 영향이 있었을 수 있어요. 맞춤 훈련으로 차근차근 올려봐요. 걱정되는 점이 있으면 가까운 보건소 치매안심센터에서 상담도 받아보세요.'};
+  return {stars:1,label:'활력 충전 시작',color:'#7B3FA0',msg:'오늘은 컨디션의 영향이 있었을 수 있어요. 맞춤 훈련으로 차근차근 올려봐요. 걱정되는 점이 있으면 가까운 복지관에서 상담도 받아보세요.'};
 }
 
 /* ============================================================
@@ -1167,7 +1167,7 @@ function renderResult(){
       <p class="wt-sub" style="margin-top:12px">충·효·열과 삼강오륜의 마음도 가까운 사람에게 먼저 안부를 건네고 고마움을 전하는 일에서 시작돼요. 해원상생의 마음으로, 서운했던 사람에게 먼저 따뜻한 말을 건네 보세요.</p>
     </div>
 
-    <div class="section-title">🧠 BHC 뇌훈련 맞춤 처방</div>
+    <div class="section-title">🧠 BHC 뇌훈련 맞춤 안내</div>
     <p class="train-intro">점수가 낮은 영역부터 정리했어요. <b>하루 10분</b>씩 BHC 뇌훈련으로 시작해 보세요. 위쪽 두 영역이 우선 추천이에요.</p>
     <div class="train-grid">${trainCards}</div>
     <a class="big-btn btn-green noprint" href="${BHC_URL}" target="_blank" rel="noopener">🧠 BHC 뇌훈련 무료로 시작하기</a>
@@ -1206,7 +1206,7 @@ function renderResult(){
     <button class="big-btn btn-soft noprint" onclick="showScreen('screen-home')">🏠 처음으로 돌아가기</button>
     
     </div>
-    <div class="res-foot">ⓒ 한국뇌심리연구소 · 오늘 컨디션에 따라 달라지는 참고용 결과이며 의학적 진단이 아닙니다.</div>
+    <div class="res-foot">ⓒ 한국뇌심리연구소 · <span style="font-size:9px!important;opacity:.7">교육용 참고 자료 · 의료 진단 아님</span></div>
     </div>
   `;
   document.getElementById('result-content').innerHTML=html;

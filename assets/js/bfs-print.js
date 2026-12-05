@@ -90,7 +90,7 @@
       return '<div class="ac" style="border-color:'+a.c+';background:'+a.bg+'"><div class="t" style="color:'+a.c+'">'+g.name+'</div><div class="v" style="color:'+a.c+'">'+v+'<small>점</small></div>'+bar(v,a.c)+'<div class="tag" style="background:'+a.c+'">'+o.tierLabel(v)+'</div></div>';}).join('');
     var key='<div class="key">'+G.map(function(g){return '<b style="color:'+AREA[g.id].c+'"><i style="background:'+AREA[g.id].c+'"></i>'+g.name+'</b>';}).join('')+'</div>';
     var p1='<div class="pg">'+hd+
-      '<div class="nm"><h1><em>'+nm+'</em> 님의 뇌기능 지도</h1><p>'+(AGE[o.bracket]||o.bracket)+' · 21문항 자기응답 · '+o.date+'</p></div>'+
+      '<div class="nm"><h1><em>'+nm+'</em> 님의 뇌기능 지도</h1><p>'+(AGE[o.bracket]||o.bracket)+' · 그림 21장 선택 · '+o.date+'</p></div>'+
       '<div class="hero"><div class="ani">'+t.icon+'</div><div><h2>'+t.name+'<small>'+t.academic+'</small></h2><p>'+t.desc+'</p></div></div>'+
       '<div><h3><i></i>4대 영역 점수</h3><div class="g4">'+cards+'</div></div>'+
       '<div><h3><i></i>21개 세부기능 지도</h3><div class="radar">'+radar(F,fs)+key+'</div></div>'+ft(1)+'</div>';
@@ -103,7 +103,7 @@
     var top=F.filter(function(f){return fs[f.id]===max;});
     var strong=top.length>6?'<span>'+max+'점 항목이 '+top.length+'개로</span> <span>고르게 나타났습니다.</span>':names(top)+'<br><span>'+(top.length>1?'모두 ':'')+max+'점</span>';
     var low=F.filter(function(f){return fs[f.id]===min;});
-    var grow=min>=75?'<span>모든 항목을 75점 이상으로</span> <span>답하셨습니다.</span> <span>지금의 습관을 이어 가세요.</span>'
+    var grow=min>=60?'<span>모든 항목에서</span> <span>또렷한 그림을 고르셨습니다.</span> <span>지금의 습관을 이어 가세요.</span>'
       :(low.length>6?'<span>'+min+'점 항목이 '+low.length+'개입니다.</span> <span>마음이 가는 하나부터</span> <span>시작해 보세요.</span>':names(low)+'<br><span>'+(low.length>1?'모두 ':'')+min+'점</span>');
     var p2='<div class="pg">'+hd+
       '<div><h3><i></i>세부 항목 점수</h3><div class="g2">'+boxes+'</div></div>'+
@@ -111,7 +111,7 @@
       '<div class="how"><b>결과를 보는 방법</b><br>이 결과는 ‘위험도’가 아니라 <b>나를 이해하는 지도</b>입니다. '+t.name+'의 특징을 참고해 강점을 살리고, 약한 영역은 연습으로 보완해 보세요. 『독뇌술』 PART 3에서 '+t.name+'을 더 자세히 볼 수 있습니다.</div>'+
       '<div><h3><i></i>나에게 적어 보기</h3><div class="q"><b>1</b>요즘 내 강점이 가장 잘 드러난 순간은</div><div class="q"><b>2</b>이번 주에 하나만 연습해 본다면</div><div class="q"><b>3</b>한 달 뒤의 나에게 해 주고 싶은 말은</div></div>'+
       '<div class="cta"><img src="/assets/img/qr-bfs-report.png" alt="QR"><div><b>결과를 함께 읽고 싶다면</b><span>기업·단체·학교·모임·개인 누구나<br>강의와 교육을 문의해 주세요.<br>010-4119-0031 · k-brain.co.kr</span></div></div>'+
-      '<div><p style="font-size:8.5pt;text-align:center;margin-bottom:1.5mm">본 검사는 의료적 진단이 아닌 자기이해·교육 목적의 참고 자료입니다.</p>'+ft(2)+'</div></div>';
+      '<div><p style="font-size:6pt;color:#777;text-align:center;margin-bottom:1.5mm">교육용 참고 자료 · 의료 진단 아님</p>'+ft(2)+'</div></div>';
     el.innerHTML=p1+p2;
   };
 })();

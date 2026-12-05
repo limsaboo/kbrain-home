@@ -166,7 +166,7 @@ body.test-active.answers-active #testnote{
 </div>
 <div class="note" style="margin-top:12px"><b>검사판</b> 10문항 수행 후 결과보고서가 생성됩니다. 검사 중에는 점수를 보여주지 않습니다.</div>
 <div class="note" style="margin-top:8px"><b>훈련판</b> 검사 결과와 분리된 세션으로 저장하고 난이도를 자동 조정합니다.</div>
-<div class="note warn" style="margin-top:8px"><b>현재 상태:</b> 연구·개발용 프로토타입. 표준화 전에는 진단 또는 임상 판정에 사용하지 않습니다.</div>
+<div class="note warn" style="margin-top:8px"><b>현재 상태:</b> 연구·개발용 프로토타입. 교육용 참고 자료입니다.</div>
 <div class="actions" style="margin-top:14px"><button class="primary" onclick="goTest()">10문항 검사 시작</button><button class="secondary" onclick="goTraining()">훈련 시작</button></div>
 </div>
 <div class="card"><h3>BF-002 롤러코스터 주의과제</h3><ul><li>목표점이 고정되어 있지 않고 롤러코스터 선로를 따라 이동</li><li>오르막 → 정상 → 급강하 → 상승 → 회복 구간의 속도 변화</li><li>목표점은 파란색, 방해점은 회색으로 주행</li><li>목표점은 서로 겹치지 않도록 일정 간격으로 배치하고 함께 주행</li><li>주행이 끝난 뒤 기억한 목표점 개수를 응답</li><li>정답·반응시간·문항별 수행 저장</li><li>검사와 훈련을 별도 세션으로 기록</li></ul><div class="coaster-legend"><span>🔵 목표점</span><span>⚪ 방해점</span><span>🎢 롤러코스터 주행</span></div></div>
@@ -194,7 +194,7 @@ body.test-active.answers-active #testnote{
 <div class="reportgrid"><div class="chart"><h3>인지기능 프로파일</h3><canvas id="radar" width="600" height="430"></canvas></div><div class="chart"><h3>기능별 점수</h3><div id="bars" class="bars"></div></div></div>
 <div class="card"><h2>문항별 수행</h2><div style="overflow:auto"><table><thead><tr><th>문항</th><th>영역</th><th>목표</th><th>응답</th><th>점수</th><th>반응</th></tr></thead><tbody id="resultRows"></tbody></table></div></div>
 <div class="card"><h2>상담용 종합 해석</h2><div id="interpret"></div><div id="recommend" class="note" style="margin-top:10px"></div></div>
-<div class="card"><h3>평균점수에 대한 설명</h3><p>현재 버전의 평균은 <b>피검사자의 BF-002 10문항 수행 평균</b>입니다. 연령별 인구집단 평균이나 임상적 기준점수는 아닙니다. 표준화 연구 후 연령·성별·교육수준 등에 따른 비교기준을 별도로 연결할 수 있습니다.</p></div>
+<div class="card"><h3>평균점수에 대한 설명</h3><p>현재 버전의 평균은 <b>피검사자의 BF-002 10문항 수행 평균</b>입니다. 연령별 인구집단 평균이나 기준점수는 아닙니다. 표준화 연구 후 연령·성별·교육수준 등에 따른 비교기준을 별도로 연결할 수 있습니다.</p></div>
 <div class="card actions"><button class="primary" onclick="window.print()">결과보고서 인쇄 / PDF</button><button class="secondary" onclick="downloadJSON()">응답 JSON</button></div>
 </section>
 
@@ -420,7 +420,7 @@ function renderReport(){
  $("resultRows").innerHTML=S.rows.map(r=>`<tr><td>${r.item}</td><td>${r.area}</td><td>${r.target_count}</td><td>${r.response_count}</td><td>${r.score}</td><td>${(r.response_time_ms/1000).toFixed(2)}초</td></tr>`).join("");
  let sorted=DOMAIN.map(d=>[d,s[d]]).sort((a,b)=>b[1]-a[1]),top=sorted.slice(0,2),low=sorted.slice(-2).reverse();
  $("interpret").innerHTML=`<p><span class="pill">상대적 강점</span> ${top.map(x=>`<b>${x[0]}</b>(${x[1]}점)`).join(" · ")}</p><p><span class="pill">보완 관찰영역</span> ${low.map(x=>`<b>${x[0]}</b>(${x[1]}점)`).join(" · ")}</p><p>전반부 평균 ${s.first}점에서 후반부 ${s.last}점으로 ${s.last-s.first>=0?"상승":"하락"}했습니다. 이 차이는 BF-002에서의 지속적 수행 변화를 관찰하는 지표로 활용합니다.</p>`;
- $("recommend").innerHTML=`<b>상담·훈련 제안</b><ul><li>${low[0][0]} 중심 과제를 우선 배치합니다.</li><li>집중력과 지속적 주의는 후반부 수행 변화를 함께 확인합니다.</li><li>작업기억은 개수 기억에서 위치·순서 기억으로 단계화할 수 있습니다.</li><li>시공간 처리는 좌·우 및 양측 동시 자극으로 확장할 수 있습니다.</li></ul><small>※ 본 해석은 연구·개발용이며 단일 검사만으로 진단하거나 임상적 결론을 내리지 않습니다.</small>`;
+ $("recommend").innerHTML=`<b>상담·훈련 제안</b><ul><li>${low[0][0]} 중심 과제를 우선 배치합니다.</li><li>집중력과 지속적 주의는 후반부 수행 변화를 함께 확인합니다.</li><li>작업기억은 개수 기억에서 위치·순서 기억으로 단계화할 수 있습니다.</li><li>시공간 처리는 좌·우 및 양측 동시 자극으로 확장할 수 있습니다.</li></ul><small style="font-size:9px!important;opacity:.7">※ 연구·개발용 참고 해석</small>`;
 }
 function drawRadar(vals){
  let c=$("radar"),x=c.getContext("2d"),w=c.width,h=c.height,cx=w/2,cy=h/2+8,R=Math.min(w,h)*.31,n=vals.length;x.clearRect(0,0,w,h);
