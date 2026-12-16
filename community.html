@@ -215,6 +215,7 @@ html, body {
   .nav-links { flex-direction: column; width: 100%; }
   .nav-links button { width: 100%; }
 }
+.post-body{white-space:pre-line;line-height:1.8}
 </style>
 </head>
 <body>
@@ -341,11 +342,26 @@ html, body {
 <script>
 const SUPABASE_URL = 'https://grxqfaeznqqohnlltged.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Sgv6BVPo1dOnVICcX1tfzA_gf7T5Z4I';
-let supabase;
+let sb;
 let currentTab = 'news';
 
+
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?esc(u):'';}
+async function adminPost(type,title,body,extra){
+  const pw=prompt('관리자 비밀번호를 입력하세요');
+  if(!pw) return false;
+  const {data,error}=await sb.rpc('community_admin_post',{p_pw:pw,p_type:type,p_title:title,p_body:body,p_extra:extra||null});
+  if(error) throw error;
+  if(!data||!data.ok){
+    const m={denied:'비밀번호가 맞지 않거나 잠시 잠겼습니다',too_long:'글이 너무 깁니다',bad_type:'종류 오류'};
+    throw new Error(m[data&&data.reason]||'등록되지 않았습니다');
+  }
+  return true;
+}
+
 function initSupabase() {
-  supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   loadAllContent();
 }
 
@@ -395,14 +411,7 @@ async function submitNews() {
   }
 
   try {
-    const { error } = await supabase.from('community_posts').insert([{
-      type: 'news',
-      title: title,
-      body: body,
-      author: 'Admin'
-    }]);
-    
-    if (error) throw error;
+    if (!(await adminPost('news', title, body))) return;
     
     document.getElementById('newsTitle').value = '';
     document.getElementById('newsBody').value = '';
@@ -425,15 +434,7 @@ async function submitEvent() {
   }
 
   try {
-    const { error } = await supabase.from('community_posts').insert([{
-      type: 'event',
-      title: title,
-      body: body,
-      extra: JSON.stringify({ date, location }),
-      author: 'Admin'
-    }]);
-    
-    if (error) throw error;
+    if (!(await adminPost('event', title, body, JSON.stringify({ date, location })))) return;
     
     document.getElementById('eventForm').reset();
     document.getElementById('eventForm').style.display = 'none';
@@ -453,14 +454,7 @@ async function submitCoupon() {
   }
 
   try {
-    const { error } = await supabase.from('community_posts').insert([{
-      type: 'coupon',
-      title: code,
-      body: desc,
-      author: 'Admin'
-    }]);
-    
-    if (error) throw error;
+    if (!(await adminPost('coupon', code, desc))) return;
     
     document.getElementById('couponCode').value = '';
     document.getElementById('couponDesc').value = '';
@@ -483,15 +477,7 @@ async function submitBook() {
   }
 
   try {
-    const { error } = await supabase.from('community_posts').insert([{
-      type: 'book',
-      title: title,
-      body: desc,
-      extra: JSON.stringify({ author, link }),
-      author: 'Admin'
-    }]);
-    
-    if (error) throw error;
+    if (!(await adminPost('book', title, desc, JSON.stringify({ author, link })))) return;
     
     document.getElementById('bookForm').reset();
     document.getElementById('bookForm').style.display = 'none';
@@ -511,7 +497,7 @@ async function submitPost() {
   }
 
   try {
-    const { error } = await supabase.from('community_posts').insert([{
+    const { error } = await sb.from('community_posts').insert([{
       type: 'post',
       title: title,
       body: body,
@@ -531,7 +517,7 @@ async function submitPost() {
 
 async function loadNews() {
   try {
-    const { data } = await supabase
+    const { data } = await sb
       .from('community_posts')
       .select('*')
       .eq('type', 'news')
@@ -540,10 +526,10 @@ async function loadNews() {
     const html = (data || []).map(item => `
       <div class="post-card">
         <div class="post-header">
-          <div class="post-title">${item.title}</div>
+          <div class="post-title">${esc(item.title)}</div>
           <div class="post-date">${new Date(item.created_at).toLocaleDateString('ko-KR')}</div>
         </div>
-        <div class="post-body">${item.body}</div>
+        <div class="post-body">${esc(item.body)}</div>
       </div>
     `).join('');
     
@@ -555,7 +541,7 @@ async function loadNews() {
 
 async function loadEvents() {
   try {
-    const { data } = await supabase
+    const { data } = await sb
       .from('community_posts')
       .select('*')
       .eq('type', 'event')
@@ -566,11 +552,11 @@ async function loadEvents() {
       return `
         <div class="post-card event">
           <div class="post-header">
-            <div class="post-title">${item.title}</div>
-            <div class="post-date">${extra.date || ''}</div>
+            <div class="post-title">${esc(item.title)}</div>
+            <div class="post-date">${esc(extra.date || '')}</div>
           </div>
-          <div class="post-body"><strong>📍 ${extra.location || '장소 미정'}</strong></div>
-          <div class="post-body">${item.body}</div>
+          <div class="post-body"><strong>📍 ${esc(extra.location || '장소 미정')}</strong></div>
+          <div class="post-body">${esc(item.body)}</div>
         </div>
       `;
     }).join('');
@@ -583,7 +569,7 @@ async function loadEvents() {
 
 async function loadCoupons() {
   try {
-    const { data } = await supabase
+    const { data } = await sb
       .from('community_posts')
       .select('*')
       .eq('type', 'coupon')
@@ -591,11 +577,11 @@ async function loadCoupons() {
     
     const html = (data || []).map(item => `
       <div class="post-card coupon">
-        <div class="post-body">${item.body}</div>
+        <div class="post-body">${esc(item.body)}</div>
         <div class="coupon-code">
           <div class="coupon-label">쿠폰 코드</div>
-          <div class="coupon-value">${item.title}</div>
-          <button class="coupon-copy" onclick="navigator.clipboard.writeText('${item.title}')">복사</button>
+          <div class="coupon-value">${esc(item.title)}</div>
+          <button class="coupon-copy" data-c="${esc(item.title)}" onclick="navigator.clipboard.writeText(this.dataset.c)">복사</button>
         </div>
       </div>
     `).join('');
@@ -608,7 +594,7 @@ async function loadCoupons() {
 
 async function loadBooks() {
   try {
-    const { data } = await supabase
+    const { data } = await sb
       .from('community_posts')
       .select('*')
       .eq('type', 'book')
@@ -619,11 +605,11 @@ async function loadBooks() {
       return `
         <div class="post-card book">
           <div class="post-header">
-            <div class="post-title">${item.title}</div>
+            <div class="post-title">${esc(item.title)}</div>
           </div>
-          <div class="post-body"><strong>저자: ${extra.author || '미정'}</strong></div>
-          <div class="post-body">${item.body}</div>
-          ${extra.link ? `<div class="badge"><a href="${extra.link}" target="_blank" style="color:inherit;text-decoration:none;">펀매 참여하기 →</a></div>` : ''}
+          <div class="post-body"><strong>저자: ${esc(extra.author || '미정')}</strong></div>
+          <div class="post-body">${esc(item.body)}</div>
+          ${safeUrl(extra.link) ? `<div class="badge"><a href="${safeUrl(extra.link)}" rel="noopener noreferrer" target="_blank" style="color:inherit;text-decoration:none;">펀매 참여하기 →</a></div>` : ''}
         </div>
       `;
     }).join('');
@@ -636,7 +622,7 @@ async function loadBooks() {
 
 async function loadPosts() {
   try {
-    const { data } = await supabase
+    const { data } = await sb
       .from('community_posts')
       .select('*')
       .eq('type', 'post')
@@ -645,10 +631,10 @@ async function loadPosts() {
     const html = (data || []).map(item => `
       <div class="post-card">
         <div class="post-header">
-          <div class="post-title">${item.title}</div>
+          <div class="post-title">${esc(item.title)}</div>
           <div class="post-date">${new Date(item.created_at).toLocaleDateString('ko-KR')}</div>
         </div>
-        <div class="post-body">${item.body}</div>
+        <div class="post-body">${esc(item.body)}</div>
       </div>
     `).join('');
     
