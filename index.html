@@ -156,6 +156,30 @@ header#siteHeader .navlinks.open{max-height:calc(100dvh - 110px)!important}
 }
 </style>
 <style id="menu-icons">#navLinks .mi{flex:0 0 40px;width:40px;height:40px;object-fit:contain;border-radius:9px}@media(max-width:360px){.mi{flex-basis:30px;width:30px;height:30px}li a span{font-size:15px;white-space:nowrap}li a{padding-left:10px!important;padding-right:10px!important;gap:8px!important}li em{flex-basis:44px!important}}#navLinks li a span{flex:1}</style>
+<style id="chapters-css">
+.ch-wrap{padding:18px 14px 8px;background:#fff}
+.ch-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px}
+.ch-top p{margin:0;font-weight:900;font-size:16px;line-height:1.7;font-family:inherit;color:#0D47A1}
+.ch-all{border:3px solid #0D47A1;background:#fff;color:#0D47A1;font-weight:900;font-size:15px;line-height:1.4;font-family:inherit;padding:9px 14px;border-radius:12px;white-space:nowrap}
+details.ch{margin:0 0 14px;border:3px solid var(--c);border-radius:16px;background:#fff;overflow:hidden}
+details.ch>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 14px;cursor:pointer;color:var(--c);-webkit-tap-highlight-color:transparent}
+details.ch>summary::-webkit-details-marker{display:none}
+.ch-n{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;line-height:34px;font-family:inherit;text-align:center}
+.ch-t{flex:1 1 auto;min-width:0;display:block;text-align:left}
+.ch-t b{display:block;font-weight:900;font-size:20px;line-height:1.5;font-family:inherit;color:var(--c)}
+.ch-t small span{white-space:nowrap}.ch-t small{display:block;margin-top:4px;font-weight:700;font-size:14px;line-height:1.8;font-family:inherit;color:#1a1a1a;word-break:keep-all}
+.ch-x{flex:0 0 auto;width:26px;height:26px;position:relative}
+.ch-x:before,.ch-x:after{content:"";position:absolute;left:3px;right:3px;top:11px;height:4px;border-radius:2px;background:var(--c)}
+.ch-x:after{transform:rotate(90deg);transition:transform .2s}
+details.ch[open]>summary{background:var(--c)}
+details.ch[open]>summary .ch-t b,details.ch[open]>summary .ch-t small{color:#fff}
+details.ch[open]>summary .ch-n{background:#fff;color:var(--c)}
+details.ch[open]>summary .ch-x:before,details.ch[open]>summary .ch-x:after{background:#fff}
+details.ch[open]>summary .ch-x:after{transform:rotate(0)}
+.ch-body{display:block}
+@media(max-width:360px){.ch-t b{font-size:18px}.ch-t small{font-size:13px}.ch-n{width:34px;height:34px;font-size:17px}}
+@media(min-width:900px){.ch-wrap{max-width:1100px;margin:0 auto}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">본문 바로가기</a>
@@ -312,29 +336,7 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
 </section>
 
 <!-- 🧠 뇌건강체크 (BHC) 앱 다운로드 섹션 -->
-<section style="background:linear-gradient(180deg,#161a3d 0%,#1d2350 55%,#161a3d 100%); padding:72px 20px; position:relative; overflow:hidden;">
-  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,168,76,.16), transparent 70%); pointer-events:none;"></div>
-  <div style="max-width:760px; margin:0 auto; position:relative; text-align:center;">
-    <div style="display:inline-flex; align-items:center; gap:8px; padding:7px 18px; border:1px solid rgba(201,168,76,.45); border-radius:999px; margin-bottom:26px;">
-      <span style="width:6px; height:6px; border-radius:50%; background:#c9a84c; display:inline-block;"></span>
-      <span style="color:#c9a84c; font-size:12px; font-weight:800; letter-spacing:.16em;">BRAIN HEALTH CHECK</span>
-    </div>
-    <h2 style="color:#fff; font-size:clamp(24px,6.2vw,40px); font-weight:900; line-height:1.42; letter-spacing:-.02em; word-break:keep-all; margin-bottom:20px;">
-      나의 뇌는 지금<br>어떤 상태일까요?
-    </h2>
-    <p style="color:rgba(255,255,255,.72); font-size:clamp(14px,3.8vw,17px); font-weight:500; line-height:1.95; word-break:keep-all; margin-bottom:34px;">
-      글이 아닌 <strong style="color:#c9a84c; font-weight:800;">그림으로 답하는</strong> 48개의 문항.<br>읽기 부담 없이 다양한 뇌 영역을 스스로 점검합니다.
-    </p>
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:38px;"><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">기억</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">속도</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">집중</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">감정</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">판단</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">실행</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">조절</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">공간</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">언어</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">유연</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">창의</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">공감</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">메타</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">동기</span></div>
-    <a href="/bhc.html" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:60px; padding:18px 46px; background:linear-gradient(135deg,#d4b45a 0%,#c9a84c 100%); color:#161a3d; border-radius:14px; font-weight:900; font-size:clamp(16px,4.4vw,19px); text-decoration:none; letter-spacing:-.01em; box-shadow:0 14px 34px -14px rgba(201,168,76,.75);">
-      뇌건강체크 시작하기 <span style="font-size:19px;">&rarr;</span>
-    </a>
-    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px 28px; margin-top:30px;"><span style="color:rgba(255,255,255,.55); font-size:12.5px; font-weight:600;">설치 없이 웹에서 바로</span><span style="color:rgba(255,255,255,.55); font-size:12.5px; font-weight:600;">약 10분 소요</span><span style="color:rgba(255,255,255,.55); font-size:12.5px; font-weight:600;">결과 즉시 확인</span></div>
-    <p style="margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.09); font-size:11.5px; color:rgba(255,255,255,.4); line-height:1.8; word-break:keep-all;">
-      뇌 건강을 스스로 이해하기 위한 교육용 도구입니다.
-    </p>
-  </div>
-</section>
+
 
 <!-- 🏋️ BHC 뇌건강 무료훈련실 (럭셔리 헬스클럽 간판) -->
 <style>
@@ -388,205 +390,20 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
   .bhtc-pills{justify-content:flex-start;}
 }
 </style>
-<section style="background:linear-gradient(180deg,#0a0c22 0%,#151a3e 50%,#0a0c22 100%); padding:60px 20px 64px; position:relative; overflow:hidden;">
-  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 8%, rgba(201,168,76,.22), transparent 70%); pointer-events:none;"></div>
-  <div class="bhtc-outer">
 
-    <div class="bhtc-plaque" style="position:relative; border:3px solid #c9a84c; border-radius:22px; padding:32px 22px 28px; background:linear-gradient(160deg,#181c42 0%,#101332 100%);">
-
-      <span class="bhtc-bulb" aria-hidden="true" style="left:6.0%; top:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:0.0s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:17.0%; top:-5px; background:#9b7cff; box-shadow:0 0 8px 2px #9b7cff; animation-delay:0.18s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:28.0%; top:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:0.36s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:39.0%; top:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:0.54s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:50.0%; top:-5px; background:#e8708a; box-shadow:0 0 8px 2px #e8708a; animation-delay:0.72s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:61.0%; top:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:0.9s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:72.0%; top:-5px; background:#9b7cff; box-shadow:0 0 8px 2px #9b7cff; animation-delay:1.08s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:83.0%; top:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:1.26s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:94.0%; top:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:1.44s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:6.0%; bottom:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:0.4s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:17.0%; bottom:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:0.58s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:28.0%; bottom:-5px; background:#e8708a; box-shadow:0 0 8px 2px #e8708a; animation-delay:0.76s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:39.0%; bottom:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:0.94s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:50.0%; bottom:-5px; background:#9b7cff; box-shadow:0 0 8px 2px #9b7cff; animation-delay:1.12s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:61.0%; bottom:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:1.3s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:72.0%; bottom:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:1.48s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:83.0%; bottom:-5px; background:#e8708a; box-shadow:0 0 8px 2px #e8708a; animation-delay:1.66s;"></span>
-      <span class="bhtc-bulb" aria-hidden="true" style="left:94.0%; bottom:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:1.84s;"></span>
-
-      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; top:12px; left:16px; color:#f5d98a; font-size:15px; animation-delay:0s;">✦</span>
-      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; top:12px; right:16px; color:#9b7cff; font-size:15px; animation-delay:.6s;">✦</span>
-      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; bottom:12px; left:16px; color:#2dd4c4; font-size:15px; animation-delay:1.2s;">✦</span>
-      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; bottom:12px; right:16px; color:#e8708a; font-size:15px; animation-delay:1.8s;">✦</span>
-
-      <div class="bhtc-flex">
-        <div class="bhtc-icon-col">
-          <svg class="bhtc-mascot-svg" viewBox="0 0 200 180" aria-hidden="true">
-<defs><radialGradient id="bg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fff8d5"/><stop offset=".6" stop-color="#f5d98a"/><stop offset="1" stop-color="#f0a23b"/></radialGradient><linearGradient id="dg"><stop stop-color="#9b7cff"/><stop offset=".5" stop-color="#f5d98a"/><stop offset="1" stop-color="#2dd4c4"/></linearGradient></defs>
-<g class="bhc-spark" style="animation-delay:0s"><path d="M24 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f5d98a"/></g>
-<g class="bhc-spark" style="animation-delay:.55s"><path d="M176 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#9b7cff"/></g>
-<g class="bhc-spark" style="animation-delay:1s"><path d="M182 108l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#2dd4c4"/></g>
-<g class="bhc-spark" style="animation-delay:1.4s"><path d="M24 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f5a524"/></g>
-<g class="bhc-brain-mascot">
-<g class="bhc-arm-left"><path d="M67 105C51 103 42 94 37 82c-3-7 1-13 8-14 7-1 12 4 15 11l10 18z" fill="#f5a524" stroke="#161a3d" stroke-width="3"/><circle cx="43" cy="72" r="9" fill="#ffd98a" stroke="#161a3d" stroke-width="2"/></g>
-<g class="bhc-arm-right"><path d="M133 105c16-2 25-11 30-23 3-7-1-13-8-14-7-1-12 4-15 11l-10 18z" fill="#f5a524" stroke="#161a3d" stroke-width="3"/><circle cx="157" cy="72" r="9" fill="#ffd98a" stroke="#161a3d" stroke-width="2"/></g>
-<g class="bhc-db-left" stroke="#161a3d" stroke-width="2.5"><rect x="27" y="62" width="42" height="7" rx="3.5" fill="url(#dg)"/><rect x="21" y="52" width="10" height="27" rx="3" fill="#2dd4c4"/><rect x="65" y="52" width="10" height="27" rx="3" fill="#9b7cff"/></g>
-<g class="bhc-db-right" stroke="#161a3d" stroke-width="2.5"><rect x="131" y="62" width="42" height="7" rx="3.5" fill="url(#dg)"/><rect x="125" y="52" width="10" height="27" rx="3" fill="#9b7cff"/><rect x="169" y="52" width="10" height="27" rx="3" fill="#2dd4c4"/></g>
-<path d="M100 25C84 14 66 23 65 39 51 40 46 53 52 64c-8 11-2 24 10 28-2 15 9 24 22 22 8 11 24 11 32 0 13 2 24-7 22-22 12-4 18-17 10-28 6-11 1-24-13-25-1-16-19-25-35-14z" fill="url(#bg)" stroke="#161a3d" stroke-width="3.5"/>
-<g fill="none" stroke="#b66b3b" stroke-width="3" stroke-linecap="round"><path d="M76 40c-10 5-9 15-1 19-8 5-7 14 2 16"/><path d="M89 32c-7 8-5 17 2 21-8 6-6 15 2 18-8 7-6 18 2 21"/><path d="M124 32c7 8 5 17-2 21 8 6 6 15-2 18 8 7 6 18-2 21"/><path d="M112 40c9 5 8 15 1 19 8 5 7 14-1 16"/></g>
-<circle cx="83" cy="76" r="5.5" fill="#161a3d"/><circle cx="117" cy="76" r="5.5" fill="#161a3d"/><circle cx="85" cy="74" r="2" fill="white"/><circle cx="119" cy="74" r="2" fill="white"/><path d="M84 92q16 13 32 0" fill="none" stroke="#161a3d" stroke-width="4" stroke-linecap="round"/>
-</g><ellipse cx="100" cy="146" rx="48" ry="7" fill="#f5a524" opacity=".2"/>
-</svg>
-        </div>
-
-        <div class="bhtc-text-col">
-      <div class="bhtc-badge" style="display:inline-flex; align-items:center; gap:7px; padding:6px 16px; border:1px solid rgba(201,168,76,.55); border-radius:999px; margin-bottom:18px;">
-        <span style="width:5px; height:5px; border-radius:50%; background:#f5d98a; display:inline-block;"></span>
-        <span style="color:#f5d98a; font-size:10.5px; font-weight:800; letter-spacing:.18em;">BRAIN HEALTH CLUB</span>
-      </div>
-
-      <h2 class="bhtc-title" style="font-size:clamp(27px,7.8vw,37px); font-weight:900; letter-spacing:.01em; line-height:1.3; margin-bottom:8px; background:linear-gradient(90deg,#f5d98a 0%,#c9a84c 25%,#f5a524 50%,#c9a84c 75%,#f5d98a 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">
-        뇌건강헬스클럽
-      </h2>
-      <p class="bhtc-sub" style="color:#fff; font-size:15px; font-weight:800; letter-spacing:.05em; margin-bottom:20px;">
-        BHC 뇌건강 무료훈련실
-      </p>
-
-      <p class="bhtc-desc" style="color:rgba(255,255,255,.78); font-size:14.5px; font-weight:600; line-height:1.95; word-break:keep-all; margin-bottom:22px;">
-        회원, 방문자, 피검사자 누구나<br><strong style="color:#f5d98a; font-weight:900;">무료로 입장</strong>할 수 있는 훈련 공간입니다.
-      </p>
-
-      <div class="bhtc-pills">
-        <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#fff; font-size:12.5px; font-weight:800; background:rgba(255,255,255,.06);">능력다중검사</span>
-        <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#fff; font-size:12.5px; font-weight:800; background:rgba(255,255,255,.06);">뇌기능시스템</span>
-        <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#fff; font-size:12.5px; font-weight:800; background:rgba(255,255,255,.06);">뇌컨디션체크</span>
-      </div>
-
-      <a href="/brain-warmup.html" id="bhtcEnterBtn" class="bhtc-enterbtn" style="display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:58px; padding:17px 44px; background:linear-gradient(135deg,#f5d98a 0%,#c9a84c 50%,#f5a524 100%); color:#161a3d; border-radius:999px; font-weight:900; font-size:17.5px; text-decoration:none; letter-spacing:-.01em; box-shadow:0 16px 34px -12px rgba(201,168,76,.85);">
-        두뇌 워밍업 <span style="font-size:18px;">&rarr;</span>
-      </a>
-
-      <a href="/bhtc.html" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:14px; padding:10px 18px; border:1px solid rgba(201,168,76,.4); border-radius:999px; color:#f5d98a; font-size:13px; font-weight:800; text-decoration:none;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-        휴대폰 홈 화면에 앱으로 설치하기
-      </a>
-      <script>
-        // 2026-09-27: 뇌건강헬스클럽 카드의 "입장하기"(→ /brain_training.html) 버튼 제거.
-        // 같은 훈련 시스템으로 가는 중복 입구였던 카드 버튼을 없애고,
-        // 아래 별도 "🧠 뇌훈련 프로그램" 배너 섹션 하나로 입구를 통합함.
-        // 이 카드의 버튼은 이제 신규 기능인 두뇌 워밍업(/brain-warmup.html) 전용.
-      </script>
-        </div>
-      </div>
-    </div>
-
-    <p style="margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,.09); font-size:11.5px; color:rgba(255,255,255,.45); line-height:1.85; word-break:keep-all;">
-      * 훈련은 기존 검사 시스템(능력다중검사·뇌기능시스템·뇌컨디션체크 등)과 연결되며,<br>전용 훈련 프로그램은 순차적으로 오픈됩니다.
-    </p>
-  </div>
-</section>
 
 <!-- 🧠 뇌훈련 프로그램 배너 (숫자/산수 도메인 파일럿 공개) -->
 <style>
 @keyframes btPulse{0%,100%{box-shadow:0 0 0 0 rgba(124,92,255,.45);}50%{box-shadow:0 0 0 14px rgba(124,92,255,0);}}
 .bt-pulse{animation:btPulse 2.2s ease-out infinite;}
 </style>
-<section style="background:linear-gradient(180deg,#0a0c22 0%,#14163a 50%,#0a0c22 100%); padding:56px 20px 60px; position:relative; overflow:hidden;">
-  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 80% 55% at 50% 6%, rgba(124,92,255,.18), transparent 70%); pointer-events:none;"></div>
-  <div style="max-width:900px; margin:0 auto; position:relative; text-align:center;">
 
-    <div style="display:inline-flex; align-items:center; gap:7px; padding:6px 16px; border:1px solid rgba(124,92,255,.5); border-radius:999px; margin-bottom:18px;">
-      <span style="width:5px; height:5px; border-radius:50%; background:#9b7cff;"></span>
-      <span style="color:#b9a8ff; font-size:10.5px; font-weight:800; letter-spacing:.16em;">BRAIN TRAINING PROGRAM</span>
-    </div>
-
-    <h2 style="font-size:clamp(26px,7vw,38px); font-weight:900; line-height:1.35; margin-bottom:10px; color:#fff;">
-      🧠 뇌훈련 프로그램
-    </h2>
-    <p style="color:rgba(255,255,255,.7); font-size:14.5px; font-weight:600; line-height:1.9; word-break:keep-all; margin-bottom:26px;">
-      10개 도메인 × 8개 훈련, 총 80개 실전 프로그램으로 설계됩니다.<br>
-      <strong style="color:#b9a8ff;">숫자/산수 도메인 8종</strong>이 먼저 문을 열었습니다 — 지금 바로 체험해 보세요.
-    </p>
-
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:30px;">
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🔢 빠른 계산</span>
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">📈 수열 완성</span>
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🧩 숫자 기억</span>
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">✖️ 수학 문제</span>
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">⚖️ 숫자 비교</span>
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🎲 확률 게임</span>
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">⚡ 계산 스피드</span>
-      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🔍 수의 규칙</span>
-    </div>
-
-    <a href="/brain_training.html" class="bt-pulse" style="display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:58px; padding:17px 44px; background:linear-gradient(135deg,#9b7cff 0%,#7c5cff 50%,#5b3fd6 100%); color:#fff; border-radius:999px; font-weight:900; font-size:17px; text-decoration:none; letter-spacing:-.01em; box-shadow:0 16px 34px -12px rgba(124,92,255,.7);">
-      지금 훈련 시작하기 <span style="font-size:18px;">&rarr;</span>
-    </a>
-
-    <p style="margin-top:22px; font-size:11.5px; color:rgba(255,255,255,.42); line-height:1.85; word-break:keep-all;">
-      * 언어/단어·논리/추론·시각/공간 등 나머지 9개 도메인은 순차적으로 오픈됩니다.
-    </p>
-  </div>
-</section>
 
 
 <!-- ============================================================
      MISSION / VISION / FOUNDING CREED / CORE VALUES
      ============================================================ -->
-<section class="creed-section" id="creed">
-  <div class="wrap creed-wrap">
 
-    <div class="creed-mv-grid">
-      <div class="creed-mv-card">
-        <span class="creed-mv-label">MISSION</span>
-        <p class="creed-mv-text">사람을 이해하여<br>사람을 성장시킨다.</p>
-      </div>
-      <div class="creed-mv-card">
-        <span class="creed-mv-label">VISION</span>
-        <p class="creed-mv-text">대한민국을 대표하는<br>사람 이해 교육·연구 플랫폼</p>
-      </div>
-    </div>
-
-    <div class="creed-divider"><span></span></div>
-
-    <div class="creed-statement">
-      <span class="creed-eyebrow">WHAT WE BUILD</span>
-      <p class="creed-line">우리는 사람을 평가하지 않습니다.<br>스스로를 이해하도록 돕는 도구를 만듭니다.</p>
-      <p class="creed-line creed-line-muted">검사지 앞에서 사람은 긴장합니다.<br>틀릴까 걱정하는 순간,<br>결과는 실제보다 낮게 나옵니다.</p>
-      <p class="creed-line creed-line-muted">그래서 우리는<br>글 대신 그림으로 묻는 방식을 택했습니다.</p>
-      <p class="creed-line creed-line-muted">읽는 부담을 덜어내면<br>유아부터 시니어까지, 같은 도구를 씁니다.</p>
-      <p class="creed-line creed-line-muted" style="margin-bottom:0;">17년의 현장 경험을<br>12개의 시스템으로 옮긴 이유입니다.</p>
-    </div>
-
-    <div class="creed-divider"><span></span></div>
-
-    <div class="creed-values">
-      <span class="creed-eyebrow" style="text-align:center;display:block;">CORE VALUES</span>
-      <div class="creed-values-grid">
-        <div class="creed-value">
-          <span class="creed-value-kr">이해</span><span class="creed-value-en">Understanding</span>
-          <p>사람을 판단하기 전에 이해한다.</p>
-        </div>
-        <div class="creed-value">
-          <span class="creed-value-kr">성장</span><span class="creed-value-en">Growth</span>
-          <p>배움은 자신을 변화시키는 첫걸음이다.</p>
-        </div>
-        <div class="creed-value">
-          <span class="creed-value-kr">나눔</span><span class="creed-value-en">Sharing</span>
-          <p>성장은 나눌 때 더 큰 가치를 만든다.</p>
-        </div>
-        <div class="creed-value">
-          <span class="creed-value-kr">실천</span><span class="creed-value-en">Practice</span>
-          <p>지식은 행동으로 이어질 때 의미가 있다.</p>
-        </div>
-        <div class="creed-value creed-value-torch">
-          <span class="creed-value-kr">도구</span><span class="creed-value-en">Tools</span>
-          <p>철학은 손에 잡히는 도구가 될 때 비로소 현장에서 쓰인다.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
 
 
 <main id="main">
@@ -685,278 +502,189 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
   <span class="promo-arrow">→</span>
 </a>
 
-<section id="trust-stats" style="padding:48px 0 8px;">
-  <div class="wrap">
-    <div class="stat-row">
-      <div class="stat-card"><div class="stat-num">17<span>년</span></div><div class="stat-label">교육·상담 경험</div></div>
-      <div class="stat-card"><div class="stat-num">12<span>종</span></div><div class="stat-label">개발 완료 시스템</div></div>
-      <div class="stat-card"><div class="stat-num">전<span>연령</span></div><div class="stat-label">맞춤 프로그램</div></div>
-      <div class="stat-card"><div class="stat-num">이미지<span>기반</span></div><div class="stat-label">직관적 체험</div></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- Senior Cognitive Health Center -->
-<section id="senior" style="background:linear-gradient(180deg,var(--bg2),var(--bg3));padding:64px 0;">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--gold)"></span>SENIOR COGNITIVE HEALTH CENTER</div>
-      <h2 class="sec-title">고령사회 시대, 한국뇌심리연구소 부설 시니어인지건강센터</h2>
-      <p style="color:var(--body);max-width:760px;margin-top:10px;line-height:1.7;">한국뇌심리연구소의 핵심 전문기관으로, 이미지 기반 뇌인지 검사 노하우를 시니어 세대에 맞춰 재설계한 인지건강 관리·인지훈련 프로그램을 운영합니다.</p>
-    </div>
 
-    <div class="senior-photo-wrap">
-      <img loading="lazy" width="1419" height="1920" decoding="async" src="assets/img/index-005-senior-white-v2.webp" alt="시니어를 위한 인지기능 건강 체크" class="senior-photo">
-    </div>
 
-    <div class="senior-info-grid" style="display:grid;grid-template-columns:1fr;gap:24px;margin-top:36px;">
 
-      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
-        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">왜 시니어인지건강이 중요한가</h3>
-        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">고령사회 진입과 함께 어르신이 인지건강을 스스로 살피는 교육의 수요가 빠르게 늘고 있습니다. 기억력·집중력·판단력 등 뇌기능을 정기적으로 점검하고 훈련하는 것이 인지건강 유지의 핵심입니다.</p>
-      </div>
-
-      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
-        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">센터에서 제공하는 서비스</h3>
-        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">인지건강 관리 교육, 이미지 기반 인지훈련 프로그램, 뇌나이 검사, 시니어 전용 뇌성향 검사, 보호자·가족 대상 교육, 복지관·요양시설 등 출강 프로그램을 제공합니다.</p>
-      </div>
-
-      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
-        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">대상</h3>
-        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">인지건강을 스스로 점검하고 싶은 어르신, 부모님의 인지건강이 걱정되는 가족, 복지관·요양시설 등 시니어 대상 프로그램을 운영하는 기관 담당자.</p>
-      </div>
-
-      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
-        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">기대효과</h3>
-        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">정기적인 인지기능 점검을 통한 조기 대응, 이미지 기반 훈련을 통한 뇌기능 활성화, 기관 차원의 표준화된 시니어 인지건강 교육 커리큘럼 확보.</p>
-      </div>
-
-    </div>
-
-    <div style="margin-top:36px;">
-      <a href="#contact" class="btn btn-primary">기관출강·프로그램 도입 문의 →</a>
-    </div>
-  </div>
-</section>
-
-<section id="why-cognitive">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--gold)"></span>WHY IT MATTERS</div>
-      <h2 class="sec-title">기억력을 이해하면, 인지건강이 보입니다</h2>
-      <p class="sec-desc">나이가 들면서 기억력의 변화는 일상생활에서 가장 먼저 체감되는 인지기능 중 하나입니다. 자신의 현재 상태를 이해하고 꾸준히 점검하는 것이 인지건강 관리의 출발점이 될 수 있습니다.</p>
-    </div>
-    <div class="evi-grid">
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--teal)">1</span>
-        <div><h3 class="evi-name">정기적인 자가점검</h3><div class="evi-desc">변화의 흐름을 스스로 확인할 수 있습니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--orange)">2</span>
-        <div><h3 class="evi-name">이미지 기반 체험</h3><div class="evi-desc">글이 아닌 이미지로, 부담 없이 참여합니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--purple)">3</span>
-        <div><h3 class="evi-name">교육적 피드백</h3><div class="evi-desc">결과를 이해하기 쉬운 언어로 설명받습니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--gold)">4</span>
-        <div><h3 class="evi-name">개선 훈련법 지도</h3><div class="evi-desc">점검 결과에 맞춘 두뇌 훈련 방법을 안내받습니다.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- About / Director -->
-<section id="about" style="overflow:hidden;max-width:100vw;">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--teal)"></span>ABOUT US</div>
-      <h2 class="sec-title">한국뇌심리연구소 소장&nbsp;임찬우</h2>
-    </div>
-    <div class="dir-grid">
-      <div class="dir-photo-wrap">
-        <img loading="lazy" width="640" height="853" decoding="async" src="assets/img/index-006-20e28eb971.webp" alt="임찬우 소장" class="dir-photo">
-      </div>
-      <div>
-        <h3 class="dir-name">임찬우 소장</h3>
-        <div class="dir-role">한국뇌심리연구소 소장 · 뇌심리 분석시스템 개발자</div>
 
-        <div class="tag-row">
-          <span class="tag"><span class="dot" style="background:var(--teal)"></span>상담·교육 경력 17년</span>
-          <span class="tag"><span class="dot" style="background:var(--orange)"></span>뇌과학 석사</span>
-          <span class="tag"><span class="dot" style="background:var(--purple)"></span>저서 다수 출간</span>
-          <span class="tag"><span class="dot" style="background:var(--gold)"></span>12종 분석시스템 개발</span>
-        </div>
-
-        <div class="mini-timeline">
-          <div class="mt-item"><div class="mt-year">2000</div><div class="mt-desc">창업심리 강의 시작</div></div>
-          <div class="mt-item"><div class="mt-year">2009</div><div class="mt-desc">한국뇌심리연구소 설립</div></div>
-          <div class="mt-item"><div class="mt-year">2017</div><div class="mt-desc">첫 저서 출간</div></div>
-          <div class="mt-item"><div class="mt-year">2026</div><div class="mt-desc">12종 분석시스템 온라인 배포</div></div>
-        </div>
-
-        <div style="margin-top:18px;">
-          <a href="principles.html" class="btn btn-outline">개발 원칙 보기 →</a>
-        </div>
-      </div>
-    </div>
-    <div class="greeting">
-      17년간 쌓아온 상담·교육 경험을 바탕으로, 이미지 기반 체험을 통해 나와 가족의 뇌 성향을 스스로 이해할 수 있도록 돕습니다. 유아부터 시니어까지, 연령에 맞춘 방식으로 자기이해의 기회를 제공합니다.<br><br>
-      17년간 교육과 상담 현장에서 축적한 경험을 바탕으로 연구와 프로그램 개발을 지속하고 있습니다.
-      <div class="greeting-sign">— 임찬우 소장</div>
-    </div>
-  </div>
-</section>
 
 <!-- BI 로고 의미 -->
-<section id="bi-logo" style="padding-top:0;">
-  <div class="wrap">
-    <div class="bi-logo-card">
-      <div class="bi-logo-mark">
-        <span class="dotmark"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></span>
-      </div>
-      <div class="bi-logo-text">
-        <h3 class="bi-logo-title">BI(Brand Identity) — 4개의 점이 상징하는 것</h3>
-        <p class="bi-logo-desc">한국뇌심리연구소의 로고는 뇌의 4개 핵심 영역을 4개의 점으로 형상화했습니다. 각 점의 크기와 색은 서로 다른 뇌 기능이 균형을 이루며 하나의 인격체를 이룬다는 연구소의 철학을 담고 있습니다.</p>
-        <div class="bi-logo-legend">
-          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--teal)"></span><b>전뇌</b><span>통합·조율의 중심</span></div>
-          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--orange)"></span><b>우뇌</b><span>창의·직관</span></div>
-          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--purple)"></span><b>좌뇌</b><span>논리·분석</span></div>
-          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--gold)"></span><b>조절력</b><span>정교한 자기조절</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- 조직도 -->
-<section id="organization">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--teal)"></span>ORGANIZATION</div>
-      <h2 class="sec-title">한국뇌심리연구소 조직도</h2>
-      <p class="sec-desc">연구·교육·상담·콘텐츠 개발을 하나의 시스템으로 운영합니다.</p>
-    </div>
 
-    <div class="org-chart">
-      <div class="org-root-wrap">
-        <div class="org-root-card">한국뇌심리연구소</div>
-      </div>
-      <div class="org-branches">
-        <div class="org-branch">
-          <div class="org-dept-card" style="--dept-color:var(--purple);">
-            <h3><span class="dot" style="background:var(--purple)"></span>연구개발본부</h3>
-            <ul>
-              <li>BIPS 개발</li>
-              <li>이미지 기반 검사</li>
-              <li>그림검사 연구</li>
-              <li>뇌심리 연구</li>
-              <li>AI 기반 분석 연구</li>
-            </ul>
-          </div>
-        </div>
-        <div class="org-branch">
-          <div class="org-dept-card" style="--dept-color:var(--orange);">
-            <h3><span class="dot" style="background:var(--orange)"></span>교육사업본부</h3>
-            <ul>
-              <li>강사양성과정</li>
-              <li>전문교육</li>
-              <li>기관교육</li>
-              <li>부모교육</li>
-              <li>교사교육</li>
-              <li>기업교육</li>
-            </ul>
-          </div>
-        </div>
-        <div class="org-branch">
-          <div class="org-dept-card" style="--dept-color:var(--teal);">
-            <h3><span class="dot" style="background:var(--teal)"></span>콘텐츠사업본부</h3>
-            <ul>
-              <li>도서 출판</li>
-              <li>유튜브</li>
-              <li>팟캐스트</li>
-              <li>블로그</li>
-              <li>SNS</li>
-              <li>온라인 콘텐츠</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="org-senior-wrap">
-        <div class="org-senior-card">
-          <h3>부설 시니어인지건강센터</h3>
-          <p>상담 · 교육 · 프로그램 운영</p>
-          <div class="org-senior-tags">
-            <span>✔ 기억력</span><span>✔ 인지건강</span><span>✔ 뇌나이</span>
-            <span>✔ 두뇌훈련</span><span>✔ 인지활동</span><span>✔ 교육프로그램</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p class="org-footnote">한국뇌심리연구소는 연구·교육·콘텐츠·인지건강 프로그램을 하나의 통합 시스템으로 운영합니다.</p>
-  </div>
-</section>
 
 <!-- Services -->
-<section id="why-us">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--purple)"></span>WHY US</div>
-      <h2 class="sec-title">왜 한국뇌심리연구소인가?</h2>
+
+
+
+
+
+
+<!-- Publications -->
+
+
+
+
+<!-- Senior Programs -->
+
+
+<!-- Community Ecosystem - 핵심 전략 섹션 -->
+
+
+
+
+
+
+
+
+<!-- Scientific evidence -->
+
+
+
+
+<!-- Development principles -->
+
+
+<!-- Philosophy -->
+
+
+
+
+<!-- Membership / Referral Promo -->
+
+
+<!-- Contact / Partnership -->
+
+
+
+
+
+<div class="ch-wrap" id="chapters"><div class="ch-top"><p>항목을 눌러 펼쳐 보세요</p><button type="button" class="ch-all" id="chAll">모두 펼치기</button></div>
+<details class="ch" id="ch-health" style="--c:#C62828"><summary><span class="ch-n">1</span><span class="ch-t"><b>뇌건강 체크·검사</b><small><span>뇌 상태 체크</span> · <span>뇌건강헬스클럽</span> · <span>핵심 분석·체크 시스템</span> · <span>이미지 뇌 성향</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<section style="background:linear-gradient(180deg,#161a3d 0%,#1d2350 55%,#161a3d 100%); padding:72px 20px; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,168,76,.16), transparent 70%); pointer-events:none;"></div>
+  <div style="max-width:760px; margin:0 auto; position:relative; text-align:center;">
+    <div style="display:inline-flex; align-items:center; gap:8px; padding:7px 18px; border:1px solid rgba(201,168,76,.45); border-radius:999px; margin-bottom:26px;">
+      <span style="width:6px; height:6px; border-radius:50%; background:#c9a84c; display:inline-block;"></span>
+      <span style="color:#c9a84c; font-size:12px; font-weight:800; letter-spacing:.16em;">BRAIN HEALTH CHECK</span>
     </div>
-    <div class="evi-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--teal)">1</span>
-        <div><h3 class="evi-name">이미지 기반 체험</h3><div class="evi-desc">글이 아닌 이미지로 진행해, 읽고 쓰는 부담 없이 참여할 수 있습니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--orange)">2</span>
-        <div><h3 class="evi-name">문해력 영향 최소화</h3><div class="evi-desc">나이·학력과 무관하게, 누구나 직관적으로 답할 수 있도록 설계했습니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--purple)">3</span>
-        <div><h3 class="evi-name">연령 맞춤 설계</h3><div class="evi-desc">유치부부터 시니어까지, 연령별로 문항 수와 제한시간을 다르게 구성했습니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--gold)">4</span>
-        <div><h3 class="evi-name">교육적 피드백</h3><div class="evi-desc">결과를 단순 수치가 아니라, 이해하고 활용할 수 있는 설명으로 전달합니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--teal)">5</span>
-        <div><h3 class="evi-name">결과의 직관적 시각화</h3><div class="evi-desc">그래프와 도표로 한눈에 파악할 수 있게 정리해드립니다.</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--orange)">6</span>
-        <div><h3 class="evi-name">교육 중심 프로그램</h3><div class="evi-desc">자기이해와 교육을 목적으로 설계되었습니다.</div></div>
-      </div>
-    </div>
+    <h2 style="color:#fff; font-size:clamp(24px,6.2vw,40px); font-weight:900; line-height:1.42; letter-spacing:-.02em; word-break:keep-all; margin-bottom:20px;">
+      나의 뇌는 지금<br>어떤 상태일까요?
+    </h2>
+    <p style="color:rgba(255,255,255,.72); font-size:clamp(14px,3.8vw,17px); font-weight:500; line-height:1.95; word-break:keep-all; margin-bottom:34px;">
+      글이 아닌 <strong style="color:#c9a84c; font-weight:800;">그림으로 답하는</strong> 48개의 문항.<br>읽기 부담 없이 다양한 뇌 영역을 스스로 점검합니다.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:38px;"><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">기억</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">속도</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">집중</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">감정</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">판단</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">실행</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">조절</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">공간</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">언어</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">유연</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">창의</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">공감</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">메타</span><span style="padding:8px 15px; border:1px solid rgba(255,255,255,.16); border-radius:999px; color:rgba(255,255,255,.82); font-size:13px; font-weight:700; background:rgba(255,255,255,.04);">동기</span></div>
+    <a href="/bhc.html" style="display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:60px; padding:18px 46px; background:linear-gradient(135deg,#d4b45a 0%,#c9a84c 100%); color:#161a3d; border-radius:14px; font-weight:900; font-size:clamp(16px,4.4vw,19px); text-decoration:none; letter-spacing:-.01em; box-shadow:0 14px 34px -14px rgba(201,168,76,.75);">
+      뇌건강체크 시작하기 <span style="font-size:19px;">&rarr;</span>
+    </a>
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px 28px; margin-top:30px;"><span style="color:rgba(255,255,255,.55); font-size:12.5px; font-weight:600;">설치 없이 웹에서 바로</span><span style="color:rgba(255,255,255,.55); font-size:12.5px; font-weight:600;">약 10분 소요</span><span style="color:rgba(255,255,255,.55); font-size:12.5px; font-weight:600;">결과 즉시 확인</span></div>
+    <p style="margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.09); font-size:11.5px; color:rgba(255,255,255,.4); line-height:1.8; word-break:keep-all;">
+      뇌 건강을 스스로 이해하기 위한 교육용 도구입니다.
+    </p>
   </div>
 </section>
+<section style="background:linear-gradient(180deg,#0a0c22 0%,#151a3e 50%,#0a0c22 100%); padding:60px 20px 64px; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 8%, rgba(201,168,76,.22), transparent 70%); pointer-events:none;"></div>
+  <div class="bhtc-outer">
 
-<section id="who-uses" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--orange)"></span>WHO USES</div>
-      <h2 class="sec-title">이런 분들이 함께하고 있습니다</h2>
+    <div class="bhtc-plaque" style="position:relative; border:3px solid #c9a84c; border-radius:22px; padding:32px 22px 28px; background:linear-gradient(160deg,#181c42 0%,#101332 100%);">
+
+      <span class="bhtc-bulb" aria-hidden="true" style="left:6.0%; top:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:0.0s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:17.0%; top:-5px; background:#9b7cff; box-shadow:0 0 8px 2px #9b7cff; animation-delay:0.18s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:28.0%; top:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:0.36s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:39.0%; top:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:0.54s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:50.0%; top:-5px; background:#e8708a; box-shadow:0 0 8px 2px #e8708a; animation-delay:0.72s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:61.0%; top:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:0.9s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:72.0%; top:-5px; background:#9b7cff; box-shadow:0 0 8px 2px #9b7cff; animation-delay:1.08s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:83.0%; top:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:1.26s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:94.0%; top:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:1.44s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:6.0%; bottom:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:0.4s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:17.0%; bottom:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:0.58s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:28.0%; bottom:-5px; background:#e8708a; box-shadow:0 0 8px 2px #e8708a; animation-delay:0.76s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:39.0%; bottom:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:0.94s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:50.0%; bottom:-5px; background:#9b7cff; box-shadow:0 0 8px 2px #9b7cff; animation-delay:1.12s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:61.0%; bottom:-5px; background:#2dd4c4; box-shadow:0 0 8px 2px #2dd4c4; animation-delay:1.3s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:72.0%; bottom:-5px; background:#f5a524; box-shadow:0 0 8px 2px #f5a524; animation-delay:1.48s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:83.0%; bottom:-5px; background:#e8708a; box-shadow:0 0 8px 2px #e8708a; animation-delay:1.66s;"></span>
+      <span class="bhtc-bulb" aria-hidden="true" style="left:94.0%; bottom:-5px; background:#f5d98a; box-shadow:0 0 8px 2px #f5d98a; animation-delay:1.84s;"></span>
+
+      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; top:12px; left:16px; color:#f5d98a; font-size:15px; animation-delay:0s;">✦</span>
+      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; top:12px; right:16px; color:#9b7cff; font-size:15px; animation-delay:.6s;">✦</span>
+      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; bottom:12px; left:16px; color:#2dd4c4; font-size:15px; animation-delay:1.2s;">✦</span>
+      <span class="bhtc-spark" aria-hidden="true" style="position:absolute; bottom:12px; right:16px; color:#e8708a; font-size:15px; animation-delay:1.8s;">✦</span>
+
+      <div class="bhtc-flex">
+        <div class="bhtc-icon-col">
+          <svg class="bhtc-mascot-svg" viewBox="0 0 200 180" aria-hidden="true">
+<defs><radialGradient id="bg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fff8d5"/><stop offset=".6" stop-color="#f5d98a"/><stop offset="1" stop-color="#f0a23b"/></radialGradient><linearGradient id="dg"><stop stop-color="#9b7cff"/><stop offset=".5" stop-color="#f5d98a"/><stop offset="1" stop-color="#2dd4c4"/></linearGradient></defs>
+<g class="bhc-spark" style="animation-delay:0s"><path d="M24 40l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#f5d98a"/></g>
+<g class="bhc-spark" style="animation-delay:.55s"><path d="M176 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#9b7cff"/></g>
+<g class="bhc-spark" style="animation-delay:1s"><path d="M182 108l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#2dd4c4"/></g>
+<g class="bhc-spark" style="animation-delay:1.4s"><path d="M24 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f5a524"/></g>
+<g class="bhc-brain-mascot">
+<g class="bhc-arm-left"><path d="M67 105C51 103 42 94 37 82c-3-7 1-13 8-14 7-1 12 4 15 11l10 18z" fill="#f5a524" stroke="#161a3d" stroke-width="3"/><circle cx="43" cy="72" r="9" fill="#ffd98a" stroke="#161a3d" stroke-width="2"/></g>
+<g class="bhc-arm-right"><path d="M133 105c16-2 25-11 30-23 3-7-1-13-8-14-7-1-12 4-15 11l-10 18z" fill="#f5a524" stroke="#161a3d" stroke-width="3"/><circle cx="157" cy="72" r="9" fill="#ffd98a" stroke="#161a3d" stroke-width="2"/></g>
+<g class="bhc-db-left" stroke="#161a3d" stroke-width="2.5"><rect x="27" y="62" width="42" height="7" rx="3.5" fill="url(#dg)"/><rect x="21" y="52" width="10" height="27" rx="3" fill="#2dd4c4"/><rect x="65" y="52" width="10" height="27" rx="3" fill="#9b7cff"/></g>
+<g class="bhc-db-right" stroke="#161a3d" stroke-width="2.5"><rect x="131" y="62" width="42" height="7" rx="3.5" fill="url(#dg)"/><rect x="125" y="52" width="10" height="27" rx="3" fill="#9b7cff"/><rect x="169" y="52" width="10" height="27" rx="3" fill="#2dd4c4"/></g>
+<path d="M100 25C84 14 66 23 65 39 51 40 46 53 52 64c-8 11-2 24 10 28-2 15 9 24 22 22 8 11 24 11 32 0 13 2 24-7 22-22 12-4 18-17 10-28 6-11 1-24-13-25-1-16-19-25-35-14z" fill="url(#bg)" stroke="#161a3d" stroke-width="3.5"/>
+<g fill="none" stroke="#b66b3b" stroke-width="3" stroke-linecap="round"><path d="M76 40c-10 5-9 15-1 19-8 5-7 14 2 16"/><path d="M89 32c-7 8-5 17 2 21-8 6-6 15 2 18-8 7-6 18 2 21"/><path d="M124 32c7 8 5 17-2 21 8 6 6 15-2 18 8 7 6 18-2 21"/><path d="M112 40c9 5 8 15 1 19 8 5 7 14-1 16"/></g>
+<circle cx="83" cy="76" r="5.5" fill="#161a3d"/><circle cx="117" cy="76" r="5.5" fill="#161a3d"/><circle cx="85" cy="74" r="2" fill="white"/><circle cx="119" cy="74" r="2" fill="white"/><path d="M84 92q16 13 32 0" fill="none" stroke="#161a3d" stroke-width="4" stroke-linecap="round"/>
+</g><ellipse cx="100" cy="146" rx="48" ry="7" fill="#f5a524" opacity=".2"/>
+</svg>
+        </div>
+
+        <div class="bhtc-text-col">
+      <div class="bhtc-badge" style="display:inline-flex; align-items:center; gap:7px; padding:6px 16px; border:1px solid rgba(201,168,76,.55); border-radius:999px; margin-bottom:18px;">
+        <span style="width:5px; height:5px; border-radius:50%; background:#f5d98a; display:inline-block;"></span>
+        <span style="color:#f5d98a; font-size:10.5px; font-weight:800; letter-spacing:.18em;">BRAIN HEALTH CLUB</span>
+      </div>
+
+      <h2 class="bhtc-title" style="font-size:clamp(27px,7.8vw,37px); font-weight:900; letter-spacing:.01em; line-height:1.3; margin-bottom:8px; background:linear-gradient(90deg,#f5d98a 0%,#c9a84c 25%,#f5a524 50%,#c9a84c 75%,#f5d98a 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">
+        뇌건강헬스클럽
+      </h2>
+      <p class="bhtc-sub" style="color:#fff; font-size:15px; font-weight:800; letter-spacing:.05em; margin-bottom:20px;">
+        BHC 뇌건강 무료훈련실
+      </p>
+
+      <p class="bhtc-desc" style="color:rgba(255,255,255,.78); font-size:14.5px; font-weight:600; line-height:1.95; word-break:keep-all; margin-bottom:22px;">
+        회원, 방문자, 피검사자 누구나<br><strong style="color:#f5d98a; font-weight:900;">무료로 입장</strong>할 수 있는 훈련 공간입니다.
+      </p>
+
+      <div class="bhtc-pills">
+        <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#fff; font-size:12.5px; font-weight:800; background:rgba(255,255,255,.06);">능력다중검사</span>
+        <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#fff; font-size:12.5px; font-weight:800; background:rgba(255,255,255,.06);">뇌기능시스템</span>
+        <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:#fff; font-size:12.5px; font-weight:800; background:rgba(255,255,255,.06);">뇌컨디션체크</span>
+      </div>
+
+      <a href="/brain-warmup.html" id="bhtcEnterBtn" class="bhtc-enterbtn" style="display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:58px; padding:17px 44px; background:linear-gradient(135deg,#f5d98a 0%,#c9a84c 50%,#f5a524 100%); color:#161a3d; border-radius:999px; font-weight:900; font-size:17.5px; text-decoration:none; letter-spacing:-.01em; box-shadow:0 16px 34px -12px rgba(201,168,76,.85);">
+        두뇌 워밍업 <span style="font-size:18px;">&rarr;</span>
+      </a>
+
+      <a href="/bhtc.html" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:14px; padding:10px 18px; border:1px solid rgba(201,168,76,.4); border-radius:999px; color:#f5d98a; font-size:13px; font-weight:800; text-decoration:none;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+        휴대폰 홈 화면에 앱으로 설치하기
+      </a>
+      <script>
+        // 2026-09-27: 뇌건강헬스클럽 카드의 "입장하기"(→ /brain_training.html) 버튼 제거.
+        // 같은 훈련 시스템으로 가는 중복 입구였던 카드 버튼을 없애고,
+        // 아래 별도 "🧠 뇌훈련 프로그램" 배너 섹션 하나로 입구를 통합함.
+        // 이 카드의 버튼은 이제 신규 기능인 두뇌 워밍업(/brain-warmup.html) 전용.
+      </script>
+        </div>
+      </div>
     </div>
-    <div class="who-grid">
-      <div class="who-item"><span class="who-ic">🧒</span><span>유아</span></div>
-      <div class="who-item"><span class="who-ic">🎒</span><span>초등학생</span></div>
-      <div class="who-item"><span class="who-ic">📚</span><span>청소년</span></div>
-      <div class="who-item"><span class="who-ic">💼</span><span>성인</span></div>
-      <div class="who-item"><span class="who-ic">👵</span><span>시니어</span></div>
-      <div class="who-item"><span class="who-ic">👨‍👩‍👧</span><span>학부모</span></div>
-      <div class="who-item"><span class="who-ic">🏫</span><span>학교</span></div>
-      <div class="who-item"><span class="who-ic">🏢</span><span>복지기관</span></div>
-      <div class="who-item"><span class="who-ic">🏭</span><span>기업</span></div>
-      <div class="who-item"><span class="who-ic">🏛️</span><span>공공단체</span></div>
-    </div>
+
+    <p style="margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,.09); font-size:11.5px; color:rgba(255,255,255,.45); line-height:1.85; word-break:keep-all;">
+      * 훈련은 기존 검사 시스템(능력다중검사·뇌기능시스템·뇌컨디션체크 등)과 연결되며,<br>전용 훈련 프로그램은 순차적으로 오픈됩니다.
+    </p>
   </div>
 </section>
-
 <section class="band" id="systems">
   <div class="wrap">
     <div class="sec-head">
@@ -1092,8 +820,6 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     <p style="font-size:9px!important;line-height:1.6;opacity:.7;text-align:center;margin:6px 0">교육용 참고 자료 · 의료 진단 아님</p>
   </div>
 </section>
-
-<!-- Publications -->
 <section id="image-test" class="band">
   <div class="wrap">
     <div class="sec-head">
@@ -1104,7 +830,76 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     <a href="brain-picture-test-intro.html" class="btn btn-primary">그림검사 소개 보기 →</a>
   </div>
 </section>
+</div></details>
+<details class="ch" id="ch-senior" style="--c:#A84300"><summary><span class="ch-n">2</span><span class="ch-t"><b>시니어 인지건강센터</b><small><span>시니어인지건강센터</span> · <span>기억력과 인지건강</span> · <span>연령별 프로그램</span> · <span>시니어 프로그램</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<section id="senior" style="background:linear-gradient(180deg,var(--bg2),var(--bg3));padding:64px 0;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--gold)"></span>SENIOR COGNITIVE HEALTH CENTER</div>
+      <h2 class="sec-title">고령사회 시대, 한국뇌심리연구소 부설 시니어인지건강센터</h2>
+      <p style="color:var(--body);max-width:760px;margin-top:10px;line-height:1.7;">한국뇌심리연구소의 핵심 전문기관으로, 이미지 기반 뇌인지 검사 노하우를 시니어 세대에 맞춰 재설계한 인지건강 관리·인지훈련 프로그램을 운영합니다.</p>
+    </div>
 
+    <div class="senior-photo-wrap">
+      <img loading="lazy" width="1419" height="1920" decoding="async" src="assets/img/index-005-senior-white-v2.webp" alt="시니어를 위한 인지기능 건강 체크" class="senior-photo">
+    </div>
+
+    <div class="senior-info-grid" style="display:grid;grid-template-columns:1fr;gap:24px;margin-top:36px;">
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
+        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">왜 시니어인지건강이 중요한가</h3>
+        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">고령사회 진입과 함께 어르신이 인지건강을 스스로 살피는 교육의 수요가 빠르게 늘고 있습니다. 기억력·집중력·판단력 등 뇌기능을 정기적으로 점검하고 훈련하는 것이 인지건강 유지의 핵심입니다.</p>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
+        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">센터에서 제공하는 서비스</h3>
+        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">인지건강 관리 교육, 이미지 기반 인지훈련 프로그램, 뇌나이 검사, 시니어 전용 뇌성향 검사, 보호자·가족 대상 교육, 복지관·요양시설 등 출강 프로그램을 제공합니다.</p>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
+        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">대상</h3>
+        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">인지건강을 스스로 점검하고 싶은 어르신, 부모님의 인지건강이 걱정되는 가족, 복지관·요양시설 등 시니어 대상 프로그램을 운영하는 기관 담당자.</p>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 8px 20px -18px rgba(20,22,44,.25);">
+        <h3 style="color:var(--navy);font-size:23px;font-weight:900;margin-bottom:14px;">기대효과</h3>
+        <p style="color:#2b2d42;font-size:18.5px;font-weight:500;line-height:1.9;">정기적인 인지기능 점검을 통한 조기 대응, 이미지 기반 훈련을 통한 뇌기능 활성화, 기관 차원의 표준화된 시니어 인지건강 교육 커리큘럼 확보.</p>
+      </div>
+
+    </div>
+
+    <div style="margin-top:36px;">
+      <a href="#contact" class="btn btn-primary">기관출강·프로그램 도입 문의 →</a>
+    </div>
+  </div>
+</section>
+<section id="why-cognitive">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--gold)"></span>WHY IT MATTERS</div>
+      <h2 class="sec-title">기억력을 이해하면, 인지건강이 보입니다</h2>
+      <p class="sec-desc">나이가 들면서 기억력의 변화는 일상생활에서 가장 먼저 체감되는 인지기능 중 하나입니다. 자신의 현재 상태를 이해하고 꾸준히 점검하는 것이 인지건강 관리의 출발점이 될 수 있습니다.</p>
+    </div>
+    <div class="evi-grid">
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--teal)">1</span>
+        <div><h3 class="evi-name">정기적인 자가점검</h3><div class="evi-desc">변화의 흐름을 스스로 확인할 수 있습니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--orange)">2</span>
+        <div><h3 class="evi-name">이미지 기반 체험</h3><div class="evi-desc">글이 아닌 이미지로, 부담 없이 참여합니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--purple)">3</span>
+        <div><h3 class="evi-name">교육적 피드백</h3><div class="evi-desc">결과를 이해하기 쉬운 언어로 설명받습니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--gold)">4</span>
+        <div><h3 class="evi-name">개선 훈련법 지도</h3><div class="evi-desc">점검 결과에 맞춘 두뇌 훈련 방법을 안내받습니다.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="age-programs">
   <div class="wrap">
     <div class="sec-head">
@@ -1121,8 +916,6 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     <div style="margin-top:28px;"><a href="#systems" class="btn btn-outline">프로그램 자세히 보기 →</a></div>
   </div>
 </section>
-
-<!-- Senior Programs -->
 <section id="senior-programs" class="band" style="background:linear-gradient(135deg,#FFF9E6 0%,#FFF3CC 100%);">
   <div class="wrap">
     <div class="sec-head">
@@ -1189,8 +982,441 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     </div>
   </div>
 </section>
+</div></details>
+<details class="ch" id="ch-train" style="--c:#00695C"><summary><span class="ch-n">3</span><span class="ch-t"><b>훈련·마음</b><small><span>뇌훈련 프로그램</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<section style="background:linear-gradient(180deg,#0a0c22 0%,#14163a 50%,#0a0c22 100%); padding:56px 20px 60px; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 80% 55% at 50% 6%, rgba(124,92,255,.18), transparent 70%); pointer-events:none;"></div>
+  <div style="max-width:900px; margin:0 auto; position:relative; text-align:center;">
 
-<!-- Community Ecosystem - 핵심 전략 섹션 -->
+    <div style="display:inline-flex; align-items:center; gap:7px; padding:6px 16px; border:1px solid rgba(124,92,255,.5); border-radius:999px; margin-bottom:18px;">
+      <span style="width:5px; height:5px; border-radius:50%; background:#9b7cff;"></span>
+      <span style="color:#b9a8ff; font-size:10.5px; font-weight:800; letter-spacing:.16em;">BRAIN TRAINING PROGRAM</span>
+    </div>
+
+    <h2 style="font-size:clamp(26px,7vw,38px); font-weight:900; line-height:1.35; margin-bottom:10px; color:#fff;">
+      🧠 뇌훈련 프로그램
+    </h2>
+    <p style="color:rgba(255,255,255,.7); font-size:14.5px; font-weight:600; line-height:1.9; word-break:keep-all; margin-bottom:26px;">
+      10개 도메인 × 8개 훈련, 총 80개 실전 프로그램으로 설계됩니다.<br>
+      <strong style="color:#b9a8ff;">숫자/산수 도메인 8종</strong>이 먼저 문을 열었습니다 — 지금 바로 체험해 보세요.
+    </p>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:30px;">
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🔢 빠른 계산</span>
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">📈 수열 완성</span>
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🧩 숫자 기억</span>
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">✖️ 수학 문제</span>
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">⚖️ 숫자 비교</span>
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🎲 확률 게임</span>
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">⚡ 계산 스피드</span>
+      <span style="padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#fff; font-size:12px; font-weight:700; background:rgba(255,255,255,.05);">🔍 수의 규칙</span>
+    </div>
+
+    <a href="/brain_training.html" class="bt-pulse" style="display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:58px; padding:17px 44px; background:linear-gradient(135deg,#9b7cff 0%,#7c5cff 50%,#5b3fd6 100%); color:#fff; border-radius:999px; font-weight:900; font-size:17px; text-decoration:none; letter-spacing:-.01em; box-shadow:0 16px 34px -12px rgba(124,92,255,.7);">
+      지금 훈련 시작하기 <span style="font-size:18px;">&rarr;</span>
+    </a>
+
+    <p style="margin-top:22px; font-size:11.5px; color:rgba(255,255,255,.42); line-height:1.85; word-break:keep-all;">
+      * 언어/단어·논리/추론·시각/공간 등 나머지 9개 도메인은 순차적으로 오픈됩니다.
+    </p>
+  </div>
+</section>
+</div></details>
+<details class="ch" id="ch-edu" style="--c:#AD1457"><summary><span class="ch-n">4</span><span class="ch-t"><b>교육·출판</b><small><span>교육·강사 양성</span> · <span>이용 절차</span> · <span>저서·연구</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<section id="courses" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--purple)"></span>EDUCATION</div>
+      <h2 class="sec-title">교육 및 강사 양성</h2>
+      <p class="sec-desc">검사 결과를 실제 상담과 교육 현장에서 활용할 수 있도록, 강사 양성 과정과 기관 대상 교육 프로그램을 운영합니다. 운영 중인 과정과 순차적으로 확대될 과정을 함께 안내합니다.</p>
+    </div>
+    <a href="#contact" class="btn btn-primary" onclick="setInquiryType('교육 및 강사과정 문의')">교육 문의하기 →</a>
+  </div>
+</section>
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--teal)"></span>HOW IT WORKS</div>
+      <h2 class="sec-title">이용 절차</h2>
+      <p class="sec-desc">상담 신청부터 결과 리포트까지, 어떻게 진행되는지 미리 알려드립니다.</p>
+    </div>
+    <div class="process-track">
+      <div class="process-step">
+        <div class="process-num">1</div>
+        <div class="process-title">상담 신청</div>
+        <div class="process-desc">아래 문의 폼 또는 전화로 신청해주세요.</div>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">2</div>
+        <div class="process-title">프로그램 안내</div>
+        <div class="process-desc">연령과 목적에 맞는 프로그램을 안내해드립니다.</div>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">3</div>
+        <div class="process-title">검사·체험</div>
+        <div class="process-desc">이미지 기반 검사 또는 체험을 진행합니다.</div>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">4</div>
+        <div class="process-title">결과 리포트 및 교육</div>
+        <div class="process-desc">결과를 이해하기 쉽게 설명해드립니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="books">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--orange)"></span>PUBLICATIONS</div>
+      <h2 class="sec-title">저서 및 연구</h2>
+      <p class="sec-desc">17년의 상담·교육 경험과 뇌과학 연구가 담긴 저작들입니다.</p>
+    </div>
+    <div class="book-grid">
+      <!-- [KB-001 우선조치⑥] 신간 『사람을 이해하는 것』 (출간 준비 중 — 출판사·가격·출간일 확정 후 갱신) -->
+      <div class="book-card" style="grid-column:1/-1;border:2px solid var(--gold);">
+        <span class="book-ribbon">신간</span>
+        <div role="img" aria-label="사람을 이해하는 것 표지 자리" style="width:72px;height:104px;flex:0 0 72px;border-radius:6px;box-shadow:0 8px 18px -8px rgba(20,22,44,.4);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:#0B2A5B;color:#fff;text-align:center;padding:6px;line-height:1.3;box-sizing:border-box;">
+          <span style="font-size:11px;font-weight:900;">사람을<br>이해하는 것</span>
+          <span style="font-size:9px;font-weight:700;color:#FFD966;">임찬우</span>
+        </div>
+        <div>
+          <h3 class="book-title">사람을 이해하는 것</h3>
+          <div class="book-meta">뇌를 알아야 비로소 사람이 보인다 · 임찬우 저 · 출간 준비 중</div>
+          <div class="book-desc">연구소의 검사 시스템을 ‘일곱 개의 열쇠’로 풀어, 나와 가족과 동료를 뇌의 관점에서 이해하는 방법을 담았습니다. 책을 읽기 전에 내 뇌 상태부터 확인해 보세요.</div>
+          <a href="/bhc.html?from=book" style="display:block;margin-top:12px;padding:12px 10px;border-radius:10px;background:var(--gold);color:#fff;font-weight:800;font-size:14.5px;text-align:center;text-decoration:none;">내 뇌나이·뇌건강 무료측정 →</a>
+        </div>
+      </div>
+      <a class="book-card" href="https://m.search.naver.com/search.naver?query=%EC%9E%84%EC%82%AC%EB%B6%80%EA%B0%80+%EB%93%A4%EB%A0%A4%EC%A3%BC%EB%8A%94+32%EA%B0%80%EC%A7%80+%EC%9D%B8%EC%84%B1%EA%B5%90%EC%9C%A1&where=m&sm=mob_hty.idx&ackey=bw2cbls8&qdt=1" target="_blank" rel="noopener">
+        <span class="book-ribbon">저서</span>
+        <img loading="lazy" width="300" height="380" decoding="async" src="assets/img/index-007-67a96f53ed.webp" alt="임사부가 들려주는 32가지 인성교육" class="book-cover-img">
+        <div>
+          <h3 class="book-title">임사부가 들려주는 32가지 인성교육</h3>
+          <div class="book-meta">임찬우 저 · 2017</div>
+          <div class="book-desc">현장 상담·강의 경험을 바탕으로 정리한 인성교육 에세이. 32개의 실제 사례로 부모와 교육자의 시선을 제안합니다.</div>
+        </div>
+      </a>
+      <a class="book-card" href="https://m.search.naver.com/search.naver?query=%EC%A7%80%EB%AC%B8%EC%9D%B4+%EC%95%8C%EA%B3%A0+%EC%9E%88%EB%8A%94+%EB%87%8C%EA%B3%BC%ED%95%99&where=m&sm=mob_hty.idx&ackey=ds2jofi2&qdt=1" target="_blank" rel="noopener">
+        <span class="book-ribbon">저서</span>
+        <img loading="lazy" width="300" height="375" decoding="async" src="assets/img/index-008-ccba5aa387.webp" alt="지문이 알고 있는 뇌과학" class="book-cover-img">
+        <div>
+          <h3 class="book-title">지문(指紋)이 알고 있는 뇌과학</h3>
+          <div class="book-meta">임찬우 저 · 2018</div>
+          <div class="book-desc">뇌과학 석사논문(영유아 뇌파·지문 기반 성격유형 연구)의 문제의식을 대중서로 풀어낸 저작으로, 성격 탐색과 진로 적성 분석·상담 코칭을 함께 다룹니다.</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+</div></details>
+<details class="ch" id="ch-inst" style="--c:#0D47A1"><summary><span class="ch-n">5</span><span class="ch-t"><b>연구소 소개·신뢰</b><small><span>연구소 신념</span> · <span>신뢰 수치</span> · <span>소장 소개</span> · <span>BI 로고</span> · <span>조직도</span> · <span>왜 우리인가</span> · <span>이용 대상</span> · <span>학술 근거</span> · <span>개발 원칙</span> · <span>연구소 철학</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<section class="creed-section" id="creed">
+  <div class="wrap creed-wrap">
+
+    <div class="creed-mv-grid">
+      <div class="creed-mv-card">
+        <span class="creed-mv-label">MISSION</span>
+        <p class="creed-mv-text">사람을 이해하여<br>사람을 성장시킨다.</p>
+      </div>
+      <div class="creed-mv-card">
+        <span class="creed-mv-label">VISION</span>
+        <p class="creed-mv-text">대한민국을 대표하는<br>사람 이해 교육·연구 플랫폼</p>
+      </div>
+    </div>
+
+    <div class="creed-divider"><span></span></div>
+
+    <div class="creed-statement">
+      <span class="creed-eyebrow">WHAT WE BUILD</span>
+      <p class="creed-line">우리는 사람을 평가하지 않습니다.<br>스스로를 이해하도록 돕는 도구를 만듭니다.</p>
+      <p class="creed-line creed-line-muted">검사지 앞에서 사람은 긴장합니다.<br>틀릴까 걱정하는 순간,<br>결과는 실제보다 낮게 나옵니다.</p>
+      <p class="creed-line creed-line-muted">그래서 우리는<br>글 대신 그림으로 묻는 방식을 택했습니다.</p>
+      <p class="creed-line creed-line-muted">읽는 부담을 덜어내면<br>유아부터 시니어까지, 같은 도구를 씁니다.</p>
+      <p class="creed-line creed-line-muted" style="margin-bottom:0;">17년의 현장 경험을<br>12개의 시스템으로 옮긴 이유입니다.</p>
+    </div>
+
+    <div class="creed-divider"><span></span></div>
+
+    <div class="creed-values">
+      <span class="creed-eyebrow" style="text-align:center;display:block;">CORE VALUES</span>
+      <div class="creed-values-grid">
+        <div class="creed-value">
+          <span class="creed-value-kr">이해</span><span class="creed-value-en">Understanding</span>
+          <p>사람을 판단하기 전에 이해한다.</p>
+        </div>
+        <div class="creed-value">
+          <span class="creed-value-kr">성장</span><span class="creed-value-en">Growth</span>
+          <p>배움은 자신을 변화시키는 첫걸음이다.</p>
+        </div>
+        <div class="creed-value">
+          <span class="creed-value-kr">나눔</span><span class="creed-value-en">Sharing</span>
+          <p>성장은 나눌 때 더 큰 가치를 만든다.</p>
+        </div>
+        <div class="creed-value">
+          <span class="creed-value-kr">실천</span><span class="creed-value-en">Practice</span>
+          <p>지식은 행동으로 이어질 때 의미가 있다.</p>
+        </div>
+        <div class="creed-value creed-value-torch">
+          <span class="creed-value-kr">도구</span><span class="creed-value-en">Tools</span>
+          <p>철학은 손에 잡히는 도구가 될 때 비로소 현장에서 쓰인다.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="trust-stats" style="padding:48px 0 8px;">
+  <div class="wrap">
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-num">17<span>년</span></div><div class="stat-label">교육·상담 경험</div></div>
+      <div class="stat-card"><div class="stat-num">12<span>종</span></div><div class="stat-label">개발 완료 시스템</div></div>
+      <div class="stat-card"><div class="stat-num">전<span>연령</span></div><div class="stat-label">맞춤 프로그램</div></div>
+      <div class="stat-card"><div class="stat-num">이미지<span>기반</span></div><div class="stat-label">직관적 체험</div></div>
+    </div>
+  </div>
+</section>
+<section id="about" style="overflow:hidden;max-width:100vw;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--teal)"></span>ABOUT US</div>
+      <h2 class="sec-title">한국뇌심리연구소 소장&nbsp;임찬우</h2>
+    </div>
+    <div class="dir-grid">
+      <div class="dir-photo-wrap">
+        <img loading="lazy" width="640" height="853" decoding="async" src="assets/img/index-006-20e28eb971.webp" alt="임찬우 소장" class="dir-photo">
+      </div>
+      <div>
+        <h3 class="dir-name">임찬우 소장</h3>
+        <div class="dir-role">한국뇌심리연구소 소장 · 뇌심리 분석시스템 개발자</div>
+
+        <div class="tag-row">
+          <span class="tag"><span class="dot" style="background:var(--teal)"></span>상담·교육 경력 17년</span>
+          <span class="tag"><span class="dot" style="background:var(--orange)"></span>뇌과학 석사</span>
+          <span class="tag"><span class="dot" style="background:var(--purple)"></span>저서 다수 출간</span>
+          <span class="tag"><span class="dot" style="background:var(--gold)"></span>12종 분석시스템 개발</span>
+        </div>
+
+        <div class="mini-timeline">
+          <div class="mt-item"><div class="mt-year">2000</div><div class="mt-desc">창업심리 강의 시작</div></div>
+          <div class="mt-item"><div class="mt-year">2009</div><div class="mt-desc">한국뇌심리연구소 설립</div></div>
+          <div class="mt-item"><div class="mt-year">2017</div><div class="mt-desc">첫 저서 출간</div></div>
+          <div class="mt-item"><div class="mt-year">2026</div><div class="mt-desc">12종 분석시스템 온라인 배포</div></div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <a href="principles.html" class="btn btn-outline">개발 원칙 보기 →</a>
+        </div>
+      </div>
+    </div>
+    <div class="greeting">
+      17년간 쌓아온 상담·교육 경험을 바탕으로, 이미지 기반 체험을 통해 나와 가족의 뇌 성향을 스스로 이해할 수 있도록 돕습니다. 유아부터 시니어까지, 연령에 맞춘 방식으로 자기이해의 기회를 제공합니다.<br><br>
+      17년간 교육과 상담 현장에서 축적한 경험을 바탕으로 연구와 프로그램 개발을 지속하고 있습니다.
+      <div class="greeting-sign">— 임찬우 소장</div>
+    </div>
+  </div>
+</section>
+<section id="bi-logo" style="padding-top:0;">
+  <div class="wrap">
+    <div class="bi-logo-card">
+      <div class="bi-logo-mark">
+        <span class="dotmark"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></span>
+      </div>
+      <div class="bi-logo-text">
+        <h3 class="bi-logo-title">BI(Brand Identity) — 4개의 점이 상징하는 것</h3>
+        <p class="bi-logo-desc">한국뇌심리연구소의 로고는 뇌의 4개 핵심 영역을 4개의 점으로 형상화했습니다. 각 점의 크기와 색은 서로 다른 뇌 기능이 균형을 이루며 하나의 인격체를 이룬다는 연구소의 철학을 담고 있습니다.</p>
+        <div class="bi-logo-legend">
+          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--teal)"></span><b>전뇌</b><span>통합·조율의 중심</span></div>
+          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--orange)"></span><b>우뇌</b><span>창의·직관</span></div>
+          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--purple)"></span><b>좌뇌</b><span>논리·분석</span></div>
+          <div class="bi-legend-item"><span class="bi-legend-dot" style="background:var(--gold)"></span><b>조절력</b><span>정교한 자기조절</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="organization">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--teal)"></span>ORGANIZATION</div>
+      <h2 class="sec-title">한국뇌심리연구소 조직도</h2>
+      <p class="sec-desc">연구·교육·상담·콘텐츠 개발을 하나의 시스템으로 운영합니다.</p>
+    </div>
+
+    <div class="org-chart">
+      <div class="org-root-wrap">
+        <div class="org-root-card">한국뇌심리연구소</div>
+      </div>
+      <div class="org-branches">
+        <div class="org-branch">
+          <div class="org-dept-card" style="--dept-color:var(--purple);">
+            <h3><span class="dot" style="background:var(--purple)"></span>연구개발본부</h3>
+            <ul>
+              <li>BIPS 개발</li>
+              <li>이미지 기반 검사</li>
+              <li>그림검사 연구</li>
+              <li>뇌심리 연구</li>
+              <li>AI 기반 분석 연구</li>
+            </ul>
+          </div>
+        </div>
+        <div class="org-branch">
+          <div class="org-dept-card" style="--dept-color:var(--orange);">
+            <h3><span class="dot" style="background:var(--orange)"></span>교육사업본부</h3>
+            <ul>
+              <li>강사양성과정</li>
+              <li>전문교육</li>
+              <li>기관교육</li>
+              <li>부모교육</li>
+              <li>교사교육</li>
+              <li>기업교육</li>
+            </ul>
+          </div>
+        </div>
+        <div class="org-branch">
+          <div class="org-dept-card" style="--dept-color:var(--teal);">
+            <h3><span class="dot" style="background:var(--teal)"></span>콘텐츠사업본부</h3>
+            <ul>
+              <li>도서 출판</li>
+              <li>유튜브</li>
+              <li>팟캐스트</li>
+              <li>블로그</li>
+              <li>SNS</li>
+              <li>온라인 콘텐츠</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-senior-wrap">
+        <div class="org-senior-card">
+          <h3>부설 시니어인지건강센터</h3>
+          <p>상담 · 교육 · 프로그램 운영</p>
+          <div class="org-senior-tags">
+            <span>✔ 기억력</span><span>✔ 인지건강</span><span>✔ 뇌나이</span>
+            <span>✔ 두뇌훈련</span><span>✔ 인지활동</span><span>✔ 교육프로그램</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="org-footnote">한국뇌심리연구소는 연구·교육·콘텐츠·인지건강 프로그램을 하나의 통합 시스템으로 운영합니다.</p>
+  </div>
+</section>
+<section id="why-us">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--purple)"></span>WHY US</div>
+      <h2 class="sec-title">왜 한국뇌심리연구소인가?</h2>
+    </div>
+    <div class="evi-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--teal)">1</span>
+        <div><h3 class="evi-name">이미지 기반 체험</h3><div class="evi-desc">글이 아닌 이미지로 진행해, 읽고 쓰는 부담 없이 참여할 수 있습니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--orange)">2</span>
+        <div><h3 class="evi-name">문해력 영향 최소화</h3><div class="evi-desc">나이·학력과 무관하게, 누구나 직관적으로 답할 수 있도록 설계했습니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--purple)">3</span>
+        <div><h3 class="evi-name">연령 맞춤 설계</h3><div class="evi-desc">유치부부터 시니어까지, 연령별로 문항 수와 제한시간을 다르게 구성했습니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--gold)">4</span>
+        <div><h3 class="evi-name">교육적 피드백</h3><div class="evi-desc">결과를 단순 수치가 아니라, 이해하고 활용할 수 있는 설명으로 전달합니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--teal)">5</span>
+        <div><h3 class="evi-name">결과의 직관적 시각화</h3><div class="evi-desc">그래프와 도표로 한눈에 파악할 수 있게 정리해드립니다.</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--orange)">6</span>
+        <div><h3 class="evi-name">교육 중심 프로그램</h3><div class="evi-desc">자기이해와 교육을 목적으로 설계되었습니다.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="who-uses" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--orange)"></span>WHO USES</div>
+      <h2 class="sec-title">이런 분들이 함께하고 있습니다</h2>
+    </div>
+    <div class="who-grid">
+      <div class="who-item"><span class="who-ic">🧒</span><span>유아</span></div>
+      <div class="who-item"><span class="who-ic">🎒</span><span>초등학생</span></div>
+      <div class="who-item"><span class="who-ic">📚</span><span>청소년</span></div>
+      <div class="who-item"><span class="who-ic">💼</span><span>성인</span></div>
+      <div class="who-item"><span class="who-ic">👵</span><span>시니어</span></div>
+      <div class="who-item"><span class="who-ic">👨‍👩‍👧</span><span>학부모</span></div>
+      <div class="who-item"><span class="who-ic">🏫</span><span>학교</span></div>
+      <div class="who-item"><span class="who-ic">🏢</span><span>복지기관</span></div>
+      <div class="who-item"><span class="who-ic">🏭</span><span>기업</span></div>
+      <div class="who-item"><span class="who-ic">🏛️</span><span>공공단체</span></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="evidence">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--gold)"></span>SCIENTIFIC EVIDENCE</div>
+      <h2 class="sec-title">학술적 · 과학적 검증 기반</h2>
+    </div>
+    <p class="evi-quote">"이미지 기반 검사 방식은 관계심리학·신경가소성 등 여러 이론적 배경을 참고해 개발되었습니다."</p>
+    <p style="max-width:720px;color:var(--body);font-size:14.5px;line-height:1.8;margin:-16px 0 32px;">연구와 교육, 상담 현장에서 얻은 경험을 바탕으로 콘텐츠와 프로그램을 지속적으로 발전시키고 있습니다.</p>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-num">21<span>개</span></div><div class="stat-label">뇌기능 영역 분석 지표</div></div>
+      <div class="stat-card"><div class="stat-num">17<span>년</span></div><div class="stat-label">상담·강의 데이터 축적</div></div>
+      <div class="stat-card"><div class="stat-num">12<span>종</span></div><div class="stat-label">독자 개발 분석 체계</div></div>
+    </div>
+
+    <div class="evi-grid">
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--teal)">W</span>
+        <div><h3 class="evi-name">Winch (1958) 상보성 이론</h3><div class="evi-desc">Need Complementarity Theory — 서로 다른 욕구가 관계에서 상호 보완적으로 작용한다는 이론</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--orange)">A</span>
+        <div><h3 class="evi-name">Aron (1992) 자기확장 모델</h3><div class="evi-desc">Self-Expansion Model — 친밀한 관계를 통해 자아가 확장된다는 관계심리학 모델</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--purple)">G</span>
+        <div><h3 class="evi-name">Gottman (1994) 관계 기반 이론</h3><div class="evi-desc">부부·연인 관계의 안정성과 갈등 패턴을 실증 연구한 관계과학 이론</div></div>
+      </div>
+      <div class="evi-card">
+        <span class="evi-mark" style="background:var(--gold)">N</span>
+        <div><h3 class="evi-name">Neuroplasticity 신경가소성</h3><div class="evi-desc">뇌가 경험과 훈련에 따라 구조·기능적으로 변화하는 메커니즘</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="principles-summary" style="background:var(--navy);color:#fff;">
+  <div class="wrap" style="padding:64px 0;text-align:center;">
+    <div class="sec-eyebrow" style="justify-content:center;"><span class="dot" style="background:var(--gold)"></span>OUR PRINCIPLES</div>
+    <h2 class="sec-title" style="color:#fff;margin-top:10px;">한국뇌심리연구소 개발 원칙</h2>
+    <p style="max-width:640px;margin:16px auto 0;color:#cfd3e6;line-height:1.85;">사람을 평가하거나 등급을 매기기 위한 검사가 아니라, 자신의 인지 특성을 이해하고 타인을 이해하도록 돕는 교육 프로그램을 만드는 것이 연구소의 가장 중요한 목표입니다.</p>
+    <div style="margin-top:28px;"><a href="principles.html" class="btn" style="background:var(--gold);color:var(--navy);">개발 원칙 보기 →</a></div>
+  </div>
+</section>
+<section id="philosophy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow"><span class="dot" style="background:var(--purple)"></span>PHILOSOPHY</div>
+      <h2 class="sec-title">우리는 사람을 판단하지 않습니다.</h2>
+    </div>
+    <div class="evi-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+      <div class="evi-card"><span class="evi-mark" style="background:var(--teal)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">사람은 서로 다른 뇌 특성을 가지고 있습니다.</div></div></div>
+      <div class="evi-card"><span class="evi-mark" style="background:var(--orange)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">차이는 우열이 아니라 다양성입니다.</div></div></div>
+      <div class="evi-card"><span class="evi-mark" style="background:var(--purple)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">이해는 갈등보다 먼저입니다.</div></div></div>
+      <div class="evi-card"><span class="evi-mark" style="background:var(--gold)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">교육은 변화의 시작입니다.</div></div></div>
+    </div>
+  </div>
+</section>
+</div></details>
+<details class="ch" id="ch-contact" style="--c:#6A1B9A"><summary><span class="ch-n">6</span><span class="ch-t"><b>커뮤니티·문의</b><small><span>회원 커뮤니티</span> · <span>자주 묻는 질문</span> · <span>상담 안내</span> · <span>회원가입·쿠폰</span> · <span>상담·기관 문의</span> · <span>SNS</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
 <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 80px 0; position: relative; overflow: hidden;">
   <div style="position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background: rgba(255,255,255,.05); border-radius: 50%; pointer-events: none;"></div>
   <div style="position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: rgba(255,255,255,.03); border-radius: 50%; pointer-events: none;"></div>
@@ -1288,134 +1514,6 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     </div>
   </div>
 </section>
-
-<section id="courses" class="band">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--purple)"></span>EDUCATION</div>
-      <h2 class="sec-title">교육 및 강사 양성</h2>
-      <p class="sec-desc">검사 결과를 실제 상담과 교육 현장에서 활용할 수 있도록, 강사 양성 과정과 기관 대상 교육 프로그램을 운영합니다. 운영 중인 과정과 순차적으로 확대될 과정을 함께 안내합니다.</p>
-    </div>
-    <a href="#contact" class="btn btn-primary" onclick="setInquiryType('교육 및 강사과정 문의')">교육 문의하기 →</a>
-  </div>
-</section>
-
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--teal)"></span>HOW IT WORKS</div>
-      <h2 class="sec-title">이용 절차</h2>
-      <p class="sec-desc">상담 신청부터 결과 리포트까지, 어떻게 진행되는지 미리 알려드립니다.</p>
-    </div>
-    <div class="process-track">
-      <div class="process-step">
-        <div class="process-num">1</div>
-        <div class="process-title">상담 신청</div>
-        <div class="process-desc">아래 문의 폼 또는 전화로 신청해주세요.</div>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step">
-        <div class="process-num">2</div>
-        <div class="process-title">프로그램 안내</div>
-        <div class="process-desc">연령과 목적에 맞는 프로그램을 안내해드립니다.</div>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step">
-        <div class="process-num">3</div>
-        <div class="process-title">검사·체험</div>
-        <div class="process-desc">이미지 기반 검사 또는 체험을 진행합니다.</div>
-      </div>
-      <div class="process-arrow">→</div>
-      <div class="process-step">
-        <div class="process-num">4</div>
-        <div class="process-title">결과 리포트 및 교육</div>
-        <div class="process-desc">결과를 이해하기 쉽게 설명해드립니다.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="books">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--orange)"></span>PUBLICATIONS</div>
-      <h2 class="sec-title">저서 및 연구</h2>
-      <p class="sec-desc">17년의 상담·교육 경험과 뇌과학 연구가 담긴 저작들입니다.</p>
-    </div>
-    <div class="book-grid">
-      <!-- [KB-001 우선조치⑥] 신간 『사람을 이해하는 것』 (출간 준비 중 — 출판사·가격·출간일 확정 후 갱신) -->
-      <div class="book-card" style="grid-column:1/-1;border:2px solid var(--gold);">
-        <span class="book-ribbon">신간</span>
-        <div role="img" aria-label="사람을 이해하는 것 표지 자리" style="width:72px;height:104px;flex:0 0 72px;border-radius:6px;box-shadow:0 8px 18px -8px rgba(20,22,44,.4);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:#0B2A5B;color:#fff;text-align:center;padding:6px;line-height:1.3;box-sizing:border-box;">
-          <span style="font-size:11px;font-weight:900;">사람을<br>이해하는 것</span>
-          <span style="font-size:9px;font-weight:700;color:#FFD966;">임찬우</span>
-        </div>
-        <div>
-          <h3 class="book-title">사람을 이해하는 것</h3>
-          <div class="book-meta">뇌를 알아야 비로소 사람이 보인다 · 임찬우 저 · 출간 준비 중</div>
-          <div class="book-desc">연구소의 검사 시스템을 ‘일곱 개의 열쇠’로 풀어, 나와 가족과 동료를 뇌의 관점에서 이해하는 방법을 담았습니다. 책을 읽기 전에 내 뇌 상태부터 확인해 보세요.</div>
-          <a href="/bhc.html?from=book" style="display:block;margin-top:12px;padding:12px 10px;border-radius:10px;background:var(--gold);color:#fff;font-weight:800;font-size:14.5px;text-align:center;text-decoration:none;">내 뇌나이·뇌건강 무료측정 →</a>
-        </div>
-      </div>
-      <a class="book-card" href="https://m.search.naver.com/search.naver?query=%EC%9E%84%EC%82%AC%EB%B6%80%EA%B0%80+%EB%93%A4%EB%A0%A4%EC%A3%BC%EB%8A%94+32%EA%B0%80%EC%A7%80+%EC%9D%B8%EC%84%B1%EA%B5%90%EC%9C%A1&where=m&sm=mob_hty.idx&ackey=bw2cbls8&qdt=1" target="_blank" rel="noopener">
-        <span class="book-ribbon">저서</span>
-        <img loading="lazy" width="300" height="380" decoding="async" src="assets/img/index-007-67a96f53ed.webp" alt="임사부가 들려주는 32가지 인성교육" class="book-cover-img">
-        <div>
-          <h3 class="book-title">임사부가 들려주는 32가지 인성교육</h3>
-          <div class="book-meta">임찬우 저 · 2017</div>
-          <div class="book-desc">현장 상담·강의 경험을 바탕으로 정리한 인성교육 에세이. 32개의 실제 사례로 부모와 교육자의 시선을 제안합니다.</div>
-        </div>
-      </a>
-      <a class="book-card" href="https://m.search.naver.com/search.naver?query=%EC%A7%80%EB%AC%B8%EC%9D%B4+%EC%95%8C%EA%B3%A0+%EC%9E%88%EB%8A%94+%EB%87%8C%EA%B3%BC%ED%95%99&where=m&sm=mob_hty.idx&ackey=ds2jofi2&qdt=1" target="_blank" rel="noopener">
-        <span class="book-ribbon">저서</span>
-        <img loading="lazy" width="300" height="375" decoding="async" src="assets/img/index-008-ccba5aa387.webp" alt="지문이 알고 있는 뇌과학" class="book-cover-img">
-        <div>
-          <h3 class="book-title">지문(指紋)이 알고 있는 뇌과학</h3>
-          <div class="book-meta">임찬우 저 · 2018</div>
-          <div class="book-desc">뇌과학 석사논문(영유아 뇌파·지문 기반 성격유형 연구)의 문제의식을 대중서로 풀어낸 저작으로, 성격 탐색과 진로 적성 분석·상담 코칭을 함께 다룹니다.</div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Scientific evidence -->
-<section class="band" id="evidence">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--gold)"></span>SCIENTIFIC EVIDENCE</div>
-      <h2 class="sec-title">학술적 · 과학적 검증 기반</h2>
-    </div>
-    <p class="evi-quote">"이미지 기반 검사 방식은 관계심리학·신경가소성 등 여러 이론적 배경을 참고해 개발되었습니다."</p>
-    <p style="max-width:720px;color:var(--body);font-size:14.5px;line-height:1.8;margin:-16px 0 32px;">연구와 교육, 상담 현장에서 얻은 경험을 바탕으로 콘텐츠와 프로그램을 지속적으로 발전시키고 있습니다.</p>
-
-    <div class="stat-row">
-      <div class="stat-card"><div class="stat-num">21<span>개</span></div><div class="stat-label">뇌기능 영역 분석 지표</div></div>
-      <div class="stat-card"><div class="stat-num">17<span>년</span></div><div class="stat-label">상담·강의 데이터 축적</div></div>
-      <div class="stat-card"><div class="stat-num">12<span>종</span></div><div class="stat-label">독자 개발 분석 체계</div></div>
-    </div>
-
-    <div class="evi-grid">
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--teal)">W</span>
-        <div><h3 class="evi-name">Winch (1958) 상보성 이론</h3><div class="evi-desc">Need Complementarity Theory — 서로 다른 욕구가 관계에서 상호 보완적으로 작용한다는 이론</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--orange)">A</span>
-        <div><h3 class="evi-name">Aron (1992) 자기확장 모델</h3><div class="evi-desc">Self-Expansion Model — 친밀한 관계를 통해 자아가 확장된다는 관계심리학 모델</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--purple)">G</span>
-        <div><h3 class="evi-name">Gottman (1994) 관계 기반 이론</h3><div class="evi-desc">부부·연인 관계의 안정성과 갈등 패턴을 실증 연구한 관계과학 이론</div></div>
-      </div>
-      <div class="evi-card">
-        <span class="evi-mark" style="background:var(--gold)">N</span>
-        <div><h3 class="evi-name">Neuroplasticity 신경가소성</h3><div class="evi-desc">뇌가 경험과 훈련에 따라 구조·기능적으로 변화하는 메커니즘</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="faq" class="band">
   <div class="wrap">
     <div class="sec-head">
@@ -1439,40 +1537,11 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     </div>
   </div>
 </section>
-
-<!-- Development principles -->
-<section id="principles-summary" style="background:var(--navy);color:#fff;">
-  <div class="wrap" style="padding:64px 0;text-align:center;">
-    <div class="sec-eyebrow" style="justify-content:center;"><span class="dot" style="background:var(--gold)"></span>OUR PRINCIPLES</div>
-    <h2 class="sec-title" style="color:#fff;margin-top:10px;">한국뇌심리연구소 개발 원칙</h2>
-    <p style="max-width:640px;margin:16px auto 0;color:#cfd3e6;line-height:1.85;">사람을 평가하거나 등급을 매기기 위한 검사가 아니라, 자신의 인지 특성을 이해하고 타인을 이해하도록 돕는 교육 프로그램을 만드는 것이 연구소의 가장 중요한 목표입니다.</p>
-    <div style="margin-top:28px;"><a href="principles.html" class="btn" style="background:var(--gold);color:var(--navy);">개발 원칙 보기 →</a></div>
-  </div>
-</section>
-
-<!-- Philosophy -->
-<section id="philosophy">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-eyebrow"><span class="dot" style="background:var(--purple)"></span>PHILOSOPHY</div>
-      <h2 class="sec-title">우리는 사람을 판단하지 않습니다.</h2>
-    </div>
-    <div class="evi-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
-      <div class="evi-card"><span class="evi-mark" style="background:var(--teal)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">사람은 서로 다른 뇌 특성을 가지고 있습니다.</div></div></div>
-      <div class="evi-card"><span class="evi-mark" style="background:var(--orange)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">차이는 우열이 아니라 다양성입니다.</div></div></div>
-      <div class="evi-card"><span class="evi-mark" style="background:var(--purple)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">이해는 갈등보다 먼저입니다.</div></div></div>
-      <div class="evi-card"><span class="evi-mark" style="background:var(--gold)">·</span><div><div class="evi-desc" style="font-size:15px;color:var(--ink);font-weight:600;">교육은 변화의 시작입니다.</div></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="trust-cta">
   <div class="wrap">
     <h2>혼자 고민하지 마세요.<br>나와 가족을 이해하는 첫걸음을<br><span class="accent">한국뇌심리연구소</span>가 함께합니다.</h2>
   </div>
 </section>
-
-<!-- Membership / Referral Promo -->
 <section id="membership" style="background:linear-gradient(135deg,#fdf6e3,#f6e6b8);padding:56px 0;">
   <div class="wrap" style="text-align:center;">
     <div class="sec-eyebrow" style="justify-content:center;"><span class="dot" style="background:var(--gold)"></span>MEMBERSHIP</div>
@@ -1481,8 +1550,6 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     <a href="signup.html" class="btn btn-primary" style="margin-top:22px;display:inline-flex;">🎁 무료 쿠폰 받고 가입하기 →</a>
   </div>
 </section>
-
-<!-- Contact / Partnership -->
 <section id="contact">
   <div class="wrap">
     <div class="sec-head">
@@ -1528,7 +1595,6 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     </div>
   </div>
 </section>
-
 <section class="sns-band">
   <div class="wrap">
     <p class="sns-eyebrow">FOLLOW US</p>
@@ -1558,7 +1624,8 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     </div>
   </div>
 </section>
-
+</div></details>
+</div>
 </main>
 
 <footer>
@@ -1935,5 +2002,11 @@ h.forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute
 h.forEach(function(x){x.setAttribute('aria-expanded','false')});b.setAttribute('aria-expanded',o?'true':'false');
 if(o)setTimeout(function(){b.scrollIntoView({block:'nearest',behavior:'smooth'})},30)})})})();
 </script>
+<script id="chapters-js">(function(){
+function openFor(el){var d=el&&el.closest&&el.closest("details.ch");if(d&&!d.open)d.open=true}
+function go(){var h=location.hash;if(h.length>1){try{var t=document.getElementById(decodeURIComponent(h.slice(1)));if(t){openFor(t);setTimeout(function(){t.scrollIntoView()},60)}}catch(e){}}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href").slice(1);if(!id)return;var t=document.getElementById(id);if(t)openFor(t)},true);
+window.addEventListener("hashchange",go);window.addEventListener("load",go);
+var b=document.getElementById("chAll");if(b)b.addEventListener("click",function(){var ds=document.querySelectorAll("details.ch");var any=[].some.call(ds,function(d){return !d.open});[].forEach.call(ds,function(d){d.open=any});b.textContent=any?"모두 접기":"모두 펼치기"})})();</script>
 </body>
 </html>
