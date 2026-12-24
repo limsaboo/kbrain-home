@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>남다희 총괄 보고실 · v1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",sans-serif;background:#fff;color:#111;font-size:18px;line-height:1.9;font-weight:700}
+.top{background:#C8102E;color:#fff;padding:16px 14px;text-align:center}.top h1{margin:0;font-size:22px;font-weight:900;line-height:1.6}.top p{margin:4px 0 0;font-size:15px;font-weight:700}
+.tabs{display:flex;position:sticky;top:0;background:#fff;z-index:5;border-bottom:3px solid #0033CC}.tabs button{flex:1;padding:12px 2px;border:0;background:#fff;font-size:15px;font-weight:900;color:#0033CC;font-family:inherit}.tabs button.on{background:#0033CC;color:#fff}
+.sec{display:none;padding:12px}.sec.on{display:block}.card{border:3px solid #0033CC;border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#F4F8FF;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.card h3{margin:0 0 4px;font-size:18px;font-weight:900;color:#C8102E}.card .m{font-size:15px;color:#0033CC}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;font-size:18px;font-weight:900;color:#fff;margin:8px 0;font-family:inherit}.red{background:#C8102E}.blue{background:#0033CC}.green{background:#00873C}.org{background:#E65100}
+textarea,input,select{width:100%;padding:12px;border:3px solid #0033CC;border-radius:10px;font-size:18px;font-family:inherit;font-weight:700;margin:6px 0}
+.st{display:inline-block;padding:0 10px;border-radius:20px;color:#fff;font-size:14px;margin-right:6px}.s1{background:#E65100}.s2{background:#00873C}.s3{background:#0033CC}
+.say{background:#FFF3E0;border:3px solid #E65100;border-radius:14px;padding:12px;margin:10px 0;text-align:left;word-break:keep-all}
+.note{font-size:15px;color:#333;font-weight:700;text-align:left;word-break:keep-all}
+</style></head><body>
+<div class="top"><h1>남다희 총괄 보고실</h1><p>임박사 그룹의 모든 일 · 보고 · 기록 · 창고 (v1)</p></div>
+<div class="tabs"><button class="on" data-t="t1">오늘 보고</button><button data-t="t2">기록하기</button><button data-t="t3">창고</button><button data-t="t4">알림·설정</button></div>
+
+<div class="sec on" id="t1">
+<div class="say" id="greet">임박사님, 오늘의 보고를 드리겠습니다.</div>
+<button class="btn red" id="play">🔊 다희 목소리로 오늘 보고 듣기</button>
+<audio id="aud" src="dahee_sample.mp3"></audio>
+<p class="note" id="vnote">음성 상태: 확인 중</p>
+<button class="btn org" id="sample">▶ 다희 샘플 목소리 듣기</button>
+<button class="btn blue" id="sample2">▶ 복제 시험 음성 듣기</button>
+<audio id="aud2" src="dahee_test_clone.mp3"></audio>
+<div id="today"></div></div>
+
+<div class="sec" id="t2">
+<div class="card"><h3>새 기록 · 보고 등록</h3>
+<input id="ti" placeholder="제목 (예: 복지관 강의 제안 전화)">
+<select id="ar"><option>강의·영업</option><option>앱·시스템</option><option>영상·SNS</option><option>책·출판</option><option>사업·세무</option><option>기타</option></select>
+<select id="stt"><option value="1">승인 대기</option><option value="2">진행 중</option><option value="3">완료</option></select>
+<textarea id="tx" rows="5" placeholder="내용을 쓰거나 아래 말하기로 입력"></textarea>
+<button class="btn blue" id="mic">🎤 말하기(받아쓰기)</button>
+<label class="note">보고 받을 시각</label><input type="time" id="tm" value="09:00">
+<button class="btn green" id="save">💾 저장하고 보고 예약</button></div></div>
+
+<div class="sec" id="t3">
+<input id="q" placeholder="창고 검색 (제목·내용)">
+<div id="lib"></div>
+<button class="btn blue" id="exp">⬇ 창고 전체 내려받기(.json)</button></div>
+
+<div class="sec" id="t4">
+<div class="card"><h3>알림 방식 (솔직한 안내)</h3>
+<p class="note">1) 이 화면을 열어 둔 동안: 정해 둔 시각에 소리로 알려 줍니다(시안에서 작동).<br>
+2) 화면을 닫은 뒤: 폰 알람이나 클박사의 예약 알림이 필요합니다. 웹 화면만으로는 닫힌 뒤에 소리를 낼 수 없습니다.<br>
+3) 아래 설정에 키를 넣으면 보고 낭독이 다희(Sulafat) 목소리로 나옵니다. 키가 없거나 실패하면 폰 기본 음성으로 읽습니다.</p></div>
+<div class="card"><h3>다희 음성 설정 (폰에서 직접)</h3>
+<p class="note">구글 AI Studio에서 받은 API 키를 한 번만 붙여 넣으세요. 키는 이 폰 안에만 저장되고, 창고 내려받기 파일에는 들어가지 않습니다. 목소리: Sulafat.</p>
+<input id="gk" type="password" placeholder="API 키 붙여넣기" autocomplete="off">
+<button class="btn green" id="gsave">🔑 키 저장</button>
+<button class="btn blue" id="gtest">🔊 목소리 시험(짧은 인사)</button>
+<button class="btn red" id="gdel">키 지우기</button>
+<p class="note" id="gmsg"></p></div>
+<button class="btn org" id="perm">🔔 이 폰에서 알림 허용</button>
+<div id="alist"></div></div>
+
+<script>
+(function(){
+var K='dahee_room_v0';
+function load(){try{return JSON.parse(localStorage.getItem(K))||null}catch(e){return null}}
+function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
+var seed=[
+{id:1,t:'예시: 오늘 보고할 일',a:'기타',s:'1',x:'기록하기 탭에서 새 일을 등록하면 이곳에 보고됩니다.',tm:'09:00'},
+{id:2,t:'예시: 진행 중인 일',a:'기타',s:'2',x:'상태를 완료로 바꾸면 보고 목록에서 빠집니다.',tm:'10:00'}];
+var D=load()||seed;if(!load())save(D);
+var SN={1:'승인 대기',2:'진행 중',3:'완료'};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function card(e){return '<div class="card"><h3>'+esc(e.t)+'</h3><span class="st s'+e.s+'">'+SN[e.s]+'</span><span class="m">'+esc(e.a)+' · 보고 '+esc(e.tm||'-')+'</span><div>'+esc(e.x)+'</div></div>'}
+function render(){
+ var w=D.filter(function(e){return e.s!='3'});
+ $('today').innerHTML=w.map(card).join('')||'<div class="card">오늘 보고할 일이 없습니다.</div>';
+ var n1=D.filter(function(e){return e.s=='1'}).length;
+ $('greet').textContent='임박사님, 오늘 승인 대기 '+n1+'건, 진행 중 '+D.filter(function(e){return e.s=='2'}).length+'건입니다.';
+ var q=$('q').value.trim();var L=D.filter(function(e){return !q||(e.t+e.x+e.a).indexOf(q)>=0});
+ $('lib').innerHTML=L.map(card).join('')||'<div class="card">검색 결과가 없습니다.</div>';
+ $('alist').innerHTML=D.filter(function(e){return e.tm}).sort(function(a,b){return a.tm<b.tm?-1:1}).map(function(e){return '<div class="card"><h3>'+esc(e.tm)+'</h3>'+esc(e.t)+'</div>'}).join('');
+}
+var GK='dahee_gkey_v1',cache={},cur=null;
+function gkey(){try{return localStorage.getItem(GK)||''}catch(e){return ''}}
+function vstat(){var m=$('vnote');if(m)m.textContent=gkey()?'음성 상태: 다희(Sulafat) 연결됨. 실패하면 폰 기본 음성으로 읽습니다.':'음성 상태: 키 미설정 — 지금은 폰 기본 음성입니다. 알림·설정 탭에서 키를 넣으세요.'}
+function basic(txt){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=.9;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function pickAudio(j){var found=null;(function w(o){if(found||!o)return;if(typeof o==='object'){if(typeof o.data==='string'&&o.data.length>200){found=o.data;return}for(var k in o)w(o[k])}})(j);return found}
+function b64blob(b){var bin=atob(b),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);var head=String.fromCharCode(u[0],u[1],u[2],u[3]);if(head==='RIFF')return new Blob([u],{type:'audio/wav'});var h=new ArrayBuffer(44),v=new DataView(h);function ws(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))}ws(0,'RIFF');v.setUint32(4,36+n,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,24000,true);v.setUint32(28,48000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n,true);return new Blob([h,u],{type:'audio/wav'})}
+function gem(txt,model){return fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',headers:{'x-goog-api-key':gkey(),'Content-Type':'application/json'},body:JSON.stringify({model:model,input:[{type:'user_input',content:[{type:'text',text:txt,annotations:[{type:'speech_metadata',style:'천천히, 차분하고 또렷한 여성 비서의 말투'}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice:'Sulafat'}]}})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){var b=pickAudio(j);if(!b)throw new Error('오디오 없음');return b64blob(b)})}
+function say(txt,quiet){txt=String(txt).slice(0,1500);if(!gkey()){basic(txt);return Promise.resolve('basic')}
+ if(cache[txt]){play(cache[txt]);return Promise.resolve('cache')}
+ var msg=$('gmsg');if(msg)msg.textContent='다희 음성 만드는 중…';
+ return gem(txt,'gemini-3.8-flash-tts').catch(function(){return gem(txt,'gemini-3.1-flash-tts-preview')}).then(function(bl){cache[txt]=URL.createObjectURL(bl);play(cache[txt]);if(msg)msg.textContent='재생 중 (다희 Sulafat)';return 'gemini'}).catch(function(e){if(msg)msg.textContent='음성 생성 실패('+e.message+') — 폰 기본 음성으로 읽습니다.';basic(txt);return 'fail'})}
+function play(u){try{speechSynthesis.cancel()}catch(e){}if(cur){cur.pause()}cur=new Audio(u);cur.play().catch(function(){var msg=$('gmsg');if(msg)msg.textContent='자동 재생이 막혔습니다. 보고 듣기 버튼을 눌러 주세요.'})}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});document.querySelectorAll('.sec').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$(b.dataset.t).classList.add('on')}});
+$('play').onclick=function(){var w=D.filter(function(e){return e.s!='3'});say($('greet').textContent+' '+w.map(function(e,i){return (i+1)+'번, '+e.t+'. '+e.x}).join(' '))};
+$('sample').onclick=function(){$('aud').currentTime=0;$('aud').play()};
+$('sample2').onclick=function(){$('aud2').currentTime=0;$('aud2').play()};
+$('gsave').onclick=function(){var v=$('gk').value.trim();if(!v){alert('키를 붙여 넣으세요');return}try{localStorage.setItem(GK,v)}catch(e){}$('gk').value='';$('gmsg').textContent='키를 이 폰에 저장했습니다.';vstat()};
+$('gdel').onclick=function(){try{localStorage.removeItem(GK)}catch(e){}$('gmsg').textContent='키를 지웠습니다.';vstat()};
+$('gtest').onclick=function(){say('임박사님, 남다희입니다. 목소리 시험입니다. 잘 들리시나요?')};
+$('save').onclick=function(){var t=$('ti').value.trim();if(!t){alert('제목을 쓰세요');return}D.unshift({id:Date.now(),t:t,a:$('ar').value,s:$('stt').value,x:$('tx').value,tm:$('tm').value});save(D);$('ti').value='';$('tx').value='';render();alert('저장했습니다')};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=function(){if(!SR){alert('이 기기는 받아쓰기를 지원하지 않습니다. 글로 입력하세요.');return}var r=new SR();r.lang='ko-KR';r.onresult=function(e){$('tx').value+=e.results[0][0].transcript+' '};r.onerror=function(e){alert('받아쓰기 오류: '+e.error)};r.start()};
+$('q').oninput=render;
+$('exp').onclick=function(){var b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dahee_room_backup.json';document.body.appendChild(a);a.click();a.remove()};
+$('perm').onclick=function(){if(!window.Notification){alert('알림을 지원하지 않는 기기입니다');return}Notification.requestPermission().then(function(p){alert('알림: '+p)})};
+var fired={};
+setInterval(function(){var d=new Date(),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),day=d.toDateString();D.forEach(function(e){var k=day+e.id+e.tm;if(e.tm===hm&&e.s!='3'&&!fired[k]){fired[k]=1;say('남다희입니다. '+e.t+'. '+e.x);try{if(Notification.permission==='granted')new Notification('남다희 보고',{body:e.t})}catch(x){}}})},15000);
+render();vstat();
+})();
+</script></body></html>
