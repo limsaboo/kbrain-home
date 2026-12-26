@@ -180,6 +180,57 @@ details.ch[open]>summary .ch-x:after{transform:rotate(0)}
 @media(max-width:360px){.ch-t b{font-size:18px}.ch-t small{font-size:13px}.ch-n{width:34px;height:34px;font-size:17px}}
 @media(min-width:900px){.ch-wrap{max-width:1100px;margin:0 auto}}
 </style>
+<!-- 디자인 다듬기 v1 (2026-12-27): 이 style 블록과 문서 끝 kbpi-polish-js만 지우면 이전 모습으로 돌아감. 홍보영상 섹션은 손대지 않음 -->
+<style id="kbpi-polish-v1">
+:root{--kp-ease:cubic-bezier(.23,1,.32,1);--kp-teal:#00695C}
+h1,h2,h3,.entry3-card .t,.entry3-sub{text-wrap:balance}
+p,.entry3-card .d,.ch-t small{text-wrap:pretty;word-break:keep-all}
+.ch-t small span{white-space:nowrap!important}
+#top .kp-l{display:block}#top .kp-l>span{white-space:nowrap!important;display:inline-block}
+.kp-dot{font-style:normal}
+@media(max-width:640px){.kp-dot{display:none}.kp-en{display:block}}
+.entry3-sub,.ch-top p{font-size:16px!important}
+/* 첫 소개 영역: 흐린 금색 글자와 작은 버튼 글자 보강 */
+#top .hero-badge{background:#FFF3C4!important;border:2px solid #8A5A00!important;color:#5C3A00!important;font-size:15px!important;font-weight:800!important;line-height:1.6;border-radius:14px!important}
+#top .hero-sub{font-size:17px!important;line-height:1.85!important;font-weight:600;color:#1a1a1a}
+#top .hero-cta .btn{font-size:18px!important;font-weight:900!important;min-height:56px;justify-content:center;text-align:center}
+#top .hero-cta .btn:nth-child(1){background:#00695C!important}
+#top .hero-cta .btn:nth-child(2){background:#A84300!important}
+/* 검사 카드 */
+#top .hl-item a{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin-top:auto!important;border-radius:12px;background:var(--kp-teal);color:#fff!important;font-size:16px;font-weight:900;text-decoration:none}
+#top .hl-target{font-size:15px;font-weight:700;color:#1a1a1a}
+#top .hl-item{display:flex;flex-direction:column}
+#top .hl-item a{order:3}#top .hl-item .sys-badge{order:2;align-self:center;font-size:13px;font-weight:800;color:#0D47A1;background:#E3F2FD}
+@media(max-width:800px){
+  #top .hl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  #top .hl-item{padding:18px 12px 14px!important;gap:6px;margin:0!important}
+  #top .hl-dot{width:76px;height:76px}
+  #top .hl-name{font-size:19px}
+}
+@media(max-width:340px){#top .hl-name{font-size:17px}#top .hl-item a{font-size:15px}}
+/* 눌렀을 때 바로 반응하는 버튼 */
+.hcb-btn,.btn,.entry3-card,#top .hl-item a,.ch-all,.float-btn,.iconbtn{transition:transform 160ms var(--kp-ease)}
+.hcb-btn:active,.btn:active,#top .hl-item a:active,.ch-all:active,.float-btn:active,.iconbtn:active{transform:scale(.97)}
+.entry3-card:active{transform:scale(.985)}
+.ch-x:after{transition:transform 200ms var(--kp-ease)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0D47A1;outline-offset:3px}
+@media(hover:none){#top .hl-item:hover,.iconbtn:hover{transform:none}}
+/* 시작 버튼·검사 카드를 가리던 상담 버튼은 그 구간에서만 잠시 숨김 */
+.floating-stack{transition:opacity 180ms var(--kp-ease),visibility 180ms}
+.floating-stack.kp-away{opacity:0;visibility:hidden}
+/* 접힌 메뉴 안: 흐린 글자를 진하게 */
+.sys-target-label,.book-meta,.dir-role,.faq-q .qmark,.contact-direct b{color:#00695C!important}
+.sys-target-label,.sys-badge,.senior-label,.book-meta{font-size:14px!important;font-weight:800!important}
+.sys-badge.live{color:#00573F!important}.sys-badge.preview{color:#0D47A1!important}
+.senior-label{color:#7A4B00!important}.senior-cta{background:#8A5A00!important;color:#fff!important;font-size:16px!important;min-height:48px;display:flex!important;align-items:center;justify-content:center}
+.process-arrow{color:#00695C!important}.book-ribbon{background:#8A5A00!important}
+#books a[style*="gold"],#books a[style*="c9a84c" i]{background:#8A5A00!important}
+#principles-summary .sec-eyebrow{color:#FFD54A!important}
+.evi-mark{background:#00695C!important}.evi-mark[style*="orange"],.evi-mark[style*="f5a524" i]{background:#A84300!important}.evi-mark[style*="violet"],.evi-mark[style*="purple"],.evi-mark[style*="7c5cff" i]{background:#5B2BD9!important}.evi-mark[style*="gold"],.evi-mark[style*="c9a84c" i]{background:#8A5A00!important}
+/* 하단 정보 */
+footer{font-size:15px;line-height:1.9}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <a href="#main" class="skip-link">본문 바로가기</a>
@@ -413,10 +464,10 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
   <span class="blob blob2"></span>
   <span class="blob blob3"></span>
   <div class="wrap hero-inner">
-    <h1 class="hero-title">17년 상담·교육 현장과 뇌과학이 만나, 관계와 성향을 그림으로 살펴봅니다.</h1>
+    <h1 class="hero-title"><span class="kp-l"><span>17년 상담·교육 현장과</span> <span>뇌과학이 만나,</span></span> <span class="kp-l"><span>관계와 성향을</span> <span>그림으로 살펴봅니다.</span></span></h1>
     <p class="hero-sub">이미지 기반 인지기능 체험으로 나와 가족의 뇌 특성을 이해하고, 더 나은 소통과 성장을 시작해 보세요.</p>
     <div class="hero-badge" style="display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.12);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;margin:6px 0 18px;">
-      <span>🧠</span><span>부설 시니어인지건강센터 운영 · Senior Cognitive Health Center</span>
+      <span>🧠</span><span>부설 시니어인지건강센터 운영 <i class="kp-dot">·</i> <span class="kp-en">Senior Cognitive Health Center</span></span>
     </div>
     <div class="hero-cta">
       <a href="brain-picture-test-intro.html" class="btn" style="background:var(--teal);color:#fff;">무료 자가체험하기 →</a>
@@ -565,7 +616,7 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
 
 
 <div class="ch-wrap" id="chapters"><div class="ch-top"><p>항목을 눌러 펼쳐 보세요</p><button type="button" class="ch-all" id="chAll">모두 펼치기</button></div>
-<details class="ch" id="ch-health" style="--c:#C62828"><summary><span class="ch-n">1</span><span class="ch-t"><b>뇌건강 체크·검사</b><small><span>뇌 상태 체크</span> · <span>뇌건강헬스클럽</span> · <span>핵심 분석·체크 시스템</span> · <span>이미지 뇌 성향</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<details class="ch" id="ch-health" style="--c:#C62828"><summary><span class="ch-n">1</span><span class="ch-t"><b>뇌건강 체크·검사</b><small><span>뇌 상태 체크 ·</span> <span>뇌건강헬스클럽 ·</span> <span>핵심 분석·체크 시스템 ·</span> <span>이미지 뇌 성향</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
 <section style="background:linear-gradient(180deg,#161a3d 0%,#1d2350 55%,#161a3d 100%); padding:72px 20px; position:relative; overflow:hidden;">
   <div style="position:absolute; inset:0; background:radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,168,76,.16), transparent 70%); pointer-events:none;"></div>
   <div style="max-width:760px; margin:0 auto; position:relative; text-align:center;">
@@ -831,7 +882,7 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
   </div>
 </section>
 </div></details>
-<details class="ch" id="ch-senior" style="--c:#A84300"><summary><span class="ch-n">2</span><span class="ch-t"><b>시니어 인지건강센터</b><small><span>시니어인지건강센터</span> · <span>기억력과 인지건강</span> · <span>연령별 프로그램</span> · <span>시니어 프로그램</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<details class="ch" id="ch-senior" style="--c:#A84300"><summary><span class="ch-n">2</span><span class="ch-t"><b>시니어 인지건강센터</b><small><span>시니어인지건강센터 ·</span> <span>기억력과 인지건강 ·</span> <span>연령별 프로그램 ·</span> <span>시니어 프로그램</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
 <section id="senior" style="background:linear-gradient(180deg,var(--bg2),var(--bg3));padding:64px 0;">
   <div class="wrap">
     <div class="sec-head">
@@ -1022,7 +1073,7 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
   </div>
 </section>
 </div></details>
-<details class="ch" id="ch-edu" style="--c:#AD1457"><summary><span class="ch-n">4</span><span class="ch-t"><b>교육·출판</b><small><span>교육·강사 양성</span> · <span>이용 절차</span> · <span>저서·연구</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<details class="ch" id="ch-edu" style="--c:#AD1457"><summary><span class="ch-n">4</span><span class="ch-t"><b>교육·출판</b><small><span>교육·강사 양성 ·</span> <span>이용 절차 ·</span> <span>저서·연구</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
 <section id="courses" class="band">
   <div class="wrap">
     <div class="sec-head">
@@ -1111,7 +1162,7 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
   </div>
 </section>
 </div></details>
-<details class="ch" id="ch-inst" style="--c:#0D47A1"><summary><span class="ch-n">5</span><span class="ch-t"><b>연구소 소개·신뢰</b><small><span>연구소 신념</span> · <span>신뢰 수치</span> · <span>소장 소개</span> · <span>BI 로고</span> · <span>조직도</span> · <span>왜 우리인가</span> · <span>이용 대상</span> · <span>학술 근거</span> · <span>개발 원칙</span> · <span>연구소 철학</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<details class="ch" id="ch-inst" style="--c:#0D47A1"><summary><span class="ch-n">5</span><span class="ch-t"><b>연구소 소개·신뢰</b><small><span>연구소 신념 ·</span> <span>신뢰 수치 ·</span> <span>소장 소개 ·</span> <span>BI 로고 ·</span> <span>조직도 ·</span> <span>왜 우리인가 ·</span> <span>이용 대상 ·</span> <span>학술 근거 ·</span> <span>개발 원칙 ·</span> <span>연구소 철학</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
 <section class="creed-section" id="creed">
   <div class="wrap creed-wrap">
 
@@ -1416,7 +1467,7 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
   </div>
 </section>
 </div></details>
-<details class="ch" id="ch-contact" style="--c:#6A1B9A"><summary><span class="ch-n">6</span><span class="ch-t"><b>커뮤니티·문의</b><small><span>회원 커뮤니티</span> · <span>자주 묻는 질문</span> · <span>상담 안내</span> · <span>회원가입·쿠폰</span> · <span>상담·기관 문의</span> · <span>SNS</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
+<details class="ch" id="ch-contact" style="--c:#6A1B9A"><summary><span class="ch-n">6</span><span class="ch-t"><b>커뮤니티·문의</b><small><span>회원 커뮤니티 ·</span> <span>자주 묻는 질문 ·</span> <span>상담 안내 ·</span> <span>회원가입·쿠폰 ·</span> <span>상담·기관 문의 ·</span> <span>SNS</span></small></span><i class="ch-x" aria-hidden="true"></i></summary><div class="ch-body">
 <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 80px 0; position: relative; overflow: hidden;">
   <div style="position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background: rgba(255,255,255,.05); border-radius: 50%; pointer-events: none;"></div>
   <div style="position: absolute; bottom: -30%; left: -5%; width: 400px; height: 400px; background: rgba(255,255,255,.03); border-radius: 50%; pointer-events: none;"></div>
@@ -2008,5 +2059,6 @@ function go(){var h=location.hash;if(h.length>1){try{var t=document.getElementBy
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href").slice(1);if(!id)return;var t=document.getElementById(id);if(t)openFor(t)},true);
 window.addEventListener("hashchange",go);window.addEventListener("load",go);
 var b=document.getElementById("chAll");if(b)b.addEventListener("click",function(){var ds=document.querySelectorAll("details.ch");var any=[].some.call(ds,function(d){return !d.open});[].forEach.call(ds,function(d){d.open=any});b.textContent=any?"모두 접기":"모두 펼치기"})})();</script>
+<script id="kbpi-polish-js">(function(){var f=document.querySelector(".floating-stack"),t=[document.querySelector(".hero-cta-bar"),document.getElementById("entry3"),document.querySelector("#top .hl-grid")].filter(Boolean);if(!f||!t.length||!("IntersectionObserver" in window))return;var on=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on.add(e.target):on.delete(e.target)});f.classList.toggle("kp-away",on.size>0)},{rootMargin:"0px 0px -10px 0px"});t.forEach(function(x){o.observe(x)})})();</script>
 </body>
 </html>
