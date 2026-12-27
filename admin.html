@@ -113,6 +113,7 @@ textarea.fi{min-height:110px;resize:vertical;line-height:1.7}
 
   <div class="tabs">
     <button class="tab on" onclick="showTab(0,this)">방문 현황</button>
+    <button class="tab" onclick="showTab(6,this)">책 클릭</button>
     <button class="tab" onclick="showTab(1,this)">페이지·체류</button>
     <button class="tab" onclick="showTab(2,this)">검사 실적</button>
     <button class="tab" onclick="showTab(3,this)">회원</button>
@@ -193,6 +194,16 @@ textarea.fi{min-height:110px;resize:vertical;line-height:1.7}
     </div>
     <div class="box"><h2>등록된 소식</h2><div class="scroll" id="tNotice"></div></div>
   </div>
+
+  <!-- 6 책 클릭 -->
+  <div class="panel">
+    <div class="kpis" id="bkKpi"></div>
+    <div class="box"><h2>책 × 서점</h2><div class="scroll" id="tBkShop"></div></div>
+    <div class="box"><h2>어느 화면에서 눌렀나</h2><div class="scroll" id="tBkPlace"></div></div>
+    <div class="box"><h2>날짜별</h2><div class="scroll" id="tBkDay"></div>
+      <div class="note">구매 버튼을 누른 횟수입니다. 실제 판매 수는 유페이퍼 판매 화면에서 확인하세요. 무료 뇌궁합 앱은 익명 통계에 동의한 분만 셉니다.</div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -249,6 +260,29 @@ function loadAll(){
       (e.message||e)+'<br><br>Supabase에서 kbpi-setup.sql 을 아직 실행하지 않았다면 먼저 실행해 주세요.</div></div>';
   });
   loadNotices();
+  loadBooks();
+}
+
+/* 책 구매 버튼 클릭 수 */
+function loadBooks(){
+  if(!sb || !ADMIN_PW) return;
+  sb.rpc("kbpi_book_clicks",{p_pw:ADMIN_PW,p_days:DAYS}).then(function(r){
+    if(r.error || !r.data || !r.data.ok) throw new Error("조회 실패");
+    var B={fight:"싸울까?",habit:"매일 10분"}, S=["kyobo","yes24","aladin","upaper"],
+        P={home:"홈페이지 첫 화면",bhc:"뇌건강체크 결과",bms:"뇌궁합 결과(쿠폰)",app:"무료 뇌궁합 앱 결과"};
+    var rows=r.data.rows, sum={fight:0,habit:0}, bs={}, pl={}, dy={}, order=[], i, x, k;
+    for(k in B) bs[k]={name:B[k],kyobo:0,yes24:0,aladin:0,upaper:0,t:0};
+    for(k in P) pl[k]={name:P[k],fight:0,habit:0,t:0};
+    for(i=0;i<rows.length;i++){ x=rows[i];
+      sum[x.book]+=x.n; bs[x.book][x.shop]+=x.n; bs[x.book].t+=x.n; pl[x.place][x.book]+=x.n; pl[x.place].t+=x.n;
+      if(!dy[x.day]){ dy[x.day]={name:x.day.slice(5).replace("-","/"),fight:0,habit:0,t:0}; order.push(x.day); }
+      dy[x.day][x.book]+=x.n; dy[x.day].t+=x.n; }
+    $("bkKpi").innerHTML=[["전체 클릭",sum.fight+sum.habit],["싸울까?",sum.fight],["매일 10분",sum.habit]].map(function(q){
+      return '<div class="kpi"><div class="lab">'+q[0]+'</div><div class="val">'+fmt(q[1])+'</div></div>'; }).join("");
+    $("tBkShop").innerHTML=tbl([bs.fight,bs.habit],[["책","name"],["교보","kyobo",1],["예스24","yes24",1],["알라딘","aladin",1],["유페이퍼","upaper",1],["합계","t",1]]);
+    $("tBkPlace").innerHTML=tbl([pl.home,pl.bhc,pl.bms,pl.app],[["화면","name"],["싸울까?","fight",1],["매일 10분","habit",1],["합계","t",1]]);
+    $("tBkDay").innerHTML=tbl(order.map(function(d){return dy[d];}),[["날짜","name"],["싸울까?","fight",1],["매일 10분","habit",1],["합계","t",1]],"아직 클릭이 없습니다");
+  }).catch(function(){ $("bkKpi").innerHTML='<div class="empty">책 클릭 수를 불러오지 못했습니다. 새로고침해 주세요.</div>'; });
 }
 
 function tbl(rows, cols, emptyMsg){
