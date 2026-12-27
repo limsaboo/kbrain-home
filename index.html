@@ -227,6 +227,38 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0D
 #books a[style*="gold"],#books a[style*="c9a84c" i]{background:#8A5A00!important}
 #principles-summary .sec-eyebrow{color:#FFD54A!important}
 .evi-mark{background:#00695C!important}.evi-mark[style*="orange"],.evi-mark[style*="f5a524" i]{background:#A84300!important}.evi-mark[style*="violet"],.evi-mark[style*="purple"],.evi-mark[style*="7c5cff" i]{background:#5B2BD9!important}.evi-mark[style*="gold"],.evi-mark[style*="c9a84c" i]{background:#8A5A00!important}
+/* 전자책·예정작 */
+#ebooks{background:#FFF3C4;padding:44px 0 48px!important}
+#ebooks h2{font-size:clamp(26px,7vw,36px)!important;font-weight:900;line-height:1.5;text-align:center;color:#111;margin:0 0 6px}
+#ebooks span{white-space:nowrap!important}
+@media(max-width:640px){#ebooks .eb-lead span{display:block}}
+#ebooks .eb-lead{font-size:17px!important;font-weight:700;line-height:1.8!important;text-align:center;color:#1a1a1a;margin:0 0 24px}
+.eb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.eb-card{background:#fff;border:3px solid var(--c);border-radius:18px;padding:18px 16px}
+.eb-top{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center}
+.eb-top img{width:118px;height:auto;border-radius:6px;box-shadow:0 10px 20px -8px rgba(0,0,0,.45)}
+.eb-tag{display:inline-block;background:var(--c);color:#fff;font-size:14px;font-weight:900;line-height:1.5;padding:3px 10px;border-radius:8px}
+.eb-card h3{font-size:clamp(17px,4.9vw,23px)!important;font-weight:900;line-height:1.5;color:var(--c);margin:8px 0 4px;letter-spacing:-.02em}
+.eb-card h3 span,.eb-txt p span{display:block}
+.eb-txt p{font-size:clamp(14px,3.9vw,16px)!important;font-weight:700;line-height:1.75!important;color:#1a1a1a;margin:0;letter-spacing:-.02em}
+.eb-price{display:block;font-size:20px;font-weight:900;color:#111;margin-top:6px;line-height:1.5}
+.eb-pick{font-size:16px!important;font-weight:800;color:#1a1a1a;text-align:center;margin:16px 0 8px!important;line-height:1.6!important}
+.eb-shops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eb-shops a,.eb-news{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--c);color:#fff!important;font-size:18px;font-weight:900;text-decoration:none;transition:transform 160ms var(--kp-ease)}
+.eb-shops a:active,.eb-news:active{transform:scale(.97)}
+.eb-next{margin-top:26px;background:#fff;border:3px solid #5B2BD9;border-radius:18px;padding:22px 16px 18px}
+.eb-next h3{font-size:clamp(20px,5.6vw,26px)!important;font-weight:900;color:#5B2BD9;text-align:center;line-height:1.5;margin:0 0 10px}
+.eb-next ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));column-gap:28px}
+.eb-next li{padding:11px 0;border-bottom:1px solid #C9BAF2;line-height:1.6;text-align:left;word-break:keep-all;text-wrap:balance}
+.eb-next li b{display:block;font-size:18px;font-weight:900;color:#111}
+.eb-next li small{display:block;font-size:15px;font-weight:700;color:#3D1E99;line-height:1.7}
+.eb-news{background:#FFE600;color:#1A1200!important;margin-top:18px}
+/* 접힌 메뉴 안 글자 키우기 (폰) */
+@media(max-width:800px){
+  .ch-body p:not(.eb-x),.ch-body .sys-desc,.ch-body .senior-desc,.ch-body .evi-desc,.ch-body .book-desc,.ch-body .mt-desc,.ch-body .process-desc,.ch-body .sys-target-val,.ch-body .senior-val,.ch-body .faq-a,.ch-body .stat-label,.ch-body .contact-direct,.ch-body .contact-direct b,.ch-body .contact-direct a,.ch-body .field label,.ch-body .field-check{font-size:16px!important;line-height:1.8!important}
+  .ch-body .sec-eyebrow,.ch-body .sys-brand,.ch-body .senior-brand,.ch-body .mt-year,.ch-body .tag,.ch-body .bi-legend-item span,.ch-body .who-item span,.ch-body .sns-txt small,.ch-body .eco-pill,.ch-body .book-ribbon,.ch-body .senior-badge{font-size:14px!important;line-height:1.7!important}
+  .ch-body .btn,.ch-body .sys-cta,.ch-body .form-submit{font-size:17px!important;font-weight:900!important;min-height:50px}
+}
 /* 하단 정보 */
 footer{font-size:15px;line-height:1.9}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -544,6 +576,32 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
     </div>
   </div>
 </div>
+<!-- 전자책 2권 + 출간 예정작 (2026-12-27) -->
+<section id="ebooks" aria-labelledby="ebooks-h">
+  <div class="wrap">
+    <h2 id="ebooks-h">임찬우 소장의 책</h2>
+    <p class="eb-lead"><span>그림으로 나를 알아봤다면,</span> <span>책으로 더 깊이 만나 보세요.</span></p>
+    <div class="eb-grid">
+      <article class="eb-card" style="--c:#AD1457">
+        <div class="eb-top"><img src="assets/img/ebook-fight.webp" alt="우리, 왜 맨날 같은 걸로 싸울까? 표지" width="426" height="604" loading="lazy" decoding="async">
+          <div class="eb-txt"><span class="eb-tag">전자책 판매 중</span><h3><span>우리, 왜 맨날</span> <span>같은 걸로 싸울까?</span></h3><p><span>부부·연인·가족의 대화로</span> <span>나와 상대를 이해하는 책</span></p><b class="eb-price">정가 5,000원</b></div></div>
+        <p class="eb-pick">서점을 골라 구매하세요</p>
+        <div class="eb-shops"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945815" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 교보문고에서 구매하기">교보문고</a><a href="https://www.yes24.com/product/goods/205107857" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 예스24에서 구매하기">예스24</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409632369" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 알라딘에서 구매하기">알라딘</a><a href="https://brain.upaper.kr/content/1231262" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 유페이퍼에서 구매하기">유페이퍼</a></div>
+      </article>
+      <article class="eb-card" style="--c:#00695C">
+        <div class="eb-top"><img src="assets/img/ebook-habit.webp" alt="내 뇌를 지키는 매일 10분 습관 표지" width="426" height="604" loading="lazy" decoding="async">
+          <div class="eb-txt"><span class="eb-tag">전자책 판매 중</span><h3><span>내 뇌를 지키는</span> <span>매일 10분 습관</span></h3><p><span>7가지 생활 습관을 담은</span> <span>그림표와 7일 실천표</span></p><b class="eb-price">정가 3,000원</b></div></div>
+        <p class="eb-pick">서점을 골라 구매하세요</p>
+        <div class="eb-shops"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013904147" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 교보문고에서 구매하기">교보문고</a><a href="https://www.yes24.com/product/goods/203047883" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 예스24에서 구매하기">예스24</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408508867" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 알라딘에서 구매하기">알라딘</a><a href="https://brain.upaper.kr/content/1229279" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 유페이퍼에서 구매하기">유페이퍼</a></div>
+      </article>
+    </div>
+    <div class="eb-next">
+      <h3>곧 만날 책 · 출간 예정작</h3>
+      <ul><li><b>사람을 이해하는 것</b><small>뇌를 알아야 비로소 사람이 보인다</small></li><li><b>우리, 왜 멈추지 못할까?</b><small>5대 조절력으로 보는 나와 우리</small></li><li><b>사람들이 잘 모르는 틈새 인문학</b><small>10대 조절력으로 읽는 사람 이야기</small></li><li><b>AI시대에 필수 덕목은 지식보다 인성이다</b><small>32가지 인성교육을 잇는 후속작</small></li><li><b>AI와 함께 쓰는 내 첫 전자책</b><small>처음 쓰는 분을 위한 전자책 만들기</small></li><li><b>뇌의 가짜 마음 (상·하)</b></li><li><b>기억은행</b></li><li><b>독뇌술</b></li><li><b>살아가며 꼭 필요한 이야기들</b></li></ul>
+      <a class="eb-news" href="https://open.kakao.com/o/sq64NuAi" target="_blank" rel="noopener">카카오톡으로 출간 소식 받기</a>
+    </div>
+  </div>
+</section>
 
 <a href="brain-picture-test-intro.html" class="promo-banner">
   <span class="promo-icon">
@@ -1140,6 +1198,24 @@ section.entry3#entry3{background:linear-gradient(180deg,#161a3d 0%,#0e1230 100%)
           <a href="/bhc.html?from=book" style="display:block;margin-top:12px;padding:12px 10px;border-radius:10px;background:var(--gold);color:#fff;font-weight:800;font-size:14.5px;text-align:center;text-decoration:none;">내 뇌나이·뇌건강 무료측정 →</a>
         </div>
       </div>
+      <a class="book-card" href="#ebooks">
+        <span class="book-ribbon">전자책</span>
+        <img loading="lazy" width="426" height="604" decoding="async" src="assets/img/ebook-fight.webp" alt="우리, 왜 맨날 같은 걸로 싸울까? 표지" class="book-cover-img">
+        <div>
+          <h3 class="book-title">우리, 왜 맨날 같은 걸로 싸울까?</h3>
+          <div class="book-meta">임찬우 저 · 2026</div>
+          <div class="book-desc">부부·연인·가족의 대화로 나와 상대를 이해하는 책입니다.</div>
+        </div>
+      </a>
+      <a class="book-card" href="#ebooks">
+        <span class="book-ribbon">전자책</span>
+        <img loading="lazy" width="426" height="604" decoding="async" src="assets/img/ebook-habit.webp" alt="내 뇌를 지키는 매일 10분 습관 표지" class="book-cover-img">
+        <div>
+          <h3 class="book-title">내 뇌를 지키는 매일 10분 습관</h3>
+          <div class="book-meta">임찬우 저 · 2026</div>
+          <div class="book-desc">7가지 생활 습관을 그림표와 7일 실천표로 담았습니다.</div>
+        </div>
+      </a>
       <a class="book-card" href="https://m.search.naver.com/search.naver?query=%EC%9E%84%EC%82%AC%EB%B6%80%EA%B0%80+%EB%93%A4%EB%A0%A4%EC%A3%BC%EB%8A%94+32%EA%B0%80%EC%A7%80+%EC%9D%B8%EC%84%B1%EA%B5%90%EC%9C%A1&where=m&sm=mob_hty.idx&ackey=bw2cbls8&qdt=1" target="_blank" rel="noopener">
         <span class="book-ribbon">저서</span>
         <img loading="lazy" width="300" height="380" decoding="async" src="assets/img/index-007-67a96f53ed.webp" alt="임사부가 들려주는 32가지 인성교육" class="book-cover-img">
@@ -2059,6 +2135,6 @@ function go(){var h=location.hash;if(h.length>1){try{var t=document.getElementBy
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href").slice(1);if(!id)return;var t=document.getElementById(id);if(t)openFor(t)},true);
 window.addEventListener("hashchange",go);window.addEventListener("load",go);
 var b=document.getElementById("chAll");if(b)b.addEventListener("click",function(){var ds=document.querySelectorAll("details.ch");var any=[].some.call(ds,function(d){return !d.open});[].forEach.call(ds,function(d){d.open=any});b.textContent=any?"모두 접기":"모두 펼치기"})})();</script>
-<script id="kbpi-polish-js">(function(){var f=document.querySelector(".floating-stack"),t=[document.querySelector(".hero-cta-bar"),document.getElementById("entry3"),document.querySelector("#top .hl-grid")].filter(Boolean);if(!f||!t.length||!("IntersectionObserver" in window))return;var on=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on.add(e.target):on.delete(e.target)});f.classList.toggle("kp-away",on.size>0)},{rootMargin:"0px 0px -10px 0px"});t.forEach(function(x){o.observe(x)})})();</script>
+<script id="kbpi-polish-js">(function(){var f=document.querySelector(".floating-stack"),t=[document.querySelector(".hero-cta-bar"),document.getElementById("entry3"),document.querySelector("#top .hl-grid"),document.getElementById("ebooks")].filter(Boolean);if(!f||!t.length||!("IntersectionObserver" in window))return;var on=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on.add(e.target):on.delete(e.target)});f.classList.toggle("kp-away",on.size>0)},{rootMargin:"0px 0px -10px 0px"});t.forEach(function(x){o.observe(x)})})();</script>
 </body>
 </html>
