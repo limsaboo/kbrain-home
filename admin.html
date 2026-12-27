@@ -196,7 +196,8 @@ textarea.fi{min-height:110px;resize:vertical;line-height:1.7}
   </div>
 
   <!-- 6 책 클릭 -->
-  <div class="panel">
+  <div class="panel" id="bkPanel">
+    <div class="note" id="bkStamp" style="margin:0 0 12px;font-size:14px;color:#fff;font-weight:700"></div>
     <div class="kpis" id="bkKpi"></div>
     <div class="box"><h2>책과 서점 (많은 순)</h2><div class="scroll" id="tBkShop"></div></div>
     <div class="box"><h2>서점별</h2><div class="scroll" id="tBkStore"></div></div>
@@ -234,6 +235,7 @@ function _afterLogin(){
 }
 function logout(){ location.reload(); }
 function showTab(i, el){
+  if(i===6) loadBooks(); /* 책 클릭은 열 때마다 새로 불러옴 */
   var ps=document.querySelectorAll(".panel"), ts=document.querySelectorAll(".tab");
   for(var k=0;k<ps.length;k++) ps[k].classList.remove("on");
   for(var k=0;k<ts.length;k++) ts[k].classList.remove("on");
@@ -265,6 +267,9 @@ function loadAll(){
 }
 
 /* 책 구매 버튼 클릭 수 */
+document.addEventListener("visibilitychange",function(){ /* 서점에 다녀와도 숫자를 새로 불러옴 */
+  if(!document.hidden && $("bkPanel") && $("bkPanel").classList.contains("on")) loadBooks();
+});
 function loadBooks(){
   if(!sb || !ADMIN_PW) return;
   sb.rpc("kbpi_book_clicks",{p_pw:ADMIN_PW,p_days:DAYS}).then(function(r){
@@ -282,6 +287,7 @@ function loadBooks(){
     function top(o){ return Object.keys(o).map(function(q){return o[q];}).sort(function(a,b){return b.t-a.t;}); }
     $("bkKpi").innerHTML='<div class="kpi" style="grid-column:1/-1"><div class="lab">전체 클릭</div><div class="val">'+fmt(tot)+'</div></div>'+["fight","habit","insung","jimun"].map(function(q){
       return '<div class="kpi"><div class="lab">'+B[q]+'</div><div class="val">'+fmt(bk[q].t)+'</div></div>'; }).join("");
+    $("bkStamp").textContent=new Date().toLocaleTimeString("ko-KR")+" 기준 · 최근 "+DAYS+"일 · 이 칸을 열 때마다 새로 셉니다";
     $("tBkShop").innerHTML=tbl(top(pair),[["책","book"],["서점","shop"],["클릭","t",1]],"아직 클릭이 없습니다");
     $("tBkStore").innerHTML=tbl(top(sh),[["서점","name"],["클릭","t",1]]);
     $("tBkPlace").innerHTML=tbl(top(pl),[["화면","name"],["클릭","t",1]]);
