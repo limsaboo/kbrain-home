@@ -191,6 +191,22 @@ padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .2s;}
 #s0 [style*="rgba(254,229,0"]{background:#fff !important;border-color:rgba(214,90,60,0.25) !important;}
 #s0 [style*="color:#FEE500"]{color:#b3402a !important;}
 </style>
+<style id="kbpi-result-book">
+.rb{box-sizing:border-box;background:#FFF3C4;border:3px solid var(--rb);border-radius:18px;padding:18px 14px;margin:22px 0 6px;text-align:left;color:#111;font-family:inherit}
+.rb *{box-sizing:border-box}
+.rb-h{font-size:19px;font-weight:900;line-height:1.55;color:var(--rb);text-align:center;margin:0 0 14px;word-break:keep-all}
+.rb-h span,.rb-t span,.rb-d span{display:block;white-space:nowrap}
+.rb-top{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+.rb-top img{display:block;width:104px;height:auto;border-radius:6px;box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+.rb-t{font-size:clamp(16px,4.6vw,20px);font-weight:900;line-height:1.5;color:#111;letter-spacing:-.02em;margin:0 0 4px}
+.rb-d{font-size:clamp(14px,3.8vw,16px);font-weight:700;line-height:1.75;color:#1a1a1a;letter-spacing:-.02em;margin:0}
+.rb-p{font-size:18px;font-weight:900;color:#111;line-height:1.6;margin:4px 0 0}
+.rb-s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.rb-s a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:var(--rb);color:#fff;font-size:17px;font-weight:900;text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.rb-s a:active{transform:scale(.97)}
+.rb a:focus-visible{outline:3px solid #0D47A1;outline-offset:3px}
+@media print{.rb{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -550,6 +566,14 @@ padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .2s;}
     </div>
   </div>
 
+  <div class="rsec">
+<aside class="rb no-print" style="--rb:#AD1457" aria-label="함께 읽을 책">
+  <p class="rb-h"><span>우리는 왜 이렇게 다를까?</span> <span>책에서 이어서 만나 보세요</span></p>
+  <div class="rb-top"><img src="/assets/img/ebook-fight.webp" alt="우리, 왜 맨날 같은 걸로 싸울까? 표지" width="426" height="604" decoding="async">
+    <div><p class="rb-t"><span>우리, 왜 맨날</span> <span>같은 걸로 싸울까?</span></p><p class="rb-d"><span>부부·연인·가족의 대화로</span> <span>나와 상대를 이해하는 책</span></p><p class="rb-p">전자책 5,000원</p></div></div>
+  <div class="rb-s"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945815" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 교보문고에서 구매하기">교보문고</a><a href="https://www.yes24.com/product/goods/205107857" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 예스24에서 구매하기">예스24</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409632369" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 알라딘에서 구매하기">알라딘</a><a href="https://brain.upaper.kr/content/1231262" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 유페이퍼에서 구매하기">유페이퍼</a></div>
+</aside>
+  </div>
   <div class="rsec" style="margin-top:14px;">
     <div class="act-row">
       <button class="act-btn btn-print" id="btnPrint">🖨 인쇄</button>
@@ -1090,7 +1114,7 @@ function showResult3() {
   
   // 3인 모드 UI
   // 2인 탭 완전 숨김
-  document.getElementById("pairTab").style.display="none";
+  var pairTabEl=document.getElementById("pairTab"); if(pairTabEl) pairTabEl.style.display="none";
   // 3인 탭 표시
   document.getElementById("tripleTab").style.display="block";
   document.getElementById("tripleRadarSec").style.display="block";
