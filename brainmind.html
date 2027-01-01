@@ -217,6 +217,55 @@ a{color:inherit;}
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  /* ---------- 재생 제어 (2027-01-01 수정) ----------
+     playNo  : 가장 최근에 누른 재생의 번호. 이전 곡의 늦은 실패가 화면을 바꾸지 못하게 함
+     loading : 불러오는 중 여부
+     failed  : 직전 재생 실패 여부. 다시 누르면 음원을 처음부터 새로 불러옴 */
+  var playNo = 0;
+  var loading = false;
+  var failed = false;
+  var MAX_RETRY = 2;
+
+  function setIdle(btn) {
+    btn.textContent = '▶ 재생';
+    btn.classList.remove('is-playing');
+  }
+
+  function resetButtons() {
+    var all = document.querySelectorAll('.bm-play');
+    for (var k = 0; k < all.length; k++) {
+      if (!all[k].disabled) { setIdle(all[k]); }
+    }
+  }
+
+  function startPlay(btn, src, fresh, tries, no) {
+    loading = true;
+    failed = false;
+    btn.textContent = '불러오는 중입니다';
+    if (fresh) { audio.src = src; }
+
+    var p = audio.play();
+    if (!p || !p.then) { p = Promise.resolve(); }
+    p.then(function () {
+      if (no !== playNo) { return; }
+      loading = false;
+      btn.textContent = '❚❚ 일시정지';
+      btn.classList.add('is-playing');
+    }).catch(function (err) {
+      if (no !== playNo) { return; }
+      var blocked = err && err.name === 'NotAllowedError';
+      if (!blocked && tries < MAX_RETRY) {
+        setTimeout(function () {
+          if (no === playNo) { startPlay(btn, src, true, tries + 1, no); }
+        }, 800 * (tries + 1));
+        return;
+      }
+      loading = false;
+      failed = true;
+      btn.textContent = '연결이 끊겼습니다 · 다시 듣기';
+    });
+  }
+
   function renderList(list, boxId) {
     var box = document.getElementById(boxId);
     if (!box) return 0;
@@ -253,27 +302,19 @@ a{color:inherit;}
       if (!btn || btn.disabled) { return; }
       var t = list[Number(btn.getAttribute('data-i'))];
 
+      /* 불러오는 중에 같은 버튼을 또 눌러도 재생 준비를 끊지 않음 */
+      if (current === btn && loading) { return; }
+
       if (current === btn && !audio.paused) {
         audio.pause();
-        btn.textContent = '▶ 재생';
-        btn.classList.remove('is-playing');
+        setIdle(btn);
         return;
       }
 
-      var allBtns = document.querySelectorAll('.bm-play');
-      for (var k = 0; k < allBtns.length; k++) {
-        if (!allBtns[k].disabled) { allBtns[k].textContent = '▶ 재생'; allBtns[k].classList.remove('is-playing'); }
-      }
-
-      if (current !== btn) { audio.src = t.src; }
+      resetButtons();
+      var fresh = current !== btn || !!audio.error || failed;
       current = btn;
-
-      audio.play().then(function () {
-        btn.textContent = '❚❚ 일시정지';
-        btn.classList.add('is-playing');
-      }).catch(function () {
-        btn.textContent = '재생할 수 없습니다';
-      });
+      startPlay(btn, t.src, fresh, 0, ++playNo);
     });
 
     return readyCount;
@@ -288,7 +329,24 @@ a{color:inherit;}
   }
 
   audio.addEventListener('ended', function () {
-    if (current) { current.textContent = '▶ 재생'; current.classList.remove('is-playing'); }
+    if (current) { setIdle(current); }
+  });
+
+  /* 재생 도중 통신이 끊긴 경우: 다시 누르면 새로 불러오게 함 */
+  audio.addEventListener('error', function () {
+    if (current && !loading) {
+      failed = true;
+      current.classList.remove('is-playing');
+      current.textContent = '연결이 끊겼습니다 · 다시 듣기';
+    }
+  });
+
+  /* 이어폰 분리·전화 등으로 기기가 멈춘 경우에도 버튼 표시를 맞춤 */
+  audio.addEventListener('pause', function () {
+    if (current && !loading && !failed && !audio.error) { setIdle(current); }
+  });
+  audio.addEventListener('play', function () {
+    if (current && !loading) { current.textContent = '❚❚ 일시정지'; current.classList.add('is-playing'); }
   });
 })();
 </script>
