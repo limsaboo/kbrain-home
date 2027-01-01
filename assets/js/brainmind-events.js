@@ -66,9 +66,9 @@
       });
     }
 
-    /* 링크 클릭: 하단 CTA(무료측정), 보조 링크, 돌아가기 */
+    /* 링크 클릭: 하단 CTA(무료측정), 보조 링크, 돌아가기, 책 보기·서점 버튼(서점 주소로 구분) */
     document.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest ? e.target.closest("a.bm-next, a.bm-back") : null;
+      var a = e.target && e.target.closest ? e.target.closest("a.bm-next, a.bm-back, a.bm-tobooks, a.bm-after, .bm-books .eb-shops a") : null;
       if (!a) return;
       var name = a.classList.contains("bm-back") ? "back_click" : "cta_click";
       send(name, null, a.getAttribute("href"));
