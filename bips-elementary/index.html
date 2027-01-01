@@ -37,10 +37,16 @@ var au=new Audio(),BL={};au.preload='auto';function vu(v){return 'voice/'+('0'+v
 // 음성을 통째로 미리 받아 둔다. 아직 못 받았으면 주소로 바로 튼다
 function get(v){if(BL[v])return;BL[v]=1;try{fetch(vu(v)).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){BL[v]=URL.createObjectURL(b)}).catch(function(){delete BL[v]})}catch(e){delete BL[v]}}
 function vo(q){return typeof BL[q.v]==='string'?BL[q.v]:vu(q.v)}
+// 스피커가 잠들어 첫 단어가 묻히지 않도록 아주 작은 소리를 계속 내고, 말하기 직전에 딩동을 울린다
+var AC=null,DT;
+function wake(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();var n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0),y=0;for(var i=0;i<n;i++){y=.9*y+.1*(Math.random()*2-1);d[i]=y*.004}var x=AC.createBufferSource();x.buffer=b;x.loop=true;x.connect(AC.destination);x.start()}if(AC.state!=='running'){var p=AC.resume();if(p&&p.catch)p.catch(function(){})}}catch(e){}}
+function ding(){try{if(!AC||AC.state!=='running')return;var t=AC.currentTime+.02;[[784,0],[1047,.2]].forEach(function(z){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=z[0];g.gain.setValueAtTime(0,t+z[1]);g.gain.linearRampToValueAtTime(.16,t+z[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+z[1]+.42);o.connect(g);g.connect(AC.destination);o.start(t+z[1]);o.stop(t+z[1]+.45)})}catch(e){}}
+document.addEventListener('click',wake,true);
+document.addEventListener('visibilitychange',function(){try{if(AC){if(document.hidden)AC.suspend();else AC.resume()}}catch(e){}});
 var VT,von=true,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 document.addEventListener('click',function(){au.src=SIL;var p=au.play();if(p&&p.catch)p.catch(function(){})},{once:true,capture:true});
 var DUR=[4.61, 6.47, 5.19, 4.55, 4.67, 4.7, 6.87, 5.24, 6.66, 5.71, 3.65, 6.28, 6.08, 3.99, 3.85, 5.07, 7.13, 7.16, 4.38, 4.61, 5.25, 4.97, 5.42, 5.32, 7.85, 5.62, 6.88, 3.43, 2.9, 6.17, 3.08, 4.04, 3.5, 5.08, 6.03, 6.02, 4.73, 4.8, 5.01, 3.13, 3.37, 5.06, 3.35, 5.34, 3.93, 4.62, 5.15, 4.77, 1.9, 3.98, 3.01, 5.02, 4.71, 5.73, 6.06, 5.57, 3.36, 3.65, 3.88, 4.55, 4.07],LEAD=3000,CT,RT;
-function hush(){clearTimeout(VT);clearTimeout(RT);clearInterval(CT);au.onended=au.onplaying=null;au.pause()}
+function hush(){clearTimeout(DT);clearTimeout(VT);clearTimeout(RT);clearInterval(CT);au.onended=au.onplaying=null;au.pause()}
 function say(f,at){clearTimeout(VT);try{au.currentTime=at||0}catch(e){}var p=au.play();if(p&&p.catch)p.catch(f||function(){})}
 function show(h){clearInterval(T);hush();M.innerHTML=h;scrollTo(0,0)}
 function home(){adm=false;von=true;Q.forEach(function(q){if(q.no===5)get(q.v)});var L=load(),go=L&&L.mode==='all'&&L.i<L.list.length;
@@ -66,7 +72,7 @@ function step(){var n=S.list.length;if(S.i>=n)return done();if(S.mode==='all'&&S
  function talk(again){phase=1;face();clearTimeout(RT);if(von){au.onended=go;if(again)say(fb,1.8);RT=setTimeout(go,au.paused&&!again&&!au.ended?DUR[q.v]*1000:DUR[q.v]*1000+8000)}else RT=setTimeout(go,DUR[q.v]*1000)}
  function cd(){rd.innerHTML='<b class="c">'+left+'</b><span>준비하세요</span>'}cd();
  // 음성 파일 앞 3초는 준비음. 소리가 실제로 나오기 시작할 때부터 숫자를 세어 "1" 다음에 바로 말이 이어지게 한다
- var st=false;function count(){if(st||live||rd!==$('rd'))return;st=true;clearTimeout(VT);au.onplaying=null;c0=Date.now();CT=setInterval(function(){left--;if(left>0)cd();else{clearInterval(CT);talk()}},LEAD/Math.max(1,left)||1)}
+ var st=false;function count(){if(st||live||rd!==$('rd'))return;st=true;clearTimeout(VT);au.onplaying=null;c0=Date.now();clearTimeout(DT);DT=setTimeout(function(){if(von&&!live)ding()},Math.max(0,LEAD-750));CT=setInterval(function(){left--;if(left>0)cd();else{clearInterval(CT);talk()}},LEAD/Math.max(1,left)||1)}
  if(von){say(count,Math.max(0,3-LEAD/1000));au.onplaying=count;VT=setTimeout(count,2500)}else count();
  $('sp').onclick=function(){von=!von;vb();if(live){if(von)say(0,1.8);else au.pause()}else if(phase){if(von)talk(1);else{au.onended=null;au.pause();face();clearTimeout(RT);RT=setTimeout(go,DUR[q.v]*1000)}}else if(von)say(0,st?Math.min(2.9,(Date.now()-c0)/1000):0);else{au.pause();count()}};
 S.list.slice(S.i+1,S.i+6).forEach(function(i){get(Q[i].v)});
