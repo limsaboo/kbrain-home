@@ -112,7 +112,8 @@ a{color:inherit;}
   margin:0 0 14px; padding-top:12px; border-top:2px solid #E2E8F0;
   color:#44525F; font-size:13.5px; font-weight:700; line-height:1.9;
 }
-.bm-facts span{ display:block; }
+.bm-facts span{ display:block; text-wrap:balance; }
+.bm-desc{ text-wrap:balance; }
 .bm-play{
   display:flex; align-items:center; justify-content:center; gap:9px;
   width:100%; min-height:56px; padding:14px 18px;
@@ -166,6 +167,9 @@ a{color:inherit;}
 .eb-card h3 span,.eb-txt p span{ display:block; }
 .eb-txt p{ font-size:clamp(13.5px,3.9vw,15.5px); font-weight:700; line-height:1.8; color:#1A1A1A; margin:0; letter-spacing:-.02em; }
 .eb-price{ display:block; font-size:19px; font-weight:900; color:#111111; margin-top:6px; line-height:1.5; }
+.eb-author{ margin:14px 0 0; padding:10px 0; border-top:2px solid var(--c); border-bottom:2px solid var(--c); text-align:center; color:#111111; line-height:1.7; }
+.eb-author b{ display:block; font-size:17px; font-weight:900; color:var(--c); }
+.eb-author span{ display:block; font-size:clamp(13px,3.9vw,15.5px); font-weight:800; letter-spacing:-.02em; }
 .eb-pick{ font-size:16px; font-weight:800; color:#1A1A1A; text-align:center; margin:16px 0 8px; line-height:1.6; }
 .eb-shops{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .eb-shops a{ display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:12px; background:var(--c); color:#FFFFFF; font-size:17px; font-weight:900; text-decoration:none; white-space:nowrap; }
@@ -196,7 +200,7 @@ a{color:inherit;}
       곁에 두고 들으시라고 만든 곡들입니다.
     </p>
 
-    <a class="bm-tobooks" href="#books">음악과 함께 읽는 책 4권 보기</a>
+    <a class="bm-tobooks" href="#books">임찬우 소장이 집필한 책 4권 보기</a>
 
     <div class="bm-notice" id="bmNotice">
       <b>지금은 곡 목록만 공개되어 있습니다</b>
@@ -214,30 +218,34 @@ a{color:inherit;}
 </main>
 
 <section class="wrap bm-books" id="books" aria-labelledby="booksH">
-  <h2 class="bm-list-head" id="booksH">음악과 함께 읽는 책</h2>
-  <p class="bm-books-lead"><span>들으면서 한 장씩,</span> <span>임찬우 소장의 책 4권입니다.</span></p>
+  <h2 class="bm-list-head" id="booksH">임찬우 소장이 집필한 책</h2>
+  <p class="bm-books-lead"><span>음악을 들으며 한 장씩</span> <span>읽기 좋은 책 4권입니다.</span></p>
   <div class="eb-grid">
       <article class="eb-card" style="--c:#00695C">
         <div class="eb-top"><img src="/assets/img/ebook-habit.webp" alt="내 뇌를 지키는 매일 10분 습관 표지" width="426" height="602" loading="lazy" decoding="async">
           <div class="eb-txt"><span class="eb-tag">전자책 판매 중</span><h3><span>내 뇌를 지키는</span> <span>매일 10분 습관</span></h3><p><span>7가지 생활 습관을 담은</span> <span>그림표와 7일 실천표</span></p><b class="eb-price">정가 3,000원</b></div></div>
+        <p class="eb-author"><b>저자 임찬우 소장</b><span>한국뇌심리연구소 / 한국뇌궁합연구소</span></p>
         <p class="eb-pick">서점을 골라 구매하세요</p>
         <div class="eb-shops"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013904147" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 교보문고에서 구매하기">교보문고</a><a href="https://www.yes24.com/product/goods/203047883" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 예스24에서 구매하기">예스24</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408508867" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 알라딘에서 구매하기">알라딘</a><a href="https://brain.upaper.kr/content/1229279" target="_blank" rel="noopener" aria-label="내 뇌를 지키는 매일 10분 습관 유페이퍼에서 구매하기">유페이퍼</a></div>
       </article>
       <article class="eb-card" style="--c:#AD1457">
         <div class="eb-top"><img src="/assets/img/ebook-fight.webp" alt="우리, 왜 맨날 같은 걸로 싸울까? 표지" width="426" height="607" loading="lazy" decoding="async">
           <div class="eb-txt"><span class="eb-tag">전자책 판매 중</span><h3><span>우리, 왜 맨날</span> <span>같은 걸로 싸울까?</span></h3><p><span>부부·연인·가족의 대화로</span> <span>나와 상대를 이해하는 책</span></p><b class="eb-price">정가 5,000원</b></div></div>
+        <p class="eb-author"><b>저자 임찬우 소장</b><span>한국뇌심리연구소 / 한국뇌궁합연구소</span></p>
         <p class="eb-pick">서점을 골라 구매하세요</p>
         <div class="eb-shops"><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945815" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 교보문고에서 구매하기">교보문고</a><a href="https://www.yes24.com/product/goods/205107857" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 예스24에서 구매하기">예스24</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409632369" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 알라딘에서 구매하기">알라딘</a><a href="https://brain.upaper.kr/content/1231262" target="_blank" rel="noopener" aria-label="우리, 왜 맨날 같은 걸로 싸울까? 유페이퍼에서 구매하기">유페이퍼</a></div>
       </article>
       <article class="eb-card eb-paper" style="--c:#8A5A00">
         <div class="eb-top"><img src="/assets/img/book-insung.webp" alt="임사부가 들려주는 32가지 인성교육 표지" width="246" height="366" loading="lazy" decoding="async">
           <div class="eb-txt"><span class="eb-tag">종이책 · 2017</span><h3><span>임사부가 들려주는</span> <span>32가지 인성교육</span></h3><p><span>32가지 핵심 가치로 배우는</span> <span>인성교육 안내서</span></p><b class="eb-price">정가 20,000원</b></div></div>
+        <p class="eb-author"><b>저자 임찬우 소장</b><span>한국뇌심리연구소 / 한국뇌궁합연구소</span></p>
         <p class="eb-pick">서점을 골라 구매하세요</p>
         <div class="eb-shops"><a href="https://product.kyobobook.co.kr/detail/S000001012529" target="_blank" rel="noopener" aria-label="임사부가 들려주는 32가지 인성교육 교보문고에서 구매하기">교보문고</a><a href="https://www.yes24.com/product/goods/42483191" target="_blank" rel="noopener" aria-label="임사부가 들려주는 32가지 인성교육 예스24에서 구매하기">예스24</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=111053553" target="_blank" rel="noopener" aria-label="임사부가 들려주는 32가지 인성교육 알라딘에서 구매하기">알라딘</a><a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000003156597" target="_blank" rel="noopener" aria-label="임사부가 들려주는 32가지 인성교육 교보문고 전자책으로 구매하기">전자책 5,000원</a></div>
       </article>
       <article class="eb-card eb-paper" style="--c:#1565C0">
         <div class="eb-top"><img src="/assets/img/book-jimun.webp" alt="지문이 알고 있는 뇌과학 표지" width="223" height="298" loading="lazy" decoding="async">
           <div class="eb-txt"><span class="eb-tag">종이책 · 2018</span><h3><span>지문(指紋)이</span> <span>알고 있는 뇌과학</span></h3><p><span>지문으로 살펴보는</span> <span>성격 탐색과 진로 적성</span></p><b class="eb-price">정가 15,000원</b></div></div>
+        <p class="eb-author"><b>저자 임찬우 소장</b><span>한국뇌심리연구소 / 한국뇌궁합연구소</span></p>
         <p class="eb-pick">서점을 골라 구매하세요</p>
         <div class="eb-shops"><a href="https://product.kyobobook.co.kr/detail/S000001012662" target="_blank" rel="noopener" aria-label="지문이 알고 있는 뇌과학 교보문고에서 구매하기">교보문고</a><a href="https://www.yes24.com/product/goods/67466536" target="_blank" rel="noopener" aria-label="지문이 알고 있는 뇌과학 예스24에서 구매하기">예스24</a><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=176350021" target="_blank" rel="noopener" aria-label="지문이 알고 있는 뇌과학 알라딘에서 구매하기">알라딘</a></div>
       </article>
@@ -399,7 +407,7 @@ a{color:inherit;}
     var go = document.createElement('a');
     go.className = 'bm-after';
     go.href = '#books';
-    go.textContent = '이 음악과 함께 읽는 책 보기';
+    go.textContent = '임찬우 소장이 집필한 책 보기';
     current.parentNode.appendChild(go);
   });
 
