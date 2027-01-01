@@ -33,12 +33,12 @@ var $=function(i){return document.getElementById(i)},M=$('m'),S=null,T=null,sel=
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return mem}}
 function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function ic(n){return '<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#'+n+'"/></svg>'}
-var au=new Audio(),pre=new Audio();au.preload=pre.preload='auto';function vo(q){return 'voice/'+('0'+q.v).slice(-2)+'.mp3?v=3'}
+var au=new Audio(),pre=new Audio();au.preload=pre.preload='auto';function vo(q){return 'voice/'+('0'+q.v).slice(-2)+'.mp3?v=5'}
 var VT,von=true,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 document.addEventListener('click',function(){au.src=SIL;var p=au.play();if(p&&p.catch)p.catch(function(){})},{once:true,capture:true});
-var DUR=[4.96, 6.82, 5.54, 4.9, 5.02, 5.05, 7.22, 5.59, 7.01, 6.06, 4.0, 6.63, 6.43, 4.34, 4.2, 5.42, 7.48, 7.51, 4.73, 4.96, 5.6, 5.32, 5.77, 5.67, 8.2, 5.97, 7.23, 3.78, 3.25, 6.52, 3.43, 4.39, 3.85, 5.43, 6.38, 6.37, 5.08, 5.15, 5.36, 3.48, 3.72, 5.41, 3.7, 5.69, 4.28, 4.97, 5.5, 5.12, 2.25, 4.33, 3.36, 5.37, 5.06, 6.08, 6.41, 5.92, 3.71, 4.0, 4.23, 4.9, 4.42],LEAD=3000,CT,RT;
+var DUR=[4.61, 6.47, 5.19, 4.55, 4.67, 4.7, 6.87, 5.24, 6.66, 5.71, 3.65, 6.28, 6.08, 3.99, 3.85, 5.07, 7.13, 7.16, 4.38, 4.61, 5.25, 4.97, 5.42, 5.32, 7.85, 5.62, 6.88, 3.43, 2.9, 6.17, 3.08, 4.04, 3.5, 5.08, 6.03, 6.02, 4.73, 4.8, 5.01, 3.13, 3.37, 5.06, 3.35, 5.34, 3.93, 4.62, 5.15, 4.77, 1.9, 3.98, 3.01, 5.02, 4.71, 5.73, 6.06, 5.57, 3.36, 3.65, 3.88, 4.55, 4.07],LEAD=3000,CT,RT;
 function hush(){clearTimeout(VT);clearTimeout(RT);clearInterval(CT);au.onended=null;au.pause()}
-function say(f){clearTimeout(VT);try{au.currentTime=0}catch(e){}var p=au.play();if(p&&p.catch)p.catch(f||function(){})}
+function say(f,at){clearTimeout(VT);try{au.currentTime=at||0}catch(e){}var p=au.play();if(p&&p.catch)p.catch(f||function(){})}
 function show(h){clearInterval(T);hush();M.innerHTML=h;scrollTo(0,0)}
 function home(){adm=false;von=true;var L=load(),go=L&&L.mode==='all'&&L.i<L.list.length;
  show('<h1><span class="n">뇌성향</span> <b class="n">그림검사</b></h1><p class="lead"><span class="n">초등 저학년 8~10세</span><br><span class="n">그림을 보고 톡 고르면 끝!</span></p><div class="deco">'+['rabbit-face','rocket','panda','rainbow'].map(ic).join('')+'</div>'
@@ -57,10 +57,13 @@ function step(){var n=S.list.length;if(S.i>=n)return done();if(S.mode==='all'&&S
  B.forEach(function(b){b.onclick=function(){var k=+b.dataset.i,p=sel.indexOf(k);if(p>=0)sel.splice(p,1);else{if(sel.length>=need)sel.shift();sel.push(k)}B.forEach(function(x){var o=sel.indexOf(+x.dataset.i)>=0;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)})}});
  au.src=vo(q);au.load();function vb(){var b=$('sp');b.className=von?'':'off';b.setAttribute('aria-label',von?'읽어 주기 끄기':'읽어 주기 켜기');b.setAttribute('aria-pressed',von)}vb();var live=false,phase=0,rd=$('rd');
  function go(){if(live)return;live=true;clearTimeout(RT);clearInterval(CT);au.onended=null;rd.remove();$('ex').className='';t0=Date.now();tick();T=setInterval(tick,100)}
- function talk(){phase=1;rd.innerHTML='<b class="e">👂</b><b>잘 들어 보세요</b><span>다 듣고 나면 그림이 나와요</span>';if(!von)rd.innerHTML='<b class="e">👀</b><b>문제를 읽어 보세요</b><span>곧 그림이 나와요</span>';clearTimeout(RT);RT=setTimeout(go,DUR[q.v]*1000+(von?8000:0));if(von){au.onended=go;say(function(){if(!live&&von){clearTimeout(RT);RT=setTimeout(go,DUR[q.v]*1000)}})}}
- var left=Math.ceil(LEAD/1000);function cd(){rd.innerHTML='<b class="c">'+left+'</b><span>준비하세요</span>'}cd();CT=setInterval(function(){left--;if(left>0)cd();else{clearInterval(CT);talk()}},LEAD/Math.max(1,left)||1);
- $('sp').onclick=function(){von=!von;vb();if(live){if(von)say();else au.pause()}else if(phase)talk2()};
- function talk2(){au.onended=null;if(von)talk();else au.pause()}
+ var left=Math.ceil(LEAD/1000),c0=Date.now();
+ function fb(){if(!live&&phase){clearTimeout(RT);RT=setTimeout(go,DUR[q.v]*1000)}}
+ function face(){rd.innerHTML=von?'<b class="e">👂</b><b>잘 들어 보세요</b><span>다 듣고 나면 그림이 나와요</span>':'<b class="e">👀</b><b>문제를 읽어 보세요</b><span>곧 그림이 나와요</span>'}
+ function talk(again){phase=1;face();clearTimeout(RT);if(von){au.onended=go;if(again)say(fb,1.8);RT=setTimeout(go,au.paused&&!again&&!au.ended?DUR[q.v]*1000:DUR[q.v]*1000+8000)}else RT=setTimeout(go,DUR[q.v]*1000)}
+ function cd(){rd.innerHTML='<b class="c">'+left+'</b><span>준비하세요</span>'}cd();if(von)say(0,Math.max(0,3-LEAD/1000)); // 음성 파일 앞 3초는 준비음이라 숫자를 셀 때부터 튼다
+ CT=setInterval(function(){left--;if(left>0)cd();else{clearInterval(CT);talk()}},LEAD/Math.max(1,left)||1);
+ $('sp').onclick=function(){von=!von;vb();if(live){if(von)say(0,1.8);else au.pause()}else if(phase){if(von)talk(1);else{au.onended=null;au.pause();face();clearTimeout(RT);RT=setTimeout(go,DUR[q.v]*1000)}}else if(von)say(0,Math.min(2.9,(Date.now()-c0)/1000));else au.pause()};
 var nq=Q[S.list[S.i+1]];if(nq){pre.src=vo(nq);pre.load()}
  $('nx').onclick=function(){next(false)};$('tm').style.width='100%';$('tm').style.background='#1B7A2F';$('ts').textContent=q.time+'초';
  function tick(){var l=q.time-(Date.now()-t0)/1000;if(l<=0)return next(true);$('tm').style.width=(l/q.time*100)+'%';$('tm').style.background=l<8?'#C62828':'#1B7A2F';$('ts').textContent=Math.ceil(l)+'초'}}
